@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # Build from the repository root: docker build -f apps/api/Dockerfile .
 
 FROM node:22-slim AS deps
@@ -6,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/
 COPY packages/domain/package.json packages/domain/
-RUN --mount=type=cache,target=/root/.npm npm ci -w @daybook/api -w @daybook/domain
+RUN npm ci -w @daybook/api -w @daybook/domain
 
 FROM deps AS build
 COPY tsconfig.base.json ./
@@ -20,7 +19,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/
 COPY packages/domain/package.json packages/domain/
-RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev -w @daybook/api
+RUN npm ci --omit=dev -w @daybook/api
 COPY --from=build /app/apps/api/dist apps/api/dist
 
 WORKDIR /app/apps/api

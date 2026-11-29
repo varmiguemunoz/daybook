@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # Build from the repository root: docker build -f apps/web/Dockerfile --build-arg VITE_API_URL=... --build-arg VITE_CLERK_PUBLISHABLE_KEY=... .
 
 FROM node:22-slim AS build
@@ -6,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
 COPY packages/domain/package.json packages/domain/
-RUN --mount=type=cache,target=/root/.npm npm ci -w @daybook/web -w @daybook/domain --include-workspace-root
+RUN npm ci -w @daybook/web -w @daybook/domain --include-workspace-root
 
 COPY tsconfig.base.json ./
 COPY packages/domain packages/domain

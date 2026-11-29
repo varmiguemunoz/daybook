@@ -1,5 +1,5 @@
 # Production stack for a VPS: edge proxy, web, two API replicas and Redis.
-# MongoDB is not included: point MONGODB_URI in apps/api/.env at your database.
+# MongoDB is optional: point MONGODB_URI in apps/api/.env at your database, or add --profile mongo to run one here.
 #
 #   docker compose -f docker-compose.prod.yml --env-file apps/web/.env up -d --build
 #
@@ -9,6 +9,9 @@ services:
   edge:
     image: caddy:2-alpine
     restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-app.sprintos.run}
+      API_DOMAIN: ${API_DOMAIN:-api.sprintos.run}
     ports:
       - '80:80'
       - '443:443'
@@ -49,6 +52,26 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+      mongo:
+        condition: service_healthy
+        required: false
+
+  # Only started with --profile mongo; data lives in the mongo_data volume.
+  mongo:
+    image: mongo:7
+    profiles: ['mongo']
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-daybook}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-}
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   # Holds only short-lived data (event fan-out and rate-limit counters), so nothing is written to disk.
   redis:
@@ -62,5 +85,6 @@ services:
       retries: 5
 
 volumes:
+  mongo_data:
   caddy_data:
   caddy_config:
