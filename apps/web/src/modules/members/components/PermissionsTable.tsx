@@ -1,16 +1,18 @@
-import { ROLE_LABELS, ROLES } from '@daybook/domain';
+import { ROLES } from '@daybook/domain';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
+import { roleName } from '@/modules/core/i18n/vocab-names';
 import { Icon } from '../../core/components/Icon';
 
-const PERMISSIONS: Array<[string, number, number]> = [
-  ['View projects & tasks', 1, 1],
-  ['Comment on tasks', 1, 1],
-  ['Create and edit tasks', 1, 1],
-  ['Create and edit notes', 1, 1],
-  ['Create projects', 1, 1],
-  ['Delete projects', 1, 0],
-  ['Invite members', 1, 0],
-  ['Manage roles', 1, 0],
-  ['Workspace settings', 1, 0],
+const PERMISSIONS: Array<[MessageKey, number, number]> = [
+  ['members.permView', 1, 1],
+  ['members.permComment', 1, 1],
+  ['members.permTasks', 1, 1],
+  ['members.permNotes', 1, 1],
+  ['members.permCreateProjects', 1, 1],
+  ['members.permDeleteProjects', 1, 0],
+  ['members.permInvite', 1, 0],
+  ['members.permRoles', 1, 0],
+  ['members.permSettings', 1, 0],
 ];
 
 export function PermissionsTable() {
@@ -19,24 +21,24 @@ export function PermissionsTable() {
       <table className="perm-t" style={{ minWidth: 560 }}>
         <thead>
           <tr>
-            <th style={{ paddingLeft: 14 }}>Permission</th>
+            <th style={{ paddingLeft: 14 }}>{translate('members.permission')}</th>
             {ROLES.map(role => (
-              <th key={role}>{ROLE_LABELS[role]}</th>
+              <th key={role}>{roleName(role)}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {PERMISSIONS.map(([label, ...flags]) => (
             <tr key={label}>
-              <td style={{ paddingLeft: 14 }}>{label}</td>
+              <td style={{ paddingLeft: 14 }}>{translate(label)}</td>
               {flags.map((flag, index) => (
                 <td key={ROLES[index] ?? index}>
                   {flag ? (
-                    <span style={{ color: 'var(--green)', display: 'inline-flex' }} aria-label="Allowed">
+                    <span style={{ color: 'var(--green)', display: 'inline-flex' }} role="img" aria-label={translate('members.allowed')}>
                       <Icon name="check" size={15} />
                     </span>
                   ) : (
-                    <span className="faint" style={{ display: 'inline-flex' }} aria-label="Not allowed">
+                    <span className="faint" style={{ display: 'inline-flex' }} role="img" aria-label={translate('members.notAllowed')}>
                       <Icon name="minus" size={15} />
                     </span>
                   )}

@@ -59,7 +59,7 @@ function CardMeta({ task, members, memberById }: CardProps) {
         </DueMenu>
       )}
       {task.recurrence && (
-        <span className="m" data-tip={translate('tasks.repeats', { value: task.recurrence ?? '' })}>
+        <span className="m" data-tip={translate('tasks.repeats', { value: task.recurrence ? translate(`recurrence.${task.recurrence}`) : '' })}>
           <Icon name="repeat" size={12} />
         </span>
       )}
@@ -120,7 +120,7 @@ export const BoardCard = memo(function BoardCard({ task, members, memberById }: 
   const openTask = useTaskUi(state => state.openTask);
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1, cursor: 'grab' };
   return (
-    <div ref={setNodeRef} style={style} onClick={() => openTask(task.id)} {...attributes} {...listeners}>
+    <div ref={setNodeRef} style={style} data-task-id={task.id} onClick={() => openTask(task.id)} {...attributes} {...listeners}>
       <BoardCardView task={task} members={members} memberById={memberById} />
     </div>
   );

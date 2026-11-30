@@ -12,7 +12,7 @@ export interface ChipProps {
 function useTaskDrag(task: Task) {
   const openTask = useTaskUi(state => state.openTask);
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: task.id });
-  return { ref: setNodeRef, opacity: isDragging ? 0.4 : 1, handlers: { ...attributes, ...listeners, onClick: () => openTask(task.id) } };
+  return { ref: setNodeRef, opacity: isDragging ? 0.4 : 1, handlers: { ...attributes, ...listeners, 'data-task-id': task.id, onClick: () => openTask(task.id) } };
 }
 
 export function MonthChipContent({ task, assignee }: ChipProps) {

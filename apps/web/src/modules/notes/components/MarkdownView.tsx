@@ -7,7 +7,7 @@ const PLUGINS = [remarkGfm, remarkWikiLinks];
 // Raw HTML stays inert because rehype-raw is never added.
 const COMPONENTS: Components = { a: MarkdownAnchor };
 
-function MarkdownBody({ body }: { body: string }) {
+export function MarkdownBody({ body }: { body: string }) {
   return (
     <div className="markdown">
       <Markdown remarkPlugins={PLUGINS} components={COMPONENTS}>

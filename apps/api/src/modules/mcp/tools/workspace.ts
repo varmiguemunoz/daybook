@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { recentActivity } from '../../activity/activity-service';
+import { ACTIVITY_KINDS } from '@daybook/domain';
+import { activityPage } from '../../activity/activity-service';
 import { search } from '../../search/search-service';
 import { defineTool, reply, scoped } from '../tool-kit';
 
@@ -53,13 +54,18 @@ export const workspaceTools = [
   defineTool({
     name: 'get_activity',
     title: 'Recent activity',
-    description: 'The latest changes in the workspace, newest first.',
+    description: 'Changes in the workspace, newest first. Pass the returned nextCursor as before to read older changes; nextCursor is null at the end.',
     access: 'read',
-    input: scoped({ limit: z.number().int().min(1).max(100).optional() }),
-    run: async (call, { limit }) => {
+    input: scoped({
+      limit: z.number().int().min(1).max(100).optional(),
+      before: z.string().max(120).optional(),
+      kind: z.enum(ACTIVITY_KINDS).optional(),
+      actor: z.string().max(64).optional(),
+    }),
+    run: async (call, { limit, before, kind, actor }) => {
       const { workspace } = await call.scope();
-      const activity = await recentActivity(call.session.deps.repositories, workspace.id, limit ?? 20);
-      return reply(`${activity.length} recent change(s).`, { activity });
+      const page = await activityPage(call.session.deps.repositories, workspace.id, { limit: limit ?? 20, cursor: before, kind, actorId: actor });
+      return reply(`${page.items.length} change(s)${page.nextCursor ? ', more available' : ''}.`, { activity: page.items, nextCursor: page.nextCursor });
     },
   }),
 ];

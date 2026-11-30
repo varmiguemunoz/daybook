@@ -165,6 +165,11 @@
   --st-progress: #a86e10;
   --st-review: #6c31dd;
   --st-done: #22754a;
+  --flow-1: #c0a6ff;
+  --flow-2: #a78ded;
+  --flow-3: #8f74d2;
+  --flow-4: #775cb8;
+  --flow-5: #61449e;
   /* sky: stars as ink dots, a graticule in tenue ink, a lavender wash for nebulae */
   --sky-top: #f8f7fc;
   --sky-bottom: #f2eff9;
@@ -283,6 +288,11 @@
   --st-progress: #e8b45a;
   --st-review: #b49cf6;
   --st-done: #7fd6a6;
+  --flow-1: #644b9e;
+  --flow-2: #7c64ba;
+  --flow-3: #957ed6;
+  --flow-4: #af98f2;
+  --flow-5: #cab3ff;
   --sky-top: #171329;
   --sky-bottom: #100d1f;
   --star: rgba(247, 245, 255, 0.5);

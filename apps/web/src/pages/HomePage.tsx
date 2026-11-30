@@ -1,45 +1,54 @@
 import { useState } from 'react';
-import { useBootstrap } from '../modules/workspace/services/queries';
-import { useTaskUi } from '../modules/tasks/states/task-ui-store';
-import { useTasks } from '../modules/tasks/services/queries';
-import { ViewSkeleton } from '@/modules/core/components/ViewState';
-import { Modal } from '../modules/core/components/Modal';
-import { HomeHeader } from '../modules/home/components/HomeHeader';
-import { GetStarted } from '../modules/home/components/GetStarted';
-import { HomeStats } from '../modules/home/components/HomeStats';
-import { MyTasksPanel } from '../modules/home/components/MyTasksPanel';
-import { RecentActivityPanel } from '../modules/home/components/RecentActivityPanel';
-import { InviteForm } from '../modules/members/components/InviteForm';
-import type { HomeData } from '../modules/home/lib/home-data';
+import { can } from '@daybook/domain';
+import { Modal } from '@/modules/core/components/Modal';
+import { translate } from '@/modules/core/i18n/i18n';
+import { useCurrentDay } from '@/modules/core/hooks/use-current-day';
+import { DayPanel } from '@/modules/home/components/DayPanel';
+import { FirstTask } from '@/modules/home/components/FirstTask';
+import { FlowPanel } from '@/modules/home/components/FlowPanel';
+import { GetStarted } from '@/modules/home/components/GetStarted';
+import { HomeHeader } from '@/modules/home/components/HomeHeader';
+import { HomeSkeleton } from '@/modules/home/components/HomeSkeleton';
+import { PacePanel } from '@/modules/home/components/PacePanel';
+import { RecentActivityPanel } from '@/modules/home/components/RecentActivityPanel';
+import { TeamPanel } from '@/modules/home/components/TeamPanel';
+import { useHomeScope } from '@/modules/home/hooks/use-home-scope';
+import { scopedTasks } from '@/modules/home/lib/insights';
+import { InviteForm } from '@/modules/members/components/InviteForm';
+import { useTasks } from '@/modules/tasks/services/queries';
+import { useTaskUi } from '@/modules/tasks/states/task-ui-store';
+import { useBootstrap } from '@/modules/workspace/services/queries';
 
 export function HomePage() {
-  const { data, isLoading } = useBootstrap();
-  const openComposer = useTaskUi(state => state.openComposer);
+  const { data } = useBootstrap();
   const { data: tasks } = useTasks();
+  const openComposer = useTaskUi(state => state.openComposer);
+  const [scope, setScope] = useHomeScope();
   const [inviteOpen, setInviteOpen] = useState(false);
-  if (isLoading || !data || !tasks) return <ViewSkeleton variant="page" />;
+  useCurrentDay();
+  if (!data || !tasks) return <HomeSkeleton />;
 
-  const home: HomeData = {
-    me: data.me,
-    tasks,
-    members: data.members,
-    activity: data.activity,
-  };
+  const canInvite = can(data.me.role, 'workspace:manage');
+  const invite = canInvite ? () => setInviteOpen(true) : undefined;
+  const newTask = () => openComposer(scope === 'me' ? { assigneeId: data.me.id } : {});
+  const mine = scopedTasks(tasks, scope, data.me.id);
 
   return (
-    <div className="page">
-      <HomeHeader name={data.me.name} onInvite={() => setInviteOpen(true)} onNewTask={() => openComposer()} />
-      <GetStarted bootstrap={data} taskCount={tasks.length} onNewTask={() => openComposer()} onInvite={() => setInviteOpen(true)} />
-      <HomeStats data={home} />
-      <div className="grid2">
-        <div className="stack">
-          <MyTasksPanel data={home} />
+    <div className="page home">
+      <HomeHeader name={data.me.name} workspace={data.workspace.name} scope={scope} onScope={setScope} onInvite={invite} onNewTask={newTask} />
+      <GetStarted bootstrap={data} taskCount={tasks.length} onNewTask={newTask} onInvite={() => setInviteOpen(true)} />
+      {tasks.length === 0 ? (
+        <FirstTask onNewTask={newTask} />
+      ) : (
+        <div className="home-grid">
+          <DayPanel tasks={mine} scope={scope} meId={data.me.id} onNewTask={newTask} />
+          <PacePanel tasks={mine} />
+          <FlowPanel tasks={mine} scope={scope} meId={data.me.id} />
+          <TeamPanel tasks={tasks} members={data.members} onInvite={invite} />
+          <RecentActivityPanel activity={data.activity} members={data.members} tasks={tasks} meId={data.me.id} />
         </div>
-        <div className="stack">
-          <RecentActivityPanel data={home} />
-        </div>
-      </div>
-      <Modal open={inviteOpen} onClose={() => setInviteOpen(false)} title="Invite member">
+      )}
+      <Modal open={inviteOpen} onClose={() => setInviteOpen(false)} title={translate('home.inviteTitle')}>
         <InviteForm />
       </Modal>
     </div>

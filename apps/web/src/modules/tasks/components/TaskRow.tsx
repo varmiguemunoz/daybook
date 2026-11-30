@@ -54,15 +54,17 @@ function TaskRowCells({ task, assignee, members }: Pick<TaskRowProps, 'task' | '
 // Memoized: one edit in a long list re-rendered every row twice (800 renders for 400 tasks). Rows now re-render only when their own task changes.
 export const TaskRow = memo(function TaskRow({ task, assignee, members, template, selected, onToggle }: TaskRowProps) {
   const openTask = useTaskUi(state => state.openTask);
+  const isOpen = useTaskUi(state => state.openTaskId === task.id);
 
   return (
     <div
-      className={`trow ${task.status === 'done' ? 'done' : ''} ${selected ? 'sel' : ''}`.trim()}
+      className={`trow ${task.status === 'done' ? 'done' : ''} ${selected ? 'sel' : ''} ${isOpen ? 'open' : ''}`.replace(/\s+/g, ' ').trim()}
       style={{ ['--cols' as string]: template }}
       onClick={() => openTask(task.id)}
       onKeyDown={event => event.key === 'Enter' && event.target === event.currentTarget && openTask(task.id)}
       role="row"
       tabIndex={0}
+      data-task-id={task.id}
     >
       <div className="c-check" onClick={event => event.stopPropagation()}>
         <input type="checkbox" className="check" aria-label={translate('tasks.select', { title: task.title })} checked={selected} onChange={() => onToggle(task.id)} />

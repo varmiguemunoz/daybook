@@ -16,6 +16,7 @@ import { ViewSkeleton } from '@/modules/core/components/ViewState';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { BottomNav } from './BottomNav';
+import { useLanguageSync, useProfileTimeZone } from '@/modules/settings/hooks/use-profile-preferences';
 import { TaskOverlays } from './TaskOverlays';
 
 function SkipLink() {
@@ -40,6 +41,9 @@ export function Shell() {
   useSSE(data?.workspace.id, useSessionRecovery());
   const day = useCurrentDay();
   const locale = useI18n(state => state.locale);
+  const timeZone = useI18n(state => state.timeZone);
+  useProfileTimeZone(data?.me);
+  useLanguageSync();
   const { data: unread = [] } = useNotifications(true);
   useApplyTheme();
   usePetTaskEvents();
@@ -55,7 +59,7 @@ export function Shell() {
         <Sidebar me={data?.me} collapsed={collapsed} onToggle={toggleSidebar} />
         <main className="main sky sky-quiet" id="main">
           <Topbar me={data?.me} unread={unread.length} />
-          <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={`${day}:${locale}`}>
+          <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={`${day}:${locale}:${timeZone}`}>
             <ErrorBoundary key={pathname}>
               <Suspense fallback={<ViewSkeleton variant="page" />}>
                 <Outlet />

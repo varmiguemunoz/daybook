@@ -10,6 +10,7 @@ import { NotePane } from '../modules/notes/components/NotePane';
 import { NotesSidebar } from '../modules/notes/components/NotesSidebar';
 import { useUnsavedGuard } from '../modules/notes/hooks/use-unsaved-guard';
 import { useCreateNote } from '../modules/notes/services/queries';
+import { translate } from '@/modules/core/i18n/i18n';
 import { failureMessage } from '../modules/core/services/api-client';
 
 function useNotesLocation() {
@@ -31,12 +32,12 @@ function NotesHome({ onCreate }: { onCreate: () => void }) {
     <div className="notes-doc notes-blank">
       <EmptyState
         icon="notebook-pen"
-        title="Pick a note to read"
-        text={`Choose one from the list, or start a new one. While editing, ${MOD}+S saves.`}
+        title={translate('notes.pickTitle')}
+        text={translate('notes.pickText', { mod: MOD })}
         action={
           <button type="button" className="btn btn-primary btn-sm" onClick={onCreate}>
             <Icon name="plus" size={14} />
-            New note
+            {translate('notes.newNote')}
           </button>
         }
       />
@@ -49,7 +50,7 @@ function useNewNote(guard: ReturnType<typeof useUnsavedGuard>, go: ReturnType<ty
   const create = useCreateNote();
   const [fresh, setFresh] = useState<string | null>(null);
 
-  function createNote(targetFolder: string | null, title = 'Untitled') {
+  function createNote(targetFolder: string | null, title = translate('notes.untitled')) {
     guard.run(() =>
       create.mutate(
         { title, folderId: targetFolder, body: '' },
@@ -58,7 +59,7 @@ function useNewNote(guard: ReturnType<typeof useUnsavedGuard>, go: ReturnType<ty
             setFresh(note.id);
             go({ note: note.id, folder: note.folderId });
           },
-          onError: error => showToast(failureMessage(error, 'Could not create the note'), 'error'),
+          onError: error => showToast(failureMessage(error, translate('notes.createFailed')), 'error'),
         },
       ),
     );
@@ -71,9 +72,9 @@ function LeaveDialog({ guard }: { guard: ReturnType<typeof useUnsavedGuard> }) {
   return (
     <ConfirmDialog
       open={guard.pending}
-      title="Leave without saving?"
-      message="This note has unsaved changes. They will be lost if you continue."
-      confirmLabel="Discard changes"
+      title={translate('notes.leaveTitle')}
+      message={translate('notes.leaveText')}
+      confirmLabel={translate('notes.leaveConfirm')}
       onConfirm={guard.confirm}
       onClose={guard.cancel}
     />

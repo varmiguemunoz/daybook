@@ -54,6 +54,17 @@ function FilterMenu({ filter, members, onChange }: Props) {
 
   return (
     <div role="menu" aria-label={translate('tasks.filter')}>
+      {filter.focus && (
+        <>
+          <FilterGroup
+            title={translate('focus.title')}
+            options={[{ value: filter.focus, label: translate(`focus.${filter.focus}`), icon: <Icon name="crosshair" size={14} /> }]}
+            selected={[filter.focus]}
+            onToggle={() => onChange({ ...filter, focus: null })}
+          />
+          <div className="msep" />
+        </>
+      )}
       <FilterGroup
         title={translate('group.status')}
         options={statusOptions()}
@@ -79,7 +90,7 @@ function FilterMenu({ filter, members, onChange }: Props) {
           <div className="msep" />
           <button type="button" className="mi" role="menuitem" onClick={() => onChange(EMPTY_FILTER)}>
             <Icon name="x" size={14} />
-            Clear filters
+            {translate('toolbar.clearFilters')}
           </button>
         </>
       )}
@@ -107,6 +118,18 @@ export function TaskFilters({ filter, members, onChange }: Props) {
       <Popover open={Boolean(anchor)} anchor={anchor} onClose={() => setAnchor(null)} className="pop enter">
         <FilterMenu filter={filter} members={members} onChange={onChange} />
       </Popover>
+      {filter.focus && (
+        <button
+          type="button"
+          className="focus-chip"
+          onClick={() => onChange({ ...filter, focus: null })}
+          aria-label={translate('focus.clear', { name: translate(`focus.${filter.focus}`) })}
+        >
+          <Icon name="crosshair" size={13} />
+          {translate(`focus.${filter.focus}`)}
+          <Icon name="x" size={13} />
+        </button>
+      )}
     </>
   );
 }

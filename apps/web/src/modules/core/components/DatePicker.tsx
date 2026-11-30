@@ -64,6 +64,19 @@ export function DatePicker({ value, onChange, label = translate('tasks.dueDate')
               setOpen(false);
             }}
           />
+          {value && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm dp-clear"
+              onClick={() => {
+                onChange('');
+                setOpen(false);
+              }}
+            >
+              <Icon name="x" size={13} />
+              {translate('drawer.clearDate')}
+            </button>
+          )}
         </div>
       </Popover>
     </>

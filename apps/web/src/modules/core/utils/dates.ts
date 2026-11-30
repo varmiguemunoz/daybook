@@ -1,4 +1,4 @@
-import { getLocale } from '@/modules/core/i18n/i18n';
+import { getLocale, getTimeZone } from '@/modules/core/i18n/i18n';
 
 const DAY = 86_400_000;
 
@@ -26,8 +26,38 @@ function startOfDay(date: Date): Date {
   return copy;
 }
 
+const partFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function zonedParts(timestamp: number): Record<'year' | 'month' | 'day' | 'hour', number> {
+  const timeZone = getTimeZone();
+  let formatter = partFormatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' });
+    partFormatters.set(timeZone, formatter);
+  }
+  const parts = Object.fromEntries(formatter.formatToParts(timestamp).map(part => [part.type, Number(part.value)]));
+  return { year: parts.year ?? 1970, month: parts.month ?? 1, day: parts.day ?? 1, hour: parts.hour ?? 0 };
+}
+
+export function dayOf(timestamp: number): Date {
+  const { year, month, day } = zonedParts(timestamp);
+  return new Date(year, month - 1, day);
+}
+
+export function hourNow(): number {
+  return zonedParts(Date.now()).hour;
+}
+
 export function today(): Date {
-  return startOfDay(new Date());
+  return dayOf(Date.now());
+}
+
+export function formatTime(timestamp: number): string {
+  return new Intl.DateTimeFormat(getLocale(), { timeZone: getTimeZone(), hour: '2-digit', minute: '2-digit' }).format(timestamp);
+}
+
+export function formatDateTime(timestamp: number): string {
+  return new Intl.DateTimeFormat(getLocale(), { timeZone: getTimeZone(), dateStyle: 'medium', timeStyle: 'short' }).format(timestamp);
 }
 
 export function parseDate(value: string | null | undefined): Date | null {
@@ -75,13 +105,13 @@ export function timeAgo(timestamp: number): string {
   if (hours < 24) return format.format(-hours, 'hour');
   const days = Math.round(hours / 24);
   if (days < 7) return format.format(-days, 'day');
-  return formatDate(isoDate(new Date(timestamp)));
+  return formatDate(isoDate(dayOf(timestamp)));
 }
 
 export function dayBucket(timestamp: number): string {
-  const delta = diffDays(new Date(timestamp), today());
+  const delta = diffDays(dayOf(timestamp), today());
   if (delta === 0 || delta === -1) return relativeDay(delta);
-  return formatDate(isoDate(new Date(timestamp)));
+  return formatDate(isoDate(dayOf(timestamp)));
 }
 
 export function isOverdue(dueDate: string | null, status: string): boolean {

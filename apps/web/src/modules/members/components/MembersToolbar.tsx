@@ -1,4 +1,6 @@
-import { ROLE_LABELS, ROLES } from '@daybook/domain';
+import { ROLES, type Role } from '@daybook/domain';
+import { translate } from '@/modules/core/i18n/i18n';
+import { roleName } from '@/modules/core/i18n/vocab-names';
 import { Icon } from '../../core/components/Icon';
 
 interface Props {
@@ -15,16 +17,16 @@ export function MembersToolbar({ query, role, onQuery, onRole }: Props) {
         <Icon name="search" size={13} />
         <input
           className="input search-sm"
-          placeholder="Search by name or email"
-          aria-label="Search members"
+          placeholder={translate('members.search')}
+          aria-label={translate('members.searchLabel')}
           value={query}
           onChange={event => onQuery(event.target.value)}
         />
       </div>
-      <div className="seg">
+      <div className="seg" role="group" aria-label={translate('members.roleFilter')}>
         {['all', ...ROLES].map(value => (
-          <button key={value} type="button" className={role === value ? 'on' : ''} onClick={() => onRole(value)}>
-            {value === 'all' ? 'All' : ROLE_LABELS[value as (typeof ROLES)[number]]}
+          <button key={value} type="button" className={role === value ? 'on' : ''} aria-pressed={role === value} onClick={() => onRole(value)}>
+            {value === 'all' ? translate('members.allRoles') : roleName(value as Role)}
           </button>
         ))}
       </div>

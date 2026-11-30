@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ErrorState, ViewSkeleton } from '@/modules/core/components/ViewState';
 import { translate } from '@/modules/core/i18n/i18n';
 import { PageHeader } from '../modules/core/components/PageHeader';
 import { SearchField } from '../modules/core/components/SearchField';
-import { monthName, today, addDays, formatDate, isoDate, startOfWeek } from '../modules/core/utils/dates';
+import { monthName, today, addDays, formatDate, isoDate, parseDate, startOfWeek } from '../modules/core/utils/dates';
 import { CalendarToolbar, type CalendarMode } from '../modules/views/components/CalendarToolbar';
 import { CalendarGrid } from '../modules/views/components/CalendarGrid';
 import { useTaskView } from '../modules/tasks/hooks/use-task-view';
@@ -23,8 +24,9 @@ function rangeLabel(start: Date): string {
 
 export function CalendarPage() {
   const view = useTaskView('calendar');
-  const [mode, setMode] = useState<CalendarMode>('month');
-  const [cursor, setCursor] = useState(today);
+  const [params] = useSearchParams();
+  const [mode, setMode] = useState<CalendarMode>(params.get('mode') === 'week' ? 'week' : 'month');
+  const [cursor, setCursor] = useState(() => parseDate(params.get('date')) ?? today());
 
   const shift = (delta: number) =>
     setCursor(current => (mode === 'month' ? new Date(current.getFullYear(), current.getMonth() + delta, 1) : addDays(current, delta * WEEK_LENGTH)));

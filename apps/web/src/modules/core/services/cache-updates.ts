@@ -1,5 +1,5 @@
-import type { QueryClient } from '@tanstack/react-query';
-import type { Activity, Comment, Task } from '@daybook/domain';
+import type { InfiniteData, QueryClient } from '@tanstack/react-query';
+import { activityMatches, type Activity, type ActivityKind, type ActivityPage, type Comment, type Task } from '@daybook/domain';
 import type { Bootstrap } from '@/modules/workspace/services/queries';
 import { queryKeys } from './api-client';
 
@@ -76,7 +76,19 @@ export function dropComment(client: QueryClient, taskId: string, id: string): vo
   client.setQueryData<Comment[]>(queryKeys.comments(taskId), list => removeById(list, id));
 }
 
+type FeedKey = readonly ['activity', 'feed', ActivityKind, string];
+
+function withNewestActivity(feed: InfiniteData<ActivityPage> | undefined, activity: Activity): InfiniteData<ActivityPage> | undefined {
+  const [first, ...rest] = feed?.pages ?? [];
+  if (!feed || !first || feed.pages.some(page => page.items.some(entry => entry.id === activity.id))) return feed;
+  return { ...feed, pages: [{ ...first, items: [activity, ...first.items] }, ...rest] };
+}
+
 export function addActivity(client: QueryClient, activity: Activity): void {
-  client.setQueriesData<Activity[]>({ queryKey: ['activity'] }, list => (Array.isArray(list) ? prependUnique(list, activity) : list));
+  for (const [key] of client.getQueriesData<InfiniteData<ActivityPage>>({ queryKey: ['activity', 'feed'] })) {
+    const [, , kind, actor] = key as unknown as FeedKey;
+    if (!activityMatches(activity, kind, actor === 'everyone' ? null : actor)) continue;
+    client.setQueryData<InfiniteData<ActivityPage>>(key, feed => withNewestActivity(feed, activity));
+  }
   client.setQueryData<Bootstrap>(queryKeys.bootstrap, data => (data ? { ...data, activity: prependUnique(data.activity, activity) ?? data.activity } : data));
 }

@@ -5,6 +5,7 @@ import { removeById, upsertById } from '@/modules/core/services/cache-updates';
 import { showToast } from '@/modules/core/components/Toast';
 import { translate } from '@/modules/core/i18n/i18n';
 import type { Bootstrap } from '@/modules/workspace/services/queries';
+import { withoutComment } from '../lib/threads';
 
 type Snapshot = { previous?: Comment[] };
 
@@ -24,10 +25,12 @@ function draftComment(client: QueryClient, taskId: string, input: CreateCommentI
     workspaceId: '',
     taskId,
     authorId: myMemberId(client),
+    parentId: input.parentId ?? null,
     body: input.body,
     reactions: {},
     createdAt: Date.now(),
     editedAt: null,
+    deletedAt: null,
   };
 }
 
@@ -96,7 +99,7 @@ export function useDeleteComment(taskId: string) {
     mutationFn: id => apiFetch(`/api/comments/${id}`, { method: 'DELETE' }),
     onMutate: async id => {
       const saved = await cache.snapshot();
-      cache.write(list => removeById(list, id));
+      cache.write(list => withoutComment(list, id));
       return saved;
     },
     onError: (_error, _id, saved) => {

@@ -14,15 +14,17 @@ export const commentSchema = z.object({
   workspaceId: idSchema,
   taskId: idSchema,
   authorId: idSchema,
-  body: commentBody,
+  parentId: idSchema.nullable().default(null),
+  body: z.string().max(4_000),
   reactions: reactionSchema.default({}),
   createdAt: timestampSchema,
   editedAt: timestampSchema.nullable().default(null),
+  deletedAt: timestampSchema.nullable().default(null),
 });
 
 export type Comment = z.infer<typeof commentSchema>;
 
-export const createCommentInputSchema = z.object({ body: commentBody });
+export const createCommentInputSchema = z.object({ body: commentBody, parentId: idSchema.nullable().optional() });
 
 export const updateCommentInputSchema = z.object({ body: commentBody });
 

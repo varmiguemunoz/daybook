@@ -45,6 +45,10 @@
 .trow.sel {
   background: var(--accent-soft);
 }
+.trow.open {
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
 .trow > div {
   padding: 0 8px;
   min-width: 0;

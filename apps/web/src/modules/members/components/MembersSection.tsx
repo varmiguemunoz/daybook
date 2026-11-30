@@ -9,6 +9,7 @@ import { useBootstrap } from '../../workspace/services/queries';
 import { useCanManageOrganization, useMembers } from '../services/queries';
 import { InviteForm } from './InviteForm';
 import { MembersTable } from './MembersTable';
+import { translate } from '@/modules/core/i18n/i18n';
 import { MembersToolbar } from './MembersToolbar';
 
 function filterMembers(members: Member[], role: string, query: string): Member[] {
@@ -38,16 +39,16 @@ export function MembersSection() {
         {canManage && (
           <button className="btn btn-primary btn-sm" type="button" onClick={() => setInviteOpen(true)}>
             <Icon name="user-plus" size={14} />
-            Invite member
+            {translate('members.invite')}
           </button>
         )}
       </div>
       {visible.length ? (
         <MembersTable members={visible} tasks={tasks} teams={teams} meId={bootstrap?.me.id ?? ''} />
       ) : (
-        <EmptyState icon="search-x" title="No members found" text="No members match that search." className="sm" />
+        <EmptyState icon="search-x" title={translate('members.emptyTitle')} text={translate('members.emptyText')} className="sm" />
       )}
-      <Modal open={inviteOpen} onClose={() => setInviteOpen(false)} title="Invite member">
+      <Modal open={inviteOpen} onClose={() => setInviteOpen(false)} title={translate('members.invite')}>
         <InviteForm />
       </Modal>
     </>

@@ -1,6 +1,7 @@
 import type { Member, Priority, Task, TaskStatus } from '@daybook/domain';
 import { PRIORITIES, PRIORITY_WEIGHT, TASK_STATUSES } from '@daybook/domain';
 import { diffDays, parseDate, today } from '../../core/utils/dates';
+import { matchesFocus, type TaskFocus } from '@/modules/tasks/lib/task-focus';
 import { priorityName, statusName } from '@/modules/core/i18n/vocab-names';
 import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
@@ -17,12 +18,13 @@ export interface TaskFilter {
   status: TaskStatus[];
   priority: Priority[];
   assignee: string[];
+  focus: TaskFocus | null;
 }
 
 export type TaskDefaults = Partial<Pick<Task, 'status' | 'priority' | 'assigneeId' | 'dueDate'>>;
 
 export const UNASSIGNED = 'none';
-export const EMPTY_FILTER: TaskFilter = { status: [], priority: [], assignee: [] };
+export const EMPTY_FILTER: TaskFilter = { status: [], priority: [], assignee: [], focus: null };
 
 const SORTERS: Record<SortBy, (task: Task) => string | number> = {
   manual: task => task.order,
@@ -51,6 +53,7 @@ export function searchTasks(tasks: Task[], query: string): Task[] {
 function matchesFilter(task: Task, filter: TaskFilter): boolean {
   if (filter.status.length && !filter.status.includes(task.status)) return false;
   if (filter.priority.length && !filter.priority.includes(task.priority)) return false;
+  if (filter.focus && !matchesFocus(task, filter.focus, today())) return false;
   return !filter.assignee.length || filter.assignee.includes(task.assigneeId ?? UNASSIGNED);
 }
 
@@ -59,7 +62,7 @@ export function filterTasks(tasks: Task[], query: string, filter: TaskFilter): T
 }
 
 export function activeFilterCount(filter: TaskFilter): number {
-  return filter.status.length + filter.priority.length + filter.assignee.length;
+  return filter.status.length + filter.priority.length + filter.assignee.length + (filter.focus ? 1 : 0);
 }
 
 export function groupDefaults(group: GroupBy, key: string): TaskDefaults {

@@ -31,3 +31,7 @@ export function organizationRequired(): AppError {
 export function invalidInput(issues: unknown): AppError {
   return new AppError(422, 'Invalid input', issues);
 }
+
+export function badRequest(message: string): AppError {
+  return new AppError(400, message);
+}

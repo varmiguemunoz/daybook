@@ -86,7 +86,7 @@ interface TableRowProps {
 // Memoized for the same reason as the list rows: one edit should not re-render the whole table.
 const TableRow = memo(function TableRow({ task, assignee, members, selected, onToggle, onOpen }: TableRowProps) {
   return (
-    <tr className={selected ? 'sel' : ''} onClick={() => onOpen(task.id)} style={{ cursor: 'pointer' }}>
+    <tr className={selected ? 'sel' : ''} data-task-id={task.id} onClick={() => onOpen(task.id)} style={{ cursor: 'pointer' }}>
       <TaskCells columns={COLUMN_IDS} context={{ task, assignee, members, selected, onSelect: () => onToggle(task.id) }} />
     </tr>
   );

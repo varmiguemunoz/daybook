@@ -19,8 +19,8 @@ interface Props<Value extends string> {
 
 const stop = (event: SyntheticEvent) => event.stopPropagation();
 
-function moveFocus(list: HTMLElement, key: string): boolean {
-  const items = [...list.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]')];
+export function moveFocus(list: HTMLElement, key: string): boolean {
+  const items = [...list.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"], [role="menuitemcheckbox"]')];
   const current = items.indexOf(document.activeElement as HTMLButtonElement);
   const targets: Record<string, number> = { ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: items.length - 1 };
   const next = targets[key];

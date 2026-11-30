@@ -24,13 +24,13 @@ export const commentTools = [
   defineTool({
     name: 'add_comment',
     title: 'Add comment',
-    description: 'Comment on a task as the user. The assignee is notified.',
+    description: 'Comment on a task as the user. The assignee is notified. Pass parentId to reply to a top-level comment.',
     access: 'write',
     input: scoped({ task: taskRef, ...createCommentInputSchema.shape }),
-    run: async (call, { task, body }) => {
+    run: async (call, { task, body, parentId }) => {
       const { workspace, member } = await call.scope('comment:write');
       const { repositories } = call.session.deps;
-      const comment = await createComment(repositories, workspace.id, await taskIdOf(repositories, workspace.id, task), member.id, { body });
+      const comment = await createComment(repositories, workspace.id, await taskIdOf(repositories, workspace.id, task), member.id, { body, parentId });
       return reply(`Commented on ${task}.`, { comment });
     },
   }),
@@ -39,7 +39,7 @@ export const commentTools = [
     title: 'Edit comment',
     description: "Replace the text of one of the user's own comments.",
     access: 'write',
-    input: scoped({ comment: commentId, ...createCommentInputSchema.shape }),
+    input: scoped({ comment: commentId, body: createCommentInputSchema.shape.body }),
     run: async (call, args) => {
       const { workspace, member } = await call.scope('comment:write');
       const comment = await updateComment(call.session.deps.repositories, workspace.id, args.comment, member, args.body);

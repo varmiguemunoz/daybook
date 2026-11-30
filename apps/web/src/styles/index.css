@@ -12,10 +12,13 @@
 @import './views/timeline.css';
 @import './views/projects-files.css';
 @import './overlays.css';
+@import './task-drawer.css';
 @import './states.css';
 @import './pages/settings.css';
 @import './pages/auth.css';
 @import './pages/notes.css';
+@import './pages/feed.css';
+@import './pages/home.css';
 @import './pet.css';
 @import './motion.css';
 @import './responsive.css';

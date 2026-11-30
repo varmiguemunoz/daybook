@@ -1,10 +1,27 @@
-import { useQuery } from '@tanstack/react-query';
-import { apiFetch, queryKeys } from '../../core/services/api-client';
-import type { Activity } from '@daybook/domain';
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
+import type { ActivityKind, ActivityPage } from '@daybook/domain';
+import { apiFetch, queryKeys } from '@/modules/core/services/api-client';
 
-export function useActivity(limit = 20) {
-  return useQuery({
-    queryKey: queryKeys.activity(limit),
-    queryFn: () => apiFetch<Activity[]>(`/api/activity?limit=${limit}`),
+const PAGE_SIZE = 30;
+
+export interface ActivityFilter {
+  kind: ActivityKind;
+  actorId: string | null;
+}
+
+function feedUrl({ kind, actorId }: ActivityFilter, cursor: string | null): string {
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE), kind });
+  if (actorId) params.set('actor', actorId);
+  if (cursor) params.set('before', cursor);
+  return `/api/activity?${params}`;
+}
+
+export function useActivityFeed(filter: ActivityFilter) {
+  return useInfiniteQuery({
+    queryKey: queryKeys.activityFeed(filter.kind, filter.actorId),
+    queryFn: ({ pageParam }) => apiFetch<ActivityPage>(feedUrl(filter, pageParam)),
+    initialPageParam: null as string | null,
+    getNextPageParam: page => page.nextCursor,
+    placeholderData: keepPreviousData,
   });
 }

@@ -9,6 +9,7 @@ import { useTaskUi } from '../states/task-ui-store';
 import type { useTaskSelection } from '../hooks/use-task-selection';
 import { TaskRow } from './TaskRow';
 import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
+import { moveFocusWithArrows } from '@/modules/core/hooks/use-roving-list';
 
 type Selection = ReturnType<typeof useTaskSelection>;
 
@@ -99,7 +100,7 @@ export function TaskTable({ tasks, members, memberById, group, selection }: Prop
   if (!tasks.length) return <EmptyState icon="list-checks" title={translate('tasks.emptyTitle')} text={translate('tasks.emptyText')} />;
 
   return (
-    <div className="tlist" role="table" aria-label={translate('tasks.listLabel')}>
+    <div className="tlist" role="table" aria-label={translate('tasks.listLabel')} onKeyDown={event => moveFocusWithArrows(event, '.trow')}>
       <div className="thead" style={{ ['--cols' as string]: TEMPLATE }} role="row">
         <div>
           <input type="checkbox" className="check" aria-label={translate('tasks.selectAll')} checked={selection.allSelected} onChange={selection.toggleAll} />

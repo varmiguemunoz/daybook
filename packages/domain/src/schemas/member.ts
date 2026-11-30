@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ROLES } from '../vocab/role';
-import { colorSchema, emailSchema, idSchema, nonEmptyText, timestampSchema } from './primitives';
+import { colorSchema, emailSchema, idSchema, nonEmptyText, timeZoneSchema, timestampSchema } from './primitives';
 
 export const MEMBER_STATUSES = ['active', 'invited', 'disabled'] as const;
 
@@ -23,7 +23,7 @@ export type Member = z.infer<typeof memberSchema>;
 export const updateMemberInputSchema = z
   .object({
     title: z.string().max(80),
-    timezone: z.string().max(64),
+    timezone: timeZoneSchema,
   })
   .partial();
 

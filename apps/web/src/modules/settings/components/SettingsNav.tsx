@@ -1,47 +1,53 @@
-import { Icon } from '../../core/components/Icon';
+import { Icon } from '@/modules/core/components/Icon';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
 interface Entry {
   key: string;
-  label: string;
   icon: string;
 }
 
-const GROUPS: Array<[string, Entry[]]> = [
+const GROUPS: Array<[MessageKey, Entry[]]> = [
   [
-    'General',
+    'settings.groupGeneral',
     [
-      { key: 'workspace', label: 'Workspace', icon: 'building-2' },
-      { key: 'appearance', label: 'Appearance', icon: 'palette' },
+      { key: 'workspace', icon: 'building-2' },
+      { key: 'appearance', icon: 'palette' },
     ],
   ],
   [
-    'Workspace',
+    'settings.groupWorkspace',
     [
-      { key: 'members', label: 'Members', icon: 'users' },
-      { key: 'teams', label: 'Teams', icon: 'users-round' },
-      { key: 'permissions', label: 'Permissions', icon: 'shield' },
+      { key: 'members', icon: 'users' },
+      { key: 'teams', icon: 'users-round' },
+      { key: 'permissions', icon: 'shield' },
     ],
   ],
   [
-    'Personal',
+    'settings.groupPersonal',
     [
-      { key: 'profile', label: 'Profile', icon: 'user' },
-      { key: 'assistants', label: 'AI assistants', icon: 'plug' },
-      { key: 'shortcuts', label: 'Keyboard shortcuts', icon: 'keyboard' },
+      { key: 'profile', icon: 'user' },
+      { key: 'assistants', icon: 'plug' },
+      { key: 'shortcuts', icon: 'keyboard' },
     ],
   ],
 ];
 
 export function SettingsNav({ section, onSelect }: { section: string; onSelect: (key: string) => void }) {
   return (
-    <nav className="set-nav" aria-label="Settings">
+    <nav className="set-nav" aria-label={translate('settings.navLabel')}>
       {GROUPS.map(([group, entries]) => (
         <div key={group}>
-          <div className="gh">{group}</div>
+          <div className="gh">{translate(group)}</div>
           {entries.map(entry => (
-            <button key={entry.key} type="button" className={`sitem ${section === entry.key ? 'on' : ''}`.trim()} onClick={() => onSelect(entry.key)}>
+            <button
+              key={entry.key}
+              type="button"
+              className={`sitem ${section === entry.key ? 'on' : ''}`.trim()}
+              aria-current={section === entry.key ? 'page' : undefined}
+              onClick={() => onSelect(entry.key)}
+            >
               <Icon name={entry.icon} size={15} />
-              <span>{entry.label}</span>
+              <span>{translate(`settingsNav.${entry.key}` as MessageKey)}</span>
             </button>
           ))}
         </div>

@@ -3,6 +3,7 @@ import { useOrganization } from '@clerk/react';
 import { WorkspaceLogo } from '../../core/components/Brand';
 import { showToast } from '../../core/components/Toast';
 import { useCanManageOrganization } from '../../members/services/queries';
+import { translate } from '@/modules/core/i18n/i18n';
 
 const LOGO_COLOR = '#1D1C1A';
 
@@ -12,10 +13,10 @@ function WorkspaceIdentity({ name }: { name: string }) {
       <WorkspaceLogo name={name || 'W'} color={LOGO_COLOR} size={52} />
       <div>
         <div className="label" style={{ marginBottom: 6 }}>
-          Workspace icon
+          {translate('settings.workspaceIcon')}
         </div>
         <div className="faint" style={{ fontSize: 12.5 }}>
-          Generated from the workspace name.
+          {translate('settings.workspaceIconHint')}
         </div>
       </div>
     </div>
@@ -27,17 +28,17 @@ function WorkspaceRows({ name, slug, editable, onName }: { name: string; slug: s
     <>
       <div className="srow">
         <div>
-          <div className="t">Workspace name</div>
-          <div className="d">Shown in the sidebar and invites.</div>
+          <div className="t">{translate('settings.workspaceName')}</div>
+          <div className="d">{translate('settings.workspaceNameHint')}</div>
         </div>
         <div className="row">
-          <input className="input" value={name} onChange={event => onName(event.target.value)} disabled={!editable} aria-label="Workspace name" />
+          <input className="input" value={name} onChange={event => onName(event.target.value)} disabled={!editable} aria-label={translate('settings.workspaceName')} />
         </div>
       </div>
       <div className="srow">
         <div>
-          <div className="t">Workspace URL</div>
-          <div className="d">Used in links shared with your team.</div>
+          <div className="t">{translate('settings.workspaceUrl')}</div>
+          <div className="d">{translate('settings.workspaceUrlHint')}</div>
         </div>
         <div className="row">
           <span className="faint num">{slug}</span>
@@ -56,9 +57,9 @@ function useRenameWorkspace() {
     setPending(true);
     try {
       await organization.update({ name });
-      showToast('Workspace updated', 'success');
+      showToast(translate('settings.workspaceUpdated'), 'success');
     } catch {
-      showToast('Failed to update workspace', 'error');
+      showToast(translate('settings.workspaceFailed'), 'error');
     } finally {
       setPending(false);
     }
@@ -75,15 +76,15 @@ export function WorkspaceSection() {
 
   return (
     <>
-      <h1>Workspace</h1>
-      <p className="lead">Settings that apply to everyone in this workspace.</p>
+      <h1>{translate('settings.workspaceTitle')}</h1>
+      <p className="lead">{translate('settings.workspaceLead')}</p>
       <div className="sblock" style={{ marginTop: 0 }}>
         <WorkspaceIdentity name={name} />
         <WorkspaceRows name={name} slug={organization?.slug ?? ''} editable={editable} onName={setName} />
         {editable && (
           <div className="row" style={{ justifyContent: 'flex-end', marginTop: 12 }}>
             <button className="btn btn-primary" type="button" onClick={() => rename(name.trim())} disabled={pending || !name.trim()}>
-              {pending ? 'Saving…' : 'Save'}
+              {pending ? translate('settings.saving') : translate('settings.save')}
             </button>
           </div>
         )}

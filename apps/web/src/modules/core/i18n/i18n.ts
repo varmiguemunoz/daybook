@@ -45,16 +45,28 @@ function persist(locale: Locale): void {
 
 interface I18nState {
   locale: Locale;
+  timeZone: string;
   setLocale: (locale: Locale) => void;
+  setTimeZone: (timeZone: string) => void;
+}
+
+export function browserTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 }
 
 export const useI18n = create<I18nState>(set => ({
   locale: storedLocale() ?? browserLocale(),
+  timeZone: browserTimeZone(),
   setLocale: locale => {
     persist(locale);
     set({ locale });
   },
+  setTimeZone: timeZone => set({ timeZone }),
 }));
+
+export function getTimeZone(): string {
+  return useI18n.getState().timeZone;
+}
 
 export function getLocale(): Locale {
   return useI18n.getState().locale;
