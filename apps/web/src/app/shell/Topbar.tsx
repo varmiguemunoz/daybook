@@ -1,30 +1,37 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { Member } from '@daybook/domain';
 import { Icon } from '../../modules/core/components/Icon';
 import { Avatar } from '../../modules/core/components/Avatar';
 import { useUiStore } from '../../modules/core/states/ui-store';
 import { MOD } from '../../modules/core/utils/platform';
+import { useT, type MessageKey } from '@/modules/core/i18n/i18n';
 import { PRIMARY_NAV, WORKSPACE_NAV } from './nav-items';
 
-function labelFor(pathname: string): string {
+function labelKeyFor(pathname: string): MessageKey {
   const match = [...WORKSPACE_NAV, ...PRIMARY_NAV].find(entry => entry.to === pathname);
-  if (match) return match.label;
-  if (pathname.startsWith('/settings')) return 'Settings';
-  if (pathname.startsWith('/teams')) return 'Teams';
-  return 'Home';
+  if (match) return match.labelKey;
+  if (pathname.startsWith('/settings')) return 'nav.settings';
+  if (pathname.startsWith('/teams')) return 'nav.teams';
+  return 'nav.home';
 }
 
 function Breadcrumbs() {
   const { pathname } = useLocation();
-  const label = labelFor(pathname);
+  const t = useT();
+  const label = t(labelKeyFor(pathname));
+
+  useEffect(() => {
+    document.title = `${label} · Sprintos`;
+  }, [label]);
 
   return (
-    <nav className="crumbs trunc" aria-label="Breadcrumb">
+    <nav className="crumbs trunc" aria-label={t('nav.breadcrumb')}>
       {pathname === '/' ? (
         <button className="cur">{label}</button>
       ) : (
         <>
-          <Link to="/">Home</Link>
+          <Link to="/">{t('nav.home')}</Link>
           <span className="sep">/</span>
           <button className="cur">{label}</button>
         </>
@@ -35,17 +42,18 @@ function Breadcrumbs() {
 
 export function Topbar({ me, unread }: { me?: Member; unread: number }) {
   const openPalette = useUiStore(state => state.setCommandPaletteOpen);
+  const t = useT();
 
   return (
     <header className="topbar">
       <Breadcrumbs />
       <span className="sp" />
-      <button className="topsearch" type="button" onClick={() => openPalette(true)} aria-label="Search and commands">
+      <button className="topsearch" type="button" onClick={() => openPalette(true)} aria-label={t('shell.searchLabel')}>
         <Icon name="search" size={14} />
-        <span className="lbltxt">Search or jump to…</span>
+        <span className="lbltxt">{t('shell.searchPlaceholder')}</span>
         <span className="kbd">{MOD}K</span>
       </button>
-      <Link to="/notifications" className="ibtn" data-tip="Notifications" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
+      <Link to="/notifications" className="ibtn" data-tip={t('nav.notifications')} aria-label={unread ? t('shell.notificationsUnread', { count: unread }) : t('nav.notifications')}>
         <Icon name="bell" size={16} />
         {unread > 0 && (
           <span
@@ -57,12 +65,12 @@ export function Topbar({ me, unread }: { me?: Member; unread: number }) {
               height: 7,
               borderRadius: '50%',
               background: 'var(--accent)',
-              boxShadow: '0 0 0 2px var(--surface)',
+              boxShadow: '0 0 0 2px var(--bg)',
             }}
           />
         )}
       </Link>
-      <button className="ibtn hide-m" type="button" aria-label="Account menu" style={{ width: 'auto', padding: '0 2px' }}>
+      <button className="ibtn hide-m" type="button" aria-label={t('shell.accountMenu')} style={{ width: 'auto', padding: '0 2px' }}>
         <Avatar member={me} className="md" tip={false} />
       </button>
     </header>

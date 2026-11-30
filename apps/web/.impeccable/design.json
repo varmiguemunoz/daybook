@@ -1,182 +1,251 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T04:19:19.067325+00:00",
-  "title": "Design System: Daybook",
+  "generatedAt": "2026-11-30T00:58:17.032129+00:00",
+  "title": "Design System: Sprintos",
   "extensions": {
     "colorMeta": {
-      "ink-indigo": {
+      "purple": {
         "role": "primary",
-        "displayName": "Ink Indigo",
-        "tonalRamp": ["#1c2259", "#27307f", "#3542a6", "#4b5bd6", "#6f7de0", "#97a1ea", "#c0c6f3", "#e6e8fb"]
+        "displayName": "Nebula Purple",
+        "purpose": "Primary button fill and glows.",
+        "tonalRamp": [
+          "#201339",
+          "#351c63",
+          "#4a2295",
+          "#5f24d1",
+          "#8456dc",
+          "#ab8fe1",
+          "#d0c2ea",
+          "#f1edf8"
+        ]
       },
-      "ink-indigo-night": {
+      "purple-soft": {
         "role": "primary",
-        "displayName": "Ink Indigo Night",
-        "purpose": "Accent in dark mode."
+        "displayName": "Soft Purple",
+        "purpose": "Links, focus and active navigation in the dark theme.",
+        "tonalRamp": [
+          "#1c103c",
+          "#2d1769",
+          "#3d199f",
+          "#4c16df",
+          "#754ce6",
+          "#a188e7",
+          "#cbbfee",
+          "#efecf9"
+        ]
       },
-      "warm-paper": {
+      "deep": {
+        "role": "primary",
+        "displayName": "Deep Purple",
+        "purpose": "Graticule hairlines; strong links in light.",
+        "tonalRamp": [
+          "#201b31",
+          "#352b55",
+          "#4a3a7e",
+          "#6047ad",
+          "#8472c0",
+          "#ab9fd0",
+          "#d0cae2",
+          "#f1eff5"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Live Turquoise",
+        "purpose": "Only what is live.",
+        "tonalRamp": [
+          "#143934",
+          "#1d635a",
+          "#239586",
+          "#25cfba",
+          "#57dbca",
+          "#8fe0d6",
+          "#c2eae5",
+          "#edf8f6"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Coral",
+        "purpose": "Overdue, destructive, errors.",
+        "tonalRamp": [
+          "#3b1117",
+          "#671822",
+          "#9c1c2c",
+          "#da1a33",
+          "#e34f62",
+          "#e58a95",
+          "#edc0c5",
+          "#f8ecee"
+        ]
+      },
+      "abyss": {
         "role": "neutral",
-        "displayName": "Warm Paper",
-        "dark": "#1a1a19"
+        "displayName": "Abyss",
+        "purpose": "Dark canvas.",
+        "tonalRamp": [
+          "#1f1c31",
+          "#322c54",
+          "#463b7d",
+          "#5a49ac",
+          "#8073bf",
+          "#a8a0cf",
+          "#cecbe2",
+          "#f0eff5"
+        ]
       },
-      "sidebar-linen": {
+      "night": {
         "role": "neutral",
-        "displayName": "Sidebar Linen",
-        "dark": "#151514"
+        "displayName": "Night",
+        "purpose": "Sidebar, panels, cards.",
+        "tonalRamp": [
+          "#201d30",
+          "#342e52",
+          "#493e79",
+          "#5e4ea6",
+          "#8377bb",
+          "#aaa3cd",
+          "#d0cce1",
+          "#f0eff5"
+        ]
       },
-      "clean-sheet": {
+      "night-raised": {
         "role": "neutral",
-        "displayName": "Clean Sheet",
-        "dark": "#1d1d1c"
+        "displayName": "Night Raised",
+        "purpose": "Popovers, drawer, dialogs.",
+        "tonalRamp": [
+          "#201c30",
+          "#332d52",
+          "#483e7a",
+          "#5c4da7",
+          "#8276bc",
+          "#a9a2cd",
+          "#cfcce1",
+          "#f0eff5"
+        ]
       },
-      "pressed-paper": {
+      "star": {
         "role": "neutral",
-        "displayName": "Pressed Paper",
-        "dark": "#252524"
+        "displayName": "Star",
+        "purpose": "Headings and strong text.",
+        "tonalRamp": [
+          "#170c40",
+          "#220e71",
+          "#2c0cac",
+          "#3202f3",
+          "#613cf6",
+          "#957ef1",
+          "#c5baf3",
+          "#eeebfa"
+        ]
       },
-      "folded-paper": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Folded Paper",
-        "dark": "#2d2d2b"
+        "displayName": "Ink",
+        "purpose": "Reading text.",
+        "tonalRamp": [
+          "#221e2e",
+          "#38314e",
+          "#504474",
+          "#68579e",
+          "#8b7db5",
+          "#afa7c9",
+          "#d2cedf",
+          "#f1f0f5"
+        ]
       },
-      "sunken-paper": {
+      "mute": {
         "role": "neutral",
-        "displayName": "Sunken Paper",
-        "dark": "#181817"
+        "displayName": "Mute",
+        "purpose": "Fine print.",
+        "tonalRamp": [
+          "#23202c",
+          "#39354b",
+          "#514a6e",
+          "#6a6095",
+          "#8c84ae",
+          "#b0abc4",
+          "#d2d0dc",
+          "#f1f1f4"
+        ]
       },
-      "hairline": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Hairline",
-        "dark": "#2c2b29"
-      },
-      "hairline-strong": {
-        "role": "neutral",
-        "displayName": "Hairline Strong",
-        "dark": "#3a3936"
-      },
-      "graphite-ink": {
-        "role": "neutral",
-        "displayName": "Graphite Ink",
-        "dark": "#eceae5"
-      },
-      "pencil": {
-        "role": "neutral",
-        "displayName": "Pencil",
-        "dark": "#b5b2ab"
-      },
-      "faded-pencil": {
-        "role": "neutral",
-        "displayName": "Faded Pencil",
-        "dark": "#9a968f"
-      },
-      "ghost-pencil": {
-        "role": "neutral",
-        "displayName": "Ghost Pencil",
-        "dark": "#6f6c66",
-        "purpose": "Icons only."
-      },
-      "ledger-green": {
-        "role": "semantic",
-        "displayName": "Ledger Green",
-        "dark": "#5cba86"
-      },
-      "ochre": {
-        "role": "semantic",
-        "displayName": "Ochre",
-        "dark": "#d8a443"
-      },
-      "stamp-red": {
-        "role": "semantic",
-        "displayName": "Stamp Red",
-        "dark": "#e57d70"
+        "displayName": "Paper",
+        "purpose": "Light canvas.",
+        "tonalRamp": [
+          "#211a32",
+          "#362957",
+          "#4c3681",
+          "#6242b2",
+          "#866ec4",
+          "#ac9dd2",
+          "#d1c9e3",
+          "#f1eff6"
+        ]
       }
     },
     "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sign-in headline and Home greeting."
+      },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page and note titles."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Section pages such as Settings."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Rows, fields and interface text."
-      },
-      "reading": {
-        "displayName": "Reading",
-        "purpose": "Rendered notes, 36rem measure (about 68 characters)."
+        "purpose": "One page title per view."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Buttons, chips, hints and metadata."
+        "purpose": "Mono uppercase labels: table heads, groups, keys."
       },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Markdown source, code and keys."
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Counts, metrics and times in Jersey 15."
       }
     },
     "shadows": [
       {
-        "name": "hairline-lift",
-        "value": "0 1px 2px rgba(28,25,20,0.05)",
-        "purpose": "Bordered buttons and the active navigation row."
-      },
-      {
-        "name": "card-ring",
-        "value": "0 1px 2px rgba(28,25,20,0.04), 0 0 0 1px var(--border)",
-        "purpose": "Resting board cards."
-      },
-      {
         "name": "pop",
-        "value": "0 12px 32px -8px rgba(28,25,20,0.16), 0 2px 6px -2px rgba(28,25,20,0.06), 0 0 0 1px var(--border)",
-        "purpose": "Menus, popovers and dialogs."
+        "value": "0 0 0 1px rgba(180,156,246,.16), 0 22px 48px -18px rgba(0,0,0,.75), 0 26px 70px -34px rgba(108,49,221,.5)",
+        "purpose": "Popovers, menus, command palette (dark)."
+      },
+      {
+        "name": "panel",
+        "value": "0 0 0 1px rgba(108,49,221,.38), 0 30px 80px -30px rgba(108,49,221,.6), 0 18px 40px -20px rgba(0,0,0,.7)",
+        "purpose": "Sign-in panel and task drawer (dark)."
       },
       {
         "name": "drag",
-        "value": "0 16px 36px -10px rgba(28,25,20,0.28), 0 0 0 1px var(--border-strong)",
-        "purpose": "An item being dragged."
+        "value": "0 0 0 1px rgba(180,156,246,.3), 0 22px 44px -14px rgba(0,0,0,.8)",
+        "purpose": "Dragged cards (dark)."
       }
     ],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Default ease-out for state changes and entrances."
+        "name": "dur-1",
+        "value": "120ms",
+        "purpose": "Colour and hover feedback."
       },
       {
-        "name": "ease-drawer",
-        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
-        "purpose": "Drawers sliding in."
+        "name": "dur-2",
+        "value": "200ms",
+        "purpose": "Popovers, toasts, small reveals."
       },
       {
-        "name": "duration",
-        "value": "140ms",
-        "purpose": "Hover and colour transitions."
+        "name": "dur-3",
+        "value": "320ms",
+        "purpose": "Drawer and route transitions."
       },
       {
-        "name": "duration-enter",
-        "value": "160ms",
-        "purpose": "Popovers, tree chevrons and note mode switches."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for every entrance."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone",
-        "value": "640px"
-      },
-      {
-        "name": "tablet",
-        "value": "900px"
-      },
-      {
-        "name": "compact-shell",
-        "value": "1100px"
-      },
-      {
-        "name": "notes-rail",
-        "value": "1240px"
+        "name": "mobile",
+        "value": "760px"
       }
     ]
   },
@@ -185,119 +254,86 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single main action in a view.",
-      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>New note</button>",
-      "css": ".ds-btn{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:6px;font:500 12.5px Geist,ui-sans-serif,system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background 140ms,border-color 140ms,color 140ms,transform 140ms}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--accent,#4b5bd6);outline-offset:1px}.ds-btn-primary{background:var(--accent,#4b5bd6);color:var(--on-accent,#fff);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}.ds-btn-primary:hover{background:color-mix(in srgb,var(--accent,#4b5bd6) 88%,#1d1c1a)}"
-    },
-    {
-      "name": "Secondary Button",
-      "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Everyday actions such as Edit or Cancel.",
-      "html": "<button class=\"ds-btn-secondary\">Edit</button>",
-      "css": ".ds-btn-secondary{height:30px;padding:0 11px;border-radius:6px;font:500 12.5px Geist,ui-sans-serif,system-ui,sans-serif;background:var(--surface,#fff);color:var(--text,#1d1c1a);border:1px solid var(--border-strong,#dad7d0);box-shadow:0 1px 2px rgba(28,25,20,.05);cursor:pointer;transition:background 140ms}.ds-btn-secondary:hover{background:var(--surface-2,#f6f5f2)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent,#4b5bd6);outline-offset:1px}"
+      "description": "The one purple fill on a screen.",
+      "html": "<button class=\"ds-btn-primary\">Nueva tarea</button>",
+      "css": ".ds-btn-primary{background:var(--action,#6c31dd);color:var(--on-action,#f7f5ff);height:34px;padding:0 14px;border:0;border-radius:6px;font:500 14.5px 'Fira Sans',system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(247,245,255,.14);transition:background 120ms}.ds-btn-primary:hover{background:var(--action-hover,#7b44ea)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#b49cf6);outline-offset:2px}"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Low-emphasis actions inside rails and toolbars.",
-      "html": "<button class=\"ds-btn-ghost\">Link note</button>",
-      "css": ".ds-btn-ghost{height:26px;padding:0 8px;border-radius:6px;font:500 12px Geist,ui-sans-serif,system-ui,sans-serif;background:none;border:0;color:var(--text-2,#57544e);cursor:pointer;transition:background 140ms,color 140ms}.ds-btn-ghost:hover{background:var(--surface-2,#f6f5f2);color:var(--text,#1d1c1a)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent,#4b5bd6);outline-offset:1px}"
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Invitar</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:var(--text,#f7f5ff);height:34px;padding:0 14px;border:1px solid var(--border-strong,#3d3466);border-radius:6px;font:500 14.5px 'Fira Sans',system-ui,sans-serif;transition:background 120ms}.ds-btn-ghost:hover{background:var(--surface-3,#262046)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent,#b49cf6);outline-offset:2px}"
     },
     {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Single-line input with an indigo focus ring.",
-      "html": "<input class=\"ds-input\" placeholder=\"Search notes\">",
-      "css": ".ds-input{width:240px;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--border-strong,#dad7d0);background:var(--surface,#fff);color:var(--text,#1d1c1a);font:400 13.5px Geist,ui-sans-serif,system-ui,sans-serif;caret-color:var(--accent,#4b5bd6);transition:border-color 140ms,box-shadow 140ms}.ds-input::placeholder{color:var(--text-3,#6b6760)}.ds-input:focus{outline:none;border-color:var(--accent,#4b5bd6);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#4b5bd6) 10%,transparent)}"
+      "name": "Metric",
+      "kind": "custom",
+      "refersTo": "figure",
+      "description": "A mono label over a Jersey 15 figure, without a card.",
+      "html": "<div class=\"ds-metric\"><span class=\"ds-metric-k\">Abiertas</span><span class=\"ds-metric-v\">12</span></div>",
+      "css": ".ds-metric{display:grid;gap:4px}.ds-metric-k{font:400 11.5px 'Fira Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3,#a39cc0)}.ds-metric-v{font:400 34px/1 'Jersey 15',monospace;color:var(--text,#f7f5ff)}"
     },
     {
       "name": "Navigation Item",
       "kind": "nav",
-      "refersTo": "nav-item",
-      "description": "Rail rows; the active one is a sheet laid on the rail.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item on\">Notes</a><a class=\"ds-nav-item\">Tasks</a></nav>",
-      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:220px;padding:8px;background:var(--bg-side,#f4f3f0)}.ds-nav-item{display:flex;align-items:center;height:30px;padding:0 8px;border-radius:6px;color:var(--text-2,#57544e);font:450 13.5px Geist,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background 140ms,color 140ms}.ds-nav-item:hover{background:var(--surface-3,#eeede9);color:var(--text,#1d1c1a)}.ds-nav-item.on{background:var(--surface,#fff);color:var(--text,#1d1c1a);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px var(--border,#e9e7e2)}"
-    },
-    {
-      "name": "Menu",
-      "kind": "custom",
-      "refersTo": "menu",
-      "description": "Floating option list with an indigo check on the chosen value.",
-      "html": "<div class=\"ds-menu\"><button class=\"ds-mi\">Rename</button><button class=\"ds-mi on\">Product / Roadmap<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></button></div>",
-      "css": ".ds-menu{width:220px;padding:4px;border-radius:10px;background:var(--surface,#fff);box-shadow:0 12px 32px -8px rgba(28,25,20,.16),0 2px 6px -2px rgba(28,25,20,.06),0 0 0 1px var(--border,#e9e7e2)}.ds-mi{display:flex;width:100%;align-items:center;min-height:30px;padding:0 8px;border:0;border-radius:6px;background:none;text-align:left;color:var(--text,#1d1c1a);font:400 13.5px Geist,ui-sans-serif,system-ui,sans-serif;cursor:pointer}.ds-mi svg{margin-left:auto;color:var(--accent,#4b5bd6)}.ds-mi:hover,.ds-mi:focus-visible{background:var(--surface-2,#f6f5f2);outline:none}"
-    },
-    {
-      "name": "Panel",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "Bordered container for grouped content; never nested.",
-      "html": "<section class=\"ds-panel\"><h2>Recent activity</h2><p>3 tasks moved to review.</p></section>",
-      "css": ".ds-panel{width:320px;border:1px solid var(--border,#e9e7e2);border-radius:10px;background:var(--surface,#fff);padding:12px 14px;font:400 13.5px Geist,ui-sans-serif,system-ui,sans-serif;color:var(--text,#1d1c1a)}.ds-panel h2{margin:0 0 6px;font-size:13.5px;font-weight:600}.ds-panel p{margin:0;color:var(--text-2,#57544e)}"
-    },
-    {
-      "name": "Label Chip",
-      "kind": "chip",
-      "refersTo": "label-chip",
-      "description": "Small bordered tag for task labels.",
-      "html": "<span class=\"ds-chip\"><i></i>Design</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px 0 6px;border-radius:5px;border:1px solid var(--border,#e9e7e2);background:var(--surface,#fff);color:var(--text-2,#57544e);font:400 12px Geist,ui-sans-serif,system-ui,sans-serif}.ds-chip i{width:7px;height:7px;border-radius:50%;background:#7652c2}"
+      "description": "Sidebar item, active state on Night Hover.",
+      "html": "<a class=\"ds-nav ds-nav-on\" href=\"#\">Inicio</a><a class=\"ds-nav\" href=\"#\">Tareas</a>",
+      "css": ".ds-nav{display:flex;align-items:center;height:32px;padding:0 8px;border-radius:6px;color:var(--text-2,#c9c2de);font:500 14.5px 'Fira Sans',sans-serif;text-decoration:none}.ds-nav:hover{background:var(--surface-3,#262046);color:var(--text,#f7f5ff)}.ds-nav-on{background:var(--surface-3,#262046);color:var(--text,#f7f5ff)}"
     }
   ],
   "narrative": {
-    "northStar": "The Working Notebook",
-    "overview": "Daybook is a notebook that a small team keeps open all day. The ground is warm paper, the text is graphite, and one ink colour marks what you chose, what you can follow and what you can do next. Nothing on the page competes with the work: tasks, notes and people sit in compact rows separated by hairlines, and the interface steps back so writing and finding things again stay fast.\n\nThe system is refined and restrained. Depth comes from tone (paper laid on paper) rather than shadow; shadows appear only on things that genuinely float above the page, such as menus, dialogs and dragged cards. Density is deliberate: 30px rows, 13.5px body text, a 4pt spacing scale and one horizontal gutter (24px) shared by every header, toolbar, list, table and board.\n\nLight and dark are two separate palettes, not an inversion. Dark mode keeps the paper warmth in near-black greys and lifts the indigo so it still reads as ink.\n\n- Warm paper neutrals with a single indigo accent\n- Geist for everything, Geist Mono only for code, Markdown source and measured values\n- Tonal layering for depth; shadows only on floating layers\n- Compact 30px rows, hairline dividers, 6–10px corners\n- One content gutter shared by every view",
+    "northStar": "Atlas nocturno",
+    "overview": "The team's work is a sky chart drawn after midnight: every task is a plotted point, every change a logged line with its time. In daylight the same chart comes off the press: ink on lavender paper. Mystery comes from darkness and restraint; luxury comes from space, scarce large type and care in small details, never from ornament.",
     "keyCharacteristics": [
-      "Warm paper neutrals with a single indigo accent",
-      "Geist for everything, Geist Mono only for code, Markdown source and measured values",
-      "Tonal layering for depth; shadows only on floating layers",
-      "Compact 30px rows, hairline dividers, 6–10px corners",
-      "One content gutter shared by every view"
+      "Dark night (Atlas nocturno) is the default; light (Atlas impreso) is the printed edition, redefined rather than inverted.",
+      "One action colour, purple, used as a fill only on the primary control.",
+      "Four voices of type, each with one job: slab for titles, sans for reading, mono for labels, pixel numerals for figures and times.",
+      "Depth is light in the dark theme and a hairline in the light one."
     ],
     "rules": [
       {
-        "name": "The One Ink Rule",
-        "body": "Indigo is the only accent. It marks selection, links, focus and the one primary action in view; it never decorates.",
+        "name": "The One Action Rule",
+        "body": "Only the primary control is filled with purple. Turquoise never sits on a button.",
         "section": "colors"
       },
       {
-        "name": "The Swappable Ink Rule",
-        "body": "The accent is a variable, and the tokens already define blue, violet, teal, rose and graphite alternates for a future accent setting. Never hard-code the indigo hex in a component; always use the accent token.",
+        "name": "The Live Turquoise Rule",
+        "body": "Turquoise marks something happening now, nothing else.",
         "section": "colors"
       },
       {
-        "name": "The Small Steps Rule",
-        "body": "The scale moves in small steps (11, 12, 12.5, 13.5, 14.5, 16, 19, 23px). Hierarchy comes from weight and colour first, size second; nothing in the app is larger than 23px.",
+        "name": "The Untouched Logo Rule",
+        "body": "The cube keeps its beige panels (#f0e1c9) and orange tile (#f17919) on both themes; never recolour or stretch it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scarce Slab Rule",
+        "body": "Alfa Slab One appears once per view at most, never in dense UI, never in long text, one weight only (never synthesize bold).",
         "section": "typography"
       },
       {
-        "name": "The Honest Mono Rule",
-        "body": "Monospace is for code, Markdown source, keys and figures that must align, never as a \"technical\" costume.",
+        "name": "The Pixel Figure Rule",
+        "body": "Jersey 15 is for numbers and times at 16px or larger; never for words.",
         "section": "typography"
       },
       {
-        "name": "The Paper-On-Paper Rule",
-        "body": "If a surface does not float above the page, it gets a tone or a hairline, not a shadow.",
+        "name": "The Quiet Sky Rule",
+        "body": "Stars never sit behind dense text; tables, boards and editors work on flat night.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** use the accent token for every indigo use, never the hex.",
-      "**Do** separate panes with 1px hairlines and surfaces with tone.",
-      "**Do** keep readable text at Faded Pencil or darker, placeholders included.",
-      "**Do** start every view's content on the shared 24px gutter.",
-      "**Do** cover hover, focus, disabled, loading, empty and error for every control and view.",
-      "**Do** keep long-form reading at 15px with a 36rem measure (about 68 characters)."
+      "Do use `--action` for the primary fill and `--accent` for text, icons and focus; never hard-code the hex.",
+      "Do keep readable text at Mute (#a39cc0) or brighter in the dark theme and Print Mute (#5d5680) or darker in the light theme.",
+      "Do start every view on the 28px gutter.",
+      "Do keep motion short (120, 200, 320ms) with an exponential ease-out, and opt into spatial motion inside `prefers-reduced-motion: no-preference`."
     ],
     "donts": [
-      "**Don't** add a second accent hue; semantic colours only mark state.",
-      "**Don't** put shadows on surfaces that do not float.",
-      "**Don't** nest cards or wrap whole pages in cards.",
-      "**Don't** use a coloured bar down one side of a box for emphasis.",
-      "**Don't** exceed 23px type in the product UI.",
-      "**Don't** use Ghost Pencil for text."
+      "Don't fill sections with purple or turquoise.",
+      "Don't put stars behind tables, boards or editors.",
+      "Don't add eyebrows or kickers above headings.",
+      "Don't invent testimonials, client logos or results."
     ]
   }
 }

@@ -1,62 +1,190 @@
 /* ============================================================
-   QUIRE — DESIGN TOKENS
-   Light palette on bare :root; dark redefined (not inverted).
+   SPRINTOS — DESIGN TOKENS
+   Atlas impreso (light) on bare :root; Atlas nocturno (dark)
+   redefined, not inverted.
    ============================================================ */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-sans-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-sans-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-sans-400-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-sans-400-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/fira-sans-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/fira-sans-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/fira-sans-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/fira-sans-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fira Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/alfa-slab-one-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/alfa-slab-one-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jersey 15';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jersey-15-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jersey 15';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jersey-15-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Atlas impreso (light) ---------- */
 :root {
-  /* surfaces */
-  --bg: #fbfaf8;
-  --bg-side: #f4f3f0;
+  /* surfaces: paper, the sheet, the margin */
+  --bg: #f6f4fb;
+  --bg-side: #efecf8;
   --surface: #ffffff;
-  --surface-2: #f6f5f2;
-  --surface-3: #eeede9;
-  --sunken: #f7f6f3;
-  --overlay: rgba(24, 22, 19, 0.28);
+  --surface-2: #fbfaff;
+  --surface-3: #ece8f7;
+  --sunken: #f1eef9;
+  --overlay: rgba(23, 19, 41, 0.32);
   /* lines */
-  --border: #e9e7e2;
-  --border-strong: #dad7d0;
-  --divider: #f0eeea;
-  /* text */
-  --text: #1d1c1a;
-  --text-2: #57544e;
-  --text-3: #6b6760;
-  --text-4: #8c8880;
+  --border: #dcd6ee;
+  --border-strong: #c8c0e2;
+  --divider: #e9e5f4;
+  /* ink */
+  --text: #171329;
+  --text-2: #3b3458;
+  --text-3: #5d5680;
+  --text-4: #6b6490;
   --text-inv: #ffffff;
-  /* accent (swappable) */
-  --acc-l: #4b5bd6;
-  --acc-d: #8e9af3;
-  --accent: var(--acc-l);
+  /* accent: the one purple. --accent reads as text and icon; --action fills the primary control */
+  --accent: #6c31dd;
+  --accent-strong: #4d398d;
   --on-accent: #ffffff;
-  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
-  /* semantic */
-  --green: #25754b;
-  --amber: #8f5e0e;
-  --red: #b23c30;
-  --blue: #3570c4;
-  --violet: #7652c2;
-  --teal: #1e8580;
-  --rose: #bc4270;
-  --orange: #c0612b;
-  --gray: #8a867e;
+  --action: #6c31dd;
+  --action-hover: #5a24c4;
+  --on-action: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 34%, transparent);
+  --live: #0b7569;
+  /* semantic, only to mark state */
+  --green: #22754a;
+  --amber: #8a5a0c;
+  --red: #b8344b;
+  --blue: #2f62b8;
+  --violet: #6c31dd;
+  --teal: #0b7569;
+  --rose: #b8344b;
+  --orange: #a5521d;
+  --gray: #6f6a8e;
   --green-soft: color-mix(in srgb, var(--green) 11%, transparent);
   --amber-soft: color-mix(in srgb, var(--amber) 12%, transparent);
   --red-soft: color-mix(in srgb, var(--red) 10%, transparent);
   /* status */
-  --st-backlog: #a29e96;
-  --st-todo: #7c7870;
-  --st-progress: #c88a14;
-  --st-review: #7652c2;
-  --st-done: #2e8456;
-  /* elevation */
-  --shadow-sm: 0 1px 2px rgba(28, 25, 20, 0.05);
-  --shadow-card: 0 1px 2px rgba(28, 25, 20, 0.04), 0 0 0 1px var(--border);
-  --shadow-pop: 0 12px 32px -8px rgba(28, 25, 20, 0.16), 0 2px 6px -2px rgba(28, 25, 20, 0.06), 0 0 0 1px var(--border);
-  --shadow-drag: 0 16px 36px -10px rgba(28, 25, 20, 0.28), 0 0 0 1px var(--border-strong);
+  --st-backlog: #7e789c;
+  --st-todo: #5d5680;
+  --st-progress: #a86e10;
+  --st-review: #6c31dd;
+  --st-done: #22754a;
+  /* sky: stars as ink dots, a graticule in tenue ink, a lavender wash for nebulae */
+  --sky-top: #f8f7fc;
+  --sky-bottom: #f2eff9;
+  --star: rgba(23, 19, 41, 0.22);
+  --star-bright: rgba(77, 57, 141, 0.42);
+  --grid-line: rgba(77, 57, 141, 0.09);
+  --nebula: rgba(180, 156, 246, 0.22);
+  --nebula-2: rgba(35, 204, 183, 0.07);
+  /* elevation: a hairline and a tone, never a glow */
+  --shadow-sm: 0 1px 2px rgba(23, 19, 41, 0.05);
+  --shadow-card: 0 1px 2px rgba(23, 19, 41, 0.04), 0 0 0 1px var(--border);
+  --shadow-pop: 0 14px 34px -10px rgba(23, 19, 41, 0.2), 0 2px 6px -2px rgba(23, 19, 41, 0.08), 0 0 0 1px var(--border);
+  --shadow-drag: 0 18px 38px -12px rgba(23, 19, 41, 0.3), 0 0 0 1px var(--border-strong);
+  --shadow-panel: 0 0 0 1px var(--border), 0 20px 48px -24px rgba(77, 57, 141, 0.28);
+  --ring-action: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   /* radius */
   --r-xs: 4px;
   --r-sm: 6px;
   --r: 8px;
-  --r-lg: 10px;
+  --r-lg: 14px;
   --r-full: 999px;
   /* spacing (4pt scale) */
   --s-1: 4px;
@@ -68,99 +196,119 @@
   --s-8: 32px;
   --s-10: 40px;
   --s-12: 48px;
-  /* type */
-  --font: 'Geist', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-2xs: 11px;
-  --fs-xs: 12px;
-  --fs-sm: 12.5px;
-  --fs: 13.5px;
-  --fs-md: 14.5px;
-  --fs-lg: 16px;
-  --fs-xl: 19px;
+  --s-16: 64px;
+  /* type: Fira Sans reads, Fira Mono labels, Jersey 15 counts, Alfa Slab One titles */
+  --font: 'Fira Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --display: 'Alfa Slab One', Georgia, 'Times New Roman', serif;
+  --numeral: 'Jersey 15', 'Fira Mono', ui-monospace, monospace;
+  --fs-2xs: 11.5px;
+  --fs-xs: 12.5px;
+  --fs-sm: 13.5px;
+  --fs: 14.5px;
+  --fs-md: 15.5px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
   --fs-2xl: 23px;
+  --fs-title: clamp(1.625rem, 1.3rem + 1vw, 2rem);
+  --fs-hero: clamp(2rem, 1.4rem + 2.2vw, 2.75rem);
+  --fs-numeral: 22px;
+  --fs-numeral-lg: 34px;
+  --label-track: 0.06em;
   /* component sizes */
-  --h-xs: 22px;
-  --h-sm: 26px;
-  --h-md: 30px;
-  --h-lg: 36px;
-  --side-w: 252px;
-  --side-row: 30px;
-  --row-h: 40px;
-  --card-pad: 10px;
-  --topbar-h: 46px;
+  --h-xs: 24px;
+  --h-sm: 28px;
+  --h-md: 34px;
+  --h-lg: 40px;
+  --side-w: 256px;
+  --side-row: 32px;
+  --row-h: 42px;
+  --card-pad: 12px;
+  --topbar-h: 52px;
   /* one horizontal content edge shared by breadcrumb, page headers, toolbars, lists, tables and boards */
-  --gutter: 24px;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --gutter: 28px;
+  /* motion */
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur: 140ms;
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur: var(--dur-1);
   color-scheme: light;
+  accent-color: var(--action);
+  scrollbar-color: var(--border-strong) transparent;
 }
+
+/* ---------- Atlas nocturno (dark) ---------- */
 :root[data-theme='dark'] {
-  --bg: #1a1a19;
-  --bg-side: #151514;
-  --surface: #1d1d1c;
-  --surface-2: #252524;
-  --surface-3: #2d2d2b;
-  --sunken: #181817;
-  --overlay: rgba(0, 0, 0, 0.55);
-  --border: #2c2b29;
-  --border-strong: #3a3936;
-  --divider: #252523;
-  --text: #eceae5;
-  --text-2: #b5b2ab;
-  --text-3: #9a968f;
-  --text-4: #6f6c66;
-  --text-inv: #151514;
-  --accent: var(--acc-d);
-  --on-accent: #12131c;
-  --green: #5cba86;
-  --amber: #d8a443;
-  --red: #e57d70;
-  --blue: #72a5ea;
-  --violet: #a98deb;
-  --teal: #58c0b6;
-  --rose: #e68aab;
-  --orange: #e3925f;
-  --gray: #8f8b84;
-  --pc-mix: 72%;
-  --st-backlog: #6f6c66;
-  --st-todo: #a6a39c;
-  --st-progress: #d8a443;
-  --st-review: #a98deb;
-  --st-done: #5cba86;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --bg: #100d1f;
+  --bg-side: #171329;
+  --surface: #171329;
+  --surface-2: #1e1937;
+  --surface-3: #262046;
+  --sunken: #0c0a18;
+  --overlay: rgba(6, 4, 14, 0.64);
+  --border: #2e2750;
+  --border-strong: #3d3466;
+  --divider: #221c3d;
+  --text: #f7f5ff;
+  --text-2: #c9c2de;
+  --text-3: #a39cc0;
+  --text-4: #8a83ac;
+  --text-inv: #100d1f;
+  --accent: #b49cf6;
+  --accent-strong: #d3c6fb;
+  --on-accent: #100d1f;
+  --action: #6c31dd;
+  --action-hover: #7b44ea;
+  --on-action: #f7f5ff;
+  --accent-soft: color-mix(in srgb, #b49cf6 12%, transparent);
+  --accent-line: color-mix(in srgb, #b49cf6 36%, transparent);
+  --live: #23ccb7;
+  --green: #7fd6a6;
+  --amber: #e8b45a;
+  --red: #f28b98;
+  --blue: #8db4f5;
+  --violet: #b49cf6;
+  --teal: #23ccb7;
+  --rose: #f28b98;
+  --orange: #f0a070;
+  --gray: #8b84a8;
+  --pc-mix: 78%;
+  --st-backlog: #857fa6;
+  --st-todo: #a39cc0;
+  --st-progress: #e8b45a;
+  --st-review: #b49cf6;
+  --st-done: #7fd6a6;
+  --sky-top: #171329;
+  --sky-bottom: #100d1f;
+  --star: rgba(247, 245, 255, 0.5);
+  --star-bright: rgba(247, 245, 255, 0.9);
+  --grid-line: rgba(77, 57, 141, 0.34);
+  --nebula: rgba(108, 49, 221, 0.26);
+  --nebula-2: rgba(35, 204, 183, 0.06);
+  /* elevation is light, not shadow */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-card: 0 0 0 1px var(--border);
-  --shadow-pop: 0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-strong);
-  --shadow-drag: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-strong);
+  --shadow-pop:
+    0 0 0 1px rgba(180, 156, 246, 0.16),
+    0 22px 48px -18px rgba(0, 0, 0, 0.75),
+    0 26px 70px -34px rgba(108, 49, 221, 0.5);
+  --shadow-drag: 0 0 0 1px rgba(180, 156, 246, 0.3), 0 22px 44px -14px rgba(0, 0, 0, 0.8);
+  --shadow-panel:
+    0 0 0 1px rgba(108, 49, 221, 0.38),
+    0 30px 80px -30px rgba(108, 49, 221, 0.6),
+    0 18px 40px -20px rgba(0, 0, 0, 0.7);
+  --ring-action: inset 0 0 0 1px rgba(247, 245, 255, 0.14);
   color-scheme: dark;
 }
-/* accent variants */
-:root[data-accent='blue'] {
-  --acc-l: #2f6cd4;
-  --acc-d: #74a7f0;
-}
-:root[data-accent='violet'] {
-  --acc-l: #7348cc;
-  --acc-d: #ae93f0;
-}
-:root[data-accent='teal'] {
-  --acc-l: #1a7f7a;
-  --acc-d: #5cc4ba;
-}
-:root[data-accent='rose'] {
-  --acc-l: #b93d68;
-  --acc-d: #ec8dae;
-}
-:root[data-accent='graphite'] {
-  --acc-l: #34332f;
-  --acc-d: #d9d6cf;
-}
+
 :root[data-side='compact'] {
-  --side-row: 26px;
+  --side-row: 28px;
 }
 :root[data-density='compact'] {
-  --row-h: 34px;
-  --card-pad: 8px;
+  --row-h: 36px;
+  --card-pad: 9px;
 }

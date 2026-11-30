@@ -46,7 +46,7 @@ const CLIENTS: Array<{ name: string; steps: ReactNode[]; note: string }> = [
         Open <b>Customize → Connectors</b> and choose <b>Add custom connector</b>.
       </>,
       <>
-        Name it <b>Daybook</b>, paste the server URL and select <b>Add</b>.
+        Name it <b>Sprintos</b>, paste the server URL and select <b>Add</b>.
       </>,
       <>
         Select <b>Connect</b> and sign in.
@@ -61,7 +61,7 @@ const CLIENTS: Array<{ name: string; steps: ReactNode[]; note: string }> = [
         Turn on <b>Developer mode</b> in <b>Settings → Apps → Advanced settings</b>.
       </>,
       <>
-        Select <b>Create app</b>, name it <b>Daybook</b>, paste the server URL and choose <b>OAuth</b>.
+        Select <b>Create app</b>, name it <b>Sprintos</b>, paste the server URL and choose <b>OAuth</b>.
       </>,
       <>Sign in when ChatGPT asks.</>,
     ],
@@ -93,7 +93,7 @@ export function AssistantsSection() {
       <section className="sblock" style={{ marginTop: 0 }}>
         <h2>Server URL</h2>
         <CopyField value={MCP_URL} what="Server URL" />
-        <p className="ai-note">The first time, the assistant opens Daybook so you can sign in and approve access.</p>
+        <p className="ai-note">The first time, the assistant opens Sprintos so you can sign in and approve access.</p>
       </section>
       {CLIENTS.map(client => (
         <Client key={client.name} {...client} />
@@ -102,7 +102,7 @@ export function AssistantsSection() {
         <h2>What they can do</h2>
         <p className="ai-body">
           Everything you can do in the app with your role: tasks, comments, notes, folders, teams and notifications, and inviting or removing people if you are
-          an admin. Changes appear live for your team and show <b>via AI assistant</b> in Activity. To disconnect, remove Daybook from the assistant&apos;s
+          an admin. Changes appear live for your team and show <b>via AI assistant</b> in Activity. To disconnect, remove Sprintos from the assistant&apos;s
           connectors.
         </p>
       </section>

@@ -12,7 +12,7 @@ The owner and a small team. Each person signs in with Clerk and belongs to one o
 
 ## Product Purpose
 
-Daybook keeps a team's tasks and notes in one place per organization. Success means tasks and knowledge are captured quickly and found again without leaving the app.
+Sprintos keeps a team's tasks and notes in one place per organization. Success means tasks and knowledge are captured quickly and found again without leaving the app.
 
 ## Positioning
 
@@ -27,7 +27,7 @@ Tasks and Markdown notes live side by side in the same organization, with notes 
 
 ## Capabilities and Constraints
 
-- Tasks with list, board, table and calendar views; bulk actions; comments; assignments and notifications; teams; members with admin and member roles; light and dark theme stored per user.
+- Tasks with list, board, table and calendar views; bulk actions; comments; assignments and notifications; teams; members with admin and member roles; light and dark theme stored per user; Spanish and English interface.
 - **Notes:**
   - Markdown with GitHub-flavoured syntax.
   - Nested folders.
@@ -40,8 +40,11 @@ Tasks and Markdown notes live side by side in the same organization, with notes 
 
 ## Brand Commitments
 
-- **Name:** Daybook.
-- **Logo:** an isometric cube of beige panels with one orange tile (`apps/web/public/favicon.svg`, `LogoMark` in `src/modules/core/components/Brand.tsx`). Keep its colors as they are.
+- **Name:** Sprintos (the repository and packages keep the `daybook` name).
+- **Logo:** an isometric cube of beige panels with one orange tile (`apps/web/public/favicon.svg`, `LogoMark` in `src/modules/core/components/Brand.tsx`). Keep its colors as they are, on both themes.
+- **Visual world:** Atlas nocturno (dark, the default) and Atlas impreso (light): a star chart drawn after midnight, and the same chart printed on paper. Fonts: Alfa Slab One for titles, Fira Sans for UI and reading, Fira Mono for labels, Jersey 15 for figures and times. Purple is the one action colour.
+- **Companion:** a pixel pet that lives in the bottom-right corner on every screen. It must stay quiet: no sounds, no system notifications, never takes focus.
+- **Languages:** Spanish ("tú") and English. Sprintos is free to sign up.
 
 ## Evidence on Hand
 

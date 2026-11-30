@@ -4,7 +4,7 @@ import { useUser } from '@clerk/react';
 import { THEMES, type Theme } from '@daybook/domain';
 import { showToast } from '../../core/components/Toast';
 
-const STORAGE_KEY = 'daybook-theme';
+const STORAGE_KEY = 'sprintos-theme';
 
 function isTheme(value: unknown): value is Theme {
   return THEMES.includes(value as Theme);
@@ -24,7 +24,7 @@ export function useTheme(): Theme {
   const { user } = useUser();
   const saved = user?.unsafeMetadata.theme;
   if (isTheme(saved)) return saved;
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
 export function useApplyTheme(): void {

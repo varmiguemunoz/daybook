@@ -1,9 +1,24 @@
+import { getLocale } from '@/modules/core/i18n/i18n';
+
 const DAY = 86_400_000;
 
-export const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-export const WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+type NameWidth = 'short' | 'long';
+
+function capitalize(text: string): string {
+  return text.charAt(0).toLocaleUpperCase(getLocale()) + text.slice(1);
+}
+
+export function monthName(index: number, width: NameWidth = 'long'): string {
+  return capitalize(new Intl.DateTimeFormat(getLocale(), { month: width }).format(new Date(2026, index, 1)));
+}
+
+export function weekdayName(index: number, width: NameWidth = 'short'): string {
+  return capitalize(new Intl.DateTimeFormat(getLocale(), { weekday: width }).format(new Date(2026, 0, 4 + index)));
+}
+
+function relativeDay(delta: number): string {
+  return capitalize(new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto' }).format(delta, 'day'));
+}
 
 function startOfDay(date: Date): Date {
   const copy = new Date(date);
@@ -33,8 +48,12 @@ export function diffDays(a: Date, b: Date): number {
 export function formatDate(value: string | null | undefined, long = false): string {
   const date = typeof value === 'string' ? parseDate(value) : value;
   if (!date) return '';
-  const suffix = long || date.getFullYear() !== today().getFullYear() ? `, ${date.getFullYear()}` : '';
-  return `${MON[date.getMonth()] ?? ''} ${date.getDate()}${suffix}`;
+  const withYear = long || date.getFullYear() !== today().getFullYear();
+  return new Intl.DateTimeFormat(getLocale(), { month: 'short', day: 'numeric', year: withYear ? 'numeric' : undefined }).format(date);
+}
+
+export function formatLongDate(date: Date): string {
+  return capitalize(new Intl.DateTimeFormat(getLocale(), { weekday: 'long', month: 'long', day: 'numeric' }).format(date));
 }
 
 export function relativeDate(value: string | null | undefined): string {
@@ -42,28 +61,26 @@ export function relativeDate(value: string | null | undefined): string {
   const parsed = parseDate(value);
   if (!parsed) return '';
   const delta = diffDays(parsed, today());
-  if (delta === 0) return 'Today';
-  if (delta === 1) return 'Tomorrow';
-  if (delta === -1) return 'Yesterday';
-  if (delta > 1 && delta < 7) return WD[parsed.getDay()] ?? formatDate(value);
+  if (Math.abs(delta) <= 1) return relativeDay(delta);
+  if (delta > 1 && delta < 7) return weekdayName(parsed.getDay());
   return formatDate(value);
 }
 
 export function timeAgo(timestamp: number): string {
+  const format = new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto', style: 'narrow' });
   const minutes = Math.round((Date.now() - timestamp) / 60_000);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1) return format.format(0, 'second');
+  if (minutes < 60) return format.format(-minutes, 'minute');
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return format.format(-hours, 'hour');
   const days = Math.round(hours / 24);
-  if (days < 7) return `${days}d ago`;
+  if (days < 7) return format.format(-days, 'day');
   return formatDate(isoDate(new Date(timestamp)));
 }
 
 export function dayBucket(timestamp: number): string {
   const delta = diffDays(new Date(timestamp), today());
-  if (delta === 0) return 'Today';
-  if (delta === -1) return 'Yesterday';
+  if (delta === 0 || delta === -1) return relativeDay(delta);
   return formatDate(isoDate(new Date(timestamp)));
 }
 

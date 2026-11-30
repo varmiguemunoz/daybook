@@ -3,7 +3,7 @@ import { useDroppable } from '@dnd-kit/core';
 import type { Member, Task } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { Popover } from '../../core/components/Popover';
-import { WD, diffDays, isoDate, today } from '../../core/utils/dates';
+import { weekdayName, diffDays, isoDate, today } from '../../core/utils/dates';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { MonthChip } from './CalendarChips';
 
@@ -71,7 +71,7 @@ export function CalendarMonth({ days, month, tasks, members }: Props) {
     <>
       <div className="cal-h">
         {Array.from({ length: 7 }, (_, index) => (
-          <div key={index}>{WD[(index + WEEK_START) % 7]}</div>
+          <div key={index}>{weekdayName((index + WEEK_START) % 7)}</div>
         ))}
       </div>
       <div className="cal-g" style={{ gridTemplateRows: `repeat(${days.length / 7},minmax(112px,1fr))` }}>

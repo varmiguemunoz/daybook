@@ -1,7 +1,7 @@
 import { useDroppable } from '@dnd-kit/core';
 import type { Member, Task } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
-import { WD, diffDays, isoDate, today } from '../../core/utils/dates';
+import { weekdayName, diffDays, isoDate, today } from '../../core/utils/dates';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { WeekChip } from './CalendarChips';
 
@@ -23,7 +23,7 @@ function WeekColumn({ day, tasks, members }: Omit<Props, 'days'> & { day: Date }
       <div className={`wcol-h ${isToday ? 'today' : ''}`.trim()}>
         <span className="n">{day.getDate()}</span>
         <span className="muted" style={{ fontSize: 12 }}>
-          {WD[day.getDay()]}
+          {weekdayName(day.getDay())}
         </span>
         <span className="sp" />
         <button className="ibtn ibtn-xs" type="button" aria-label={`Add task on ${key}`} onClick={() => openComposer({ dueDate: key })}>

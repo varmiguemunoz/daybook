@@ -1,5 +1,5 @@
 import { Icon } from '../../core/components/Icon';
-import { MONL, today, WDL } from '../../core/utils/dates';
+import { formatLongDate, today } from '@/modules/core/utils/dates';
 
 function greeting(hour: number): string {
   if (hour < 12) return 'Good morning';
@@ -17,7 +17,7 @@ export function HomeHeader({ name, onInvite, onNewTask }: { name: string; onInvi
         </h1>
         <p>
           <span className="num">
-            {WDL[now.getDay()]}, {MONL[now.getMonth()]} {now.getDate()}
+            {formatLongDate(now)}
           </span>{' '}
           · Here&apos;s what&apos;s happening across your workspace.
         </p>

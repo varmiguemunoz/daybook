@@ -8,6 +8,7 @@ import { useSSE } from '../../modules/core/hooks/use-sse';
 import { useCurrentDay } from '../../modules/core/hooks/use-current-day';
 import { useSessionRecovery } from '../../modules/auth/hooks/use-session-recovery';
 import { useApplyTheme } from '../../modules/settings/hooks/use-theme';
+import { useI18n, useT } from '@/modules/core/i18n/i18n';
 import { ErrorBoundary } from '../../modules/core/components/ErrorBoundary';
 import { Skeleton } from '../../modules/core/components/Skeleton';
 import { Sidebar } from './Sidebar';
@@ -16,6 +17,8 @@ import { BottomNav } from './BottomNav';
 import { TaskOverlays } from './TaskOverlays';
 
 function SkipLink() {
+  const t = useT();
+
   return (
     <a
       className="skip"
@@ -25,7 +28,7 @@ function SkipLink() {
         document.getElementById('main-content')?.focus();
       }}
     >
-      Skip to content
+      {t('shell.skipToContent')}
     </a>
   );
 }
@@ -34,6 +37,7 @@ export function Shell() {
   const { data } = useBootstrap();
   useSSE(data?.workspace.id, useSessionRecovery());
   const day = useCurrentDay();
+  const locale = useI18n(state => state.locale);
   const { data: unread = [] } = useNotifications(true);
   useApplyTheme();
   const { pathname } = useLocation();
@@ -46,9 +50,9 @@ export function Shell() {
       <SkipLink />
       <div className={`shell ${collapsed ? 'collapsed' : ''}`.trim()}>
         <Sidebar me={data?.me} collapsed={collapsed} onToggle={toggleSidebar} />
-        <main className="main" id="main">
+        <main className="main sky sky-quiet" id="main">
           <Topbar me={data?.me} unread={unread.length} />
-          <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={day}>
+          <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={`${day}:${locale}`}>
             <ErrorBoundary key={pathname}>
               <Suspense fallback={<Skeleton lines={8} />}>
                 <Outlet />

@@ -37,15 +37,15 @@
   font-size: var(--fs-xs);
 }
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: var(--ring-action);
 }
 .btn-primary:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+  background: var(--action-hover);
 }
 .btn-primary:active {
-  background: color-mix(in srgb, var(--accent) 78%, var(--text));
+  background: color-mix(in srgb, var(--action) 86%, var(--text-inv));
 }
 .btn-secondary {
   background: var(--surface);
@@ -283,22 +283,22 @@
 }
 .check:checked,
 .check:indeterminate {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--action);
+  border-color: var(--action);
 }
 .check:checked::after {
   content: '';
   width: 8px;
   height: 5px;
-  border-left: 1.8px solid var(--on-accent);
-  border-bottom: 1.8px solid var(--on-accent);
+  border-left: 1.8px solid var(--on-action);
+  border-bottom: 1.8px solid var(--on-action);
   transform: rotate(-45deg) translate(1px, -1px);
 }
 .check:indeterminate::after {
   content: '';
   width: 7px;
   height: 1.8px;
-  background: var(--on-accent);
+  background: var(--on-action);
 }
 .check.round {
   border-radius: 50%;

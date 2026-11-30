@@ -4,7 +4,7 @@ import { Brand } from '../modules/core/components/Brand';
 
 export function AuthPage() {
   return (
-    <div className="auth">
+    <div className="auth sky">
       <header className="auth-top">
         <Brand />
       </header>

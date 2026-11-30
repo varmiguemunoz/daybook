@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { icons as lucide } from 'lucide';
 import { defineConfig } from 'vitest/config';
@@ -63,6 +64,7 @@ function lucideSubset() {
 
 export default defineConfig({
   plugins: [lucideSubset(), react()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5175 },
   test: { environment: 'node', include: ['src/**/*.test.{ts,tsx}'] },
 });

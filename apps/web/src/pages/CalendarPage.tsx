@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Skeleton } from '../modules/core/components/Skeleton';
 import { PageHeader } from '../modules/core/components/PageHeader';
 import { SearchField } from '../modules/core/components/SearchField';
-import { MONL, today, addDays, formatDate, isoDate, startOfWeek } from '../modules/core/utils/dates';
+import { monthName, today, addDays, formatDate, isoDate, startOfWeek } from '../modules/core/utils/dates';
 import { CalendarToolbar, type CalendarMode } from '../modules/views/components/CalendarToolbar';
 import { CalendarGrid } from '../modules/views/components/CalendarGrid';
 import { useTaskView } from '../modules/tasks/hooks/use-task-view';
@@ -12,7 +12,7 @@ import { TaskFilters } from '../modules/tasks/components/TaskFilters';
 const WEEK_LENGTH = 7;
 
 function monthLabel(date: Date): string {
-  return `${MONL[date.getMonth()]} ${date.getFullYear()}`;
+  return `${monthName(date.getMonth())} ${date.getFullYear()}`;
 }
 
 function rangeLabel(start: Date): string {
