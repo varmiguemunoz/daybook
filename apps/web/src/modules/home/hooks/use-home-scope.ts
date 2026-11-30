@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Scope } from '../lib/insights';
+import type { InsightScope as Scope } from '@daybook/domain';
 
 const STORAGE_KEY = 'sprintos-home-scope';
 

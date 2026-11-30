@@ -1,5 +1,5 @@
-import type { Comment, Notification, Team } from '@daybook/domain';
-import type { CommentRepository, NotificationRepository, TeamRepository } from '../../ports/repositories';
+import type { Comment, Label, Notification, Team } from '@daybook/domain';
+import type { CommentRepository, LabelRepository, NotificationRepository, TeamRepository } from '../../ports/repositories';
 import type { Collection } from './collection';
 
 export class MemoryTeamRepository implements TeamRepository {
@@ -18,6 +18,30 @@ export class MemoryTeamRepository implements TeamRepository {
   }
 
   async update(workspaceId: string, id: string, patch: Partial<Team>): Promise<Team | null> {
+    return this.items.patch(id, patch, { workspaceId });
+  }
+
+  async remove(workspaceId: string, id: string): Promise<boolean> {
+    return this.items.remove(id, { workspaceId });
+  }
+}
+
+export class MemoryLabelRepository implements LabelRepository {
+  constructor(private readonly items: Collection<Label>) {}
+
+  async listByWorkspace(workspaceId: string): Promise<Label[]> {
+    return this.items.filter({ workspaceId }).toSorted((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+  }
+
+  async findById(workspaceId: string, id: string): Promise<Label | null> {
+    return this.items.find(id, { workspaceId });
+  }
+
+  async create(label: Label): Promise<Label> {
+    return this.items.insert(label);
+  }
+
+  async update(workspaceId: string, id: string, patch: Partial<Label>): Promise<Label | null> {
     return this.items.patch(id, patch, { workspaceId });
   }
 

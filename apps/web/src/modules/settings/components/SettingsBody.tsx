@@ -4,6 +4,7 @@ import { useBootstrap } from '../../workspace/services/queries';
 import { MembersSection } from '../../members/components/MembersSection';
 import { PermissionsTable } from '../../members/components/PermissionsTable';
 import { TeamsManager } from '../../teams/components/TeamsManager';
+import { LabelsManager } from '../../labels/components/LabelsManager';
 import { AppearanceSection } from './AppearanceSection';
 import { WorkspaceSection } from './WorkspaceSection';
 import { ProfileSection } from './ProfileSection';
@@ -37,6 +38,11 @@ export function SettingsBody({ section }: { section: string }) {
     teams: (
       <Section title={translate('settingsNav.teams')} lead={translate('settings.teamsLead')}>
         <TeamsManager />
+      </Section>
+    ),
+    labels: (
+      <Section title={translate('settingsNav.labels')} lead={translate('settings.labelsLead')}>
+        <LabelsManager />
       </Section>
     ),
     permissions: (

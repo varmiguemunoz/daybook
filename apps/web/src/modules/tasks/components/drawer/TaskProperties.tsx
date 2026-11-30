@@ -65,14 +65,18 @@ function DueValue({ task }: { task: Task }) {
   return <DueBadge task={task} />;
 }
 
-function EstimateField({ task }: { task: Task }) {
+function useEstimateDraft(task: Task) {
   const update = useUpdateTask();
-  const hintId = useId();
-  const estimate = useInlineDraft(task.estimate ?? '', value => {
+  return useInlineDraft(task.estimate ?? '', value => {
     const next = value.trim().toLowerCase();
     if (!next) update.mutate({ id: task.id, patch: { estimate: null } });
     else if (estimateSchema.safeParse(next).success) update.mutate({ id: task.id, patch: { estimate: next } });
   });
+}
+
+function EstimateField({ task }: { task: Task }) {
+  const hintId = useId();
+  const estimate = useEstimateDraft(task);
   const trimmed = estimate.value.trim().toLowerCase();
   const invalid = estimate.editing && trimmed !== '' && !estimateSchema.safeParse(trimmed).success;
 

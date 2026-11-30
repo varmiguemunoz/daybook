@@ -5,6 +5,7 @@ import { notFound } from '../../../http/errors';
 import { parseBody } from '../../../http/validate';
 import { createTask, deleteTask, getTask, listTasks, updateTask } from '../../tasks/task-service';
 import { deleteTasks, updateTasks } from '../../tasks/task-bulk-service';
+import { labelIdsOf } from '../../labels/label-service';
 import { defineTool, page, pageFields, fieldsOf, reply, scoped } from '../tool-kit';
 
 const TASK_KEY = /^[A-Za-z]{2,6}-\d{1,5}$/;
@@ -57,13 +58,16 @@ export const taskTools = [
   defineTool({
     name: 'create_task',
     title: 'Create task',
-    description: 'Create a task. assigneeId is a member id from list_members. description is Markdown. Dates are YYYY-MM-DD.',
+    description:
+      'Create a task. assigneeId is a member id from list_members. labels take label ids or names from list_labels. description is Markdown. Dates are YYYY-MM-DD.',
     access: 'write',
     input: scoped(createTaskInputSchema.shape),
     run: async (call, args) => {
       const input = fieldsOf(args);
       const { workspace, member } = await call.scope('task:write');
-      const task = await createTask(call.session.deps.repositories, workspace, input, member.id);
+      const { repositories } = call.session.deps;
+      const labels = (await labelIdsOf(repositories, workspace.id, input.labels)) ?? [];
+      const task = await createTask(repositories, workspace, { ...input, labels }, member.id);
       return reply(`Created ${task.key}: ${task.title}`, { task });
     },
   }),
@@ -71,14 +75,16 @@ export const taskTools = [
     name: 'update_task',
     title: 'Update task',
     description:
-      'Change any task fields: title, status, priority, assigneeId (null to unassign), dates, labels, description, estimate, recurrence. Send only what changes.',
+      'Change any task fields: title, status, priority, assigneeId (null to unassign), dates, labels (ids or names from list_labels), description, estimate, recurrence. Send only what changes.',
     access: 'write',
     input: scoped({ task: taskRef, ...updateTaskInputSchema.shape }),
     run: async (call, args) => {
       const { task: ref, ...patch } = fieldsOf(args);
       const { workspace, member } = await call.scope('task:write');
       const { repositories } = call.session.deps;
-      const task = await updateTask(repositories, workspace, await taskIdOf(repositories, workspace.id, ref), patch, member.id);
+      const labels = await labelIdsOf(repositories, workspace.id, patch.labels);
+      const changes = labels ? { ...patch, labels } : patch;
+      const task = await updateTask(repositories, workspace, await taskIdOf(repositories, workspace.id, ref), changes, member.id);
       return reply(`Updated ${task.key}: ${task.title}`, { task });
     },
   }),

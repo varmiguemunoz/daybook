@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Note } from '@daybook/domain';
 import { showToast } from '../../core/components/Toast';
-import { ApiError } from '../../core/services/api-client';
+import { ApiError, failureMessage } from '../../core/services/api-client';
 import { translate } from '@/modules/core/i18n/i18n';
 import { useSaveNote } from '../services/queries';
 
@@ -33,7 +33,7 @@ export function useNoteSaver(id: string, onSaved: (note: Note) => void) {
         onError: error => {
           const theirs = newerVersion(error);
           if (theirs) setConflict(theirs);
-          else showToast(error instanceof ApiError && error.status < 500 ? error.message : translate('notesUi.saveFailed'), 'error');
+          else showToast(failureMessage(error, translate('notesUi.saveFailed')), 'error');
         },
       },
     );

@@ -1,9 +1,8 @@
 import { useId } from 'react';
-import type { Task } from '@daybook/domain';
+import type { DailyCount, Insights } from '@daybook/domain';
 import { Icon } from '@/modules/core/components/Icon';
 import { getLocale, translate } from '@/modules/core/i18n/i18n';
 import { formatDate, parseDate, today, weekdayName } from '@/modules/core/utils/dates';
-import { closedPerDay, cycleTime, weekOverWeek, type DailyCount } from '../lib/insights';
 import { ChartTable } from './charts/ChartTable';
 import { ColumnChart, type Column } from './charts/ColumnChart';
 
@@ -36,8 +35,7 @@ function Delta({ current, previous }: { current: number; previous: number }) {
   );
 }
 
-function CycleTime({ tasks }: { tasks: Task[] }) {
-  const cycle = cycleTime(tasks);
+function CycleTime({ cycle }: { cycle: Insights['pace']['cycle'] }) {
   if (!cycle.sample) return <p className="home-note">{translate('home.cycleEmpty')}</p>;
   return (
     <div className="cycle">
@@ -54,10 +52,10 @@ function CycleTime({ tasks }: { tasks: Task[] }) {
   );
 }
 
-export function PacePanel({ tasks }: { tasks: Task[] }) {
+export function PacePanel({ pace }: { pace: Insights['pace'] }) {
   const headingId = useId();
-  const series = closedPerDay(tasks, today());
-  const week = weekOverWeek(series);
+  const series = pace.closed;
+  const week = { current: pace.current, previous: pace.previous };
   const label = translate('home.paceChart');
 
   return (
@@ -75,13 +73,17 @@ export function PacePanel({ tasks }: { tasks: Task[] }) {
       {week.current + week.previous > 0 ? (
         <>
           <ColumnChart columns={toColumns(series)} label={label} />
-          <ChartTable caption={translate('home.tableCaption', { name: label })} headers={[translate('home.day'), translate('home.count')]} rows={series.map(entry => [formatDate(entry.date), entry.count])} />
+          <ChartTable
+            caption={translate('home.tableCaption', { name: label })}
+            headers={[translate('home.day'), translate('home.count')]}
+            rows={series.map(entry => [formatDate(entry.date), entry.count])}
+          />
         </>
       ) : (
         <p className="home-note">{translate('home.paceEmptyText')}</p>
       )}
       <h3 className="home-sub">{translate('home.cycleTitle')}</h3>
-      <CycleTime tasks={tasks} />
+      <CycleTime cycle={pace.cycle} />
     </section>
   );
 }

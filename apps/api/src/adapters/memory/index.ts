@@ -1,16 +1,17 @@
-import type { Activity, Comment, Folder, Member, Note, Notification, Task, Team, Workspace } from '@daybook/domain';
+import type { Activity, Comment, Folder, Label, Member, Note, Notification, Task, Team, Workspace } from '@daybook/domain';
 import type { Repositories } from '../../ports/repositories';
 import { Collection } from './collection';
 import { MemoryTaskRepository } from './task-repository';
 import { MemoryActivityRepository, MemoryMemberRepository, MemoryWorkspaceRepository } from './support-repositories';
-import { MemoryCommentRepository, MemoryNotificationRepository, MemoryTeamRepository } from './extra-repositories';
+import { MemoryCommentRepository, MemoryLabelRepository, MemoryNotificationRepository, MemoryTeamRepository } from './extra-repositories';
 import { MemoryFolderRepository, MemoryNoteRepository } from './notes-repositories';
-import { defaultWorkspace, members, tasks } from '../../fixtures/seed';
+import { defaultWorkspace, labels, members, tasks } from '../../fixtures/seed';
 
 export interface SeedData {
   workspace?: Workspace;
   members?: Member[];
   tasks?: Task[];
+  labels?: Label[];
   activity?: Activity[];
 }
 
@@ -20,6 +21,7 @@ export function createMemoryRepositories(seed: SeedData = {}): Repositories {
     tasks: new Collection<Task>(seed.tasks ?? tasks),
     activity: new Collection<Activity>(seed.activity ?? []),
     teams: new Collection<Team>([]),
+    labels: new Collection<Label>(seed.labels ?? labels),
     comments: new Collection<Comment>([]),
     notifications: new Collection<Notification>([]),
     folders: new Collection<Folder>([]),
@@ -32,6 +34,7 @@ export function createMemoryRepositories(seed: SeedData = {}): Repositories {
     tasks: new MemoryTaskRepository(collections.tasks),
     activity: new MemoryActivityRepository(collections.activity),
     teams: new MemoryTeamRepository(collections.teams),
+    labels: new MemoryLabelRepository(collections.labels),
     comments: new MemoryCommentRepository(collections.comments),
     notifications: new MemoryNotificationRepository(collections.notifications),
     folders: new MemoryFolderRepository(collections.folders),

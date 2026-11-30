@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tansta
 import type { Comment, CreateCommentInput } from '@daybook/domain';
 import { queryKeys, apiFetch } from '@/modules/core/services/api-client';
 import { removeById, upsertById } from '@/modules/core/services/cache-updates';
+import { toComment, toComments } from '@/modules/core/services/normalize';
 import { showToast } from '@/modules/core/components/Toast';
 import { translate } from '@/modules/core/i18n/i18n';
 import type { Bootstrap } from '@/modules/workspace/services/queries';
@@ -52,14 +53,14 @@ function useCommentCache(taskId: string) {
 }
 
 export function useComments(taskId: string) {
-  return useQuery({ queryKey: queryKeys.comments(taskId), queryFn: () => apiFetch<Comment[]>(`/api/comments/tasks/${taskId}`) });
+  return useQuery({ queryKey: queryKeys.comments(taskId), queryFn: () => apiFetch<unknown[]>(`/api/comments/tasks/${taskId}`).then(toComments) });
 }
 
 export function useCreateComment(taskId: string) {
   const cache = useCommentCache(taskId);
 
   return useMutation<Comment, Error, CreateCommentInput, Snapshot & { draftId?: string }>({
-    mutationFn: input => apiFetch<Comment>(`/api/comments/tasks/${taskId}`, { method: 'POST', body: JSON.stringify(input) }),
+    mutationFn: input => apiFetch<unknown>(`/api/comments/tasks/${taskId}`, { method: 'POST', body: JSON.stringify(input) }).then(toComment),
     onMutate: async input => {
       const saved = await cache.snapshot();
       const draft = draftComment(cache.client, taskId, input);
@@ -78,7 +79,7 @@ export function useUpdateComment(taskId: string) {
   const cache = useCommentCache(taskId);
 
   return useMutation<Comment, Error, { id: string; body: string }, Snapshot>({
-    mutationFn: ({ id, body }) => apiFetch<Comment>(`/api/comments/${id}`, { method: 'PATCH', body: JSON.stringify({ body }) }),
+    mutationFn: ({ id, body }) => apiFetch<unknown>(`/api/comments/${id}`, { method: 'PATCH', body: JSON.stringify({ body }) }).then(toComment),
     onMutate: async ({ id, body }) => {
       const saved = await cache.snapshot();
       cache.write(list => list?.map(comment => (comment.id === id ? { ...comment, body, editedAt: Date.now() } : comment)));
@@ -122,7 +123,7 @@ export function useToggleReaction(taskId: string) {
   const cache = useCommentCache(taskId);
 
   return useMutation<Comment, Error, { id: string; emoji: string }, Snapshot>({
-    mutationFn: ({ id, emoji }) => apiFetch<Comment>(`/api/comments/${id}/reactions`, { method: 'POST', body: JSON.stringify({ emoji }) }),
+    mutationFn: ({ id, emoji }) => apiFetch<unknown>(`/api/comments/${id}/reactions`, { method: 'POST', body: JSON.stringify({ emoji }) }).then(toComment),
     onMutate: async ({ id, emoji }) => {
       const saved = await cache.snapshot();
       const me = myMemberId(cache.client);

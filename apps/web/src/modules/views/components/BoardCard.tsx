@@ -4,7 +4,8 @@ import { Icon } from '../../core/components/Icon';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Avatar } from '../../core/components/Avatar';
-import { DueBadge, LabelChip, PriorityIcon, ProgressBar, StatusIcon } from '../../core/components/vocab';
+import { DueBadge, PriorityIcon, ProgressBar, StatusIcon } from '../../core/components/vocab';
+import { TaskLabelChips } from '@/modules/labels/components/TaskLabelChips';
 import { subtaskProgress } from '../lib/view-model';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { useUpdateTask } from '../../tasks/services/queries';
@@ -21,9 +22,7 @@ function CardLabels({ task }: { task: Task }) {
   if (!task.labels.length) return null;
   return (
     <div className="labels">
-      {task.labels.map(label => (
-        <LabelChip key={label} label={label} />
-      ))}
+      <TaskLabelChips ids={task.labels} />
     </div>
   );
 }
@@ -88,7 +87,13 @@ function CardActions({ task }: { task: Task }) {
       >
         <Icon name={done ? 'rotate-ccw' : 'check'} size={13} />
       </button>
-      <button className="ibtn ibtn-xs" type="button" data-tip={translate('tasks.editShort')} aria-label={translate('tasks.edit', { key: task.key })} onClick={() => openTask(task.id)}>
+      <button
+        className="ibtn ibtn-xs"
+        type="button"
+        data-tip={translate('tasks.editShort')}
+        aria-label={translate('tasks.edit', { key: task.key })}
+        onClick={() => openTask(task.id)}
+      >
         <Icon name="pencil" size={12} />
       </button>
     </div>

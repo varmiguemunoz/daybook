@@ -10,9 +10,11 @@ import { log } from './shared/log';
 import { taskRoutes } from './modules/tasks/task-routes';
 import { workspaceRoutes } from './modules/workspace/workspace-routes';
 import { memberRoutes, type RemoveMembership } from './modules/members/member-routes';
-import type { ConfirmMembership } from './http/auth';
+import type { ConfirmMembership, OrganizationAdmin } from './http/auth';
 import { scope } from './http/context';
 import { teamRoutes } from './modules/teams/team-routes';
+import { labelRoutes } from './modules/labels/label-routes';
+import { insightRoutes } from './modules/insights/insight-routes';
 import { commentRoutes } from './modules/comments/comment-routes';
 import { notificationRoutes } from './modules/notifications/notification-routes';
 import { streamRoutes } from './modules/realtime/stream-routes';
@@ -28,6 +30,8 @@ export interface AppDependencies {
   authenticate: MiddlewareHandler;
   removeMembership: RemoveMembership;
   confirmMembership: ConfirmMembership;
+  // Clerk organization admin for deleting a workspace; tests pass a fake.
+  organizations?: OrganizationAdmin;
   allowedOrigins: string[];
   webhookSigningSecret: string;
   // Readiness of the backing services; load balancers send traffic only when it is true.
@@ -39,12 +43,14 @@ export interface AppDependencies {
 }
 
 const BODY_LIMIT_BYTES = 1024 * 1024;
-function apiRoutes(repositories: Repositories, removeMembership: RemoveMembership): Hono {
+function apiRoutes(repositories: Repositories, removeMembership: RemoveMembership, organizations?: OrganizationAdmin): Hono {
   const api = new Hono();
   api.route('/tasks', taskRoutes(repositories));
-  api.route('/', workspaceRoutes(repositories));
+  api.route('/', workspaceRoutes(repositories, organizations));
   api.route('/members', memberRoutes(repositories, removeMembership));
   api.route('/teams', teamRoutes(repositories));
+  api.route('/labels', labelRoutes(repositories));
+  api.route('/insights', insightRoutes(repositories));
   api.route('/comments', commentRoutes(repositories));
   api.route('/events/stream', streamRoutes());
   api.route('/notifications', notificationRoutes(repositories));
@@ -89,7 +95,7 @@ export function createApp(dependencies: AppDependencies): Hono {
     bodyLimit({ maxSize: BODY_LIMIT_BYTES, onError: context => context.json({ error: { message: 'Request body is too large', issues: null } }, 413) }),
   );
   app.use('/api/*', authenticate, rateLimit(countHit), scope(repositories, confirmMembership));
-  app.route('/api', apiRoutes(repositories, removeMembership));
+  app.route('/api', apiRoutes(repositories, removeMembership, dependencies.organizations));
 
   app.notFound(context => context.json({ error: { message: `No route for ${context.req.path}`, issues: null } }, 404));
   app.onError(handleError);

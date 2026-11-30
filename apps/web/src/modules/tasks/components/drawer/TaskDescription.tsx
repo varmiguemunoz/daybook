@@ -16,11 +16,29 @@ interface EditorProps {
   onCancel: () => void;
 }
 
+function EditorBar({ hintId, onCancel, onSave }: { hintId: string; onCancel: () => void; onSave: () => void }) {
+  return (
+    <div className="td-desc-bar">
+      <span id={hintId} className="td-hint">
+        {translate('drawer.descriptionHint')}
+      </span>
+      <span className="sp" />
+      <button type="button" className="btn btn-ghost btn-sm" onMouseDown={keepFocus} onClick={onCancel}>
+        {translate('drawer.cancel')}
+      </button>
+      <button type="button" className="btn btn-primary btn-sm" onMouseDown={keepFocus} onClick={onSave}>
+        {translate('drawer.save')}
+      </button>
+    </div>
+  );
+}
+
 function DescriptionEditor({ initial, labelId, onSave, onCancel }: EditorProps) {
   const [value, setValue] = useState(initial);
   const closed = useRef(false);
   const hintId = useId();
 
+  // Blur fires after a button click or a shortcut, so the editor closes only once.
   function closeOnce(close: () => void) {
     if (closed.current) return;
     closed.current = true;
@@ -51,18 +69,7 @@ function DescriptionEditor({ initial, labelId, onSave, onCancel }: EditorProps) 
         placeholder={translate('drawer.descriptionEmpty')}
         autoFocus
       />
-      <div className="td-desc-bar">
-        <span id={hintId} className="td-hint">
-          {translate('drawer.descriptionHint')}
-        </span>
-        <span className="sp" />
-        <button type="button" className="btn btn-ghost btn-sm" onMouseDown={keepFocus} onClick={() => closeOnce(onCancel)}>
-          {translate('drawer.cancel')}
-        </button>
-        <button type="button" className="btn btn-primary btn-sm" onMouseDown={keepFocus} onClick={() => closeOnce(() => onSave(value, true))}>
-          {translate('drawer.save')}
-        </button>
-      </div>
+      <EditorBar hintId={hintId} onCancel={() => closeOnce(onCancel)} onSave={() => closeOnce(() => onSave(value, true))} />
     </div>
   );
 }
@@ -112,7 +119,13 @@ export function TaskDescription({ task }: { task: Task }) {
       <div className="td-sec-h">
         <h2 id={labelId}>{translate('drawer.description')}</h2>
         {!editing && markdown.trim() && (
-          <button type="button" className="ibtn ibtn-sm" onClick={() => setEditing(true)} aria-label={translate('drawer.editDescription')} data-tip={translate('drawer.editDescription')}>
+          <button
+            type="button"
+            className="ibtn ibtn-sm"
+            onClick={() => setEditing(true)}
+            aria-label={translate('drawer.editDescription')}
+            data-tip={translate('drawer.editDescription')}
+          >
             <Icon name="pencil" size={13} />
           </button>
         )}

@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { Member } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import type { MenuOption } from '../../core/components/OptionMenu';
 import { Popover } from '../../core/components/Popover';
+import { LabelDot } from '../../core/components/vocab';
+import { sortLabels, useLabels } from '@/modules/labels/services/queries';
 import { EMPTY_FILTER, activeFilterCount, type TaskFilter } from '../../views/lib/view-model';
 import { assigneeOptions, priorityOptions, statusOptions } from './task-options';
 import { translate } from '@/modules/core/i18n/i18n';
@@ -49,43 +51,67 @@ function FilterGroup<Value extends string>({
   );
 }
 
-function FilterMenu({ filter, members, onChange }: Props) {
-  const count = activeFilterCount(filter);
+function useLabelOptions(): MenuOption<string>[] {
+  const { data: labels = [] } = useLabels();
+  return sortLabels(labels).map(label => ({ value: label.id, label: label.name, icon: <LabelDot color={label.color} /> }));
+}
 
+type ListFilter = 'status' | 'priority' | 'assignee' | 'label';
+
+interface Section {
+  key: ListFilter;
+  title: string;
+  options: MenuOption<string>[];
+}
+
+function FilterSections({ filter, members, onChange }: Props) {
+  const labelOptions = useLabelOptions();
+  const sections: Section[] = [
+    { key: 'status', title: translate('group.status'), options: statusOptions() },
+    { key: 'priority', title: translate('group.priority'), options: priorityOptions() },
+    { key: 'assignee', title: translate('group.assignee'), options: assigneeOptions(members) },
+    { key: 'label', title: translate('drawer.labels'), options: labelOptions },
+  ];
+
+  return sections
+    .filter(section => section.options.length > 0)
+    .map((section, index) => {
+      const selected: string[] = filter[section.key];
+      return (
+        <Fragment key={section.key}>
+          {index > 0 && <div className="msep" />}
+          <FilterGroup
+            title={section.title}
+            options={section.options}
+            selected={selected}
+            onToggle={value => onChange({ ...filter, [section.key]: toggled(selected, value) } as TaskFilter)}
+          />
+        </Fragment>
+      );
+    });
+}
+
+function FocusGroup({ filter, onChange }: Pick<Props, 'filter' | 'onChange'>) {
+  if (!filter.focus) return null;
+  return (
+    <>
+      <FilterGroup
+        title={translate('focus.title')}
+        options={[{ value: filter.focus, label: translate(`focus.${filter.focus}`), icon: <Icon name="crosshair" size={14} /> }]}
+        selected={[filter.focus]}
+        onToggle={() => onChange({ ...filter, focus: null })}
+      />
+      <div className="msep" />
+    </>
+  );
+}
+
+function FilterMenu({ filter, members, onChange }: Props) {
   return (
     <div role="menu" aria-label={translate('tasks.filter')}>
-      {filter.focus && (
-        <>
-          <FilterGroup
-            title={translate('focus.title')}
-            options={[{ value: filter.focus, label: translate(`focus.${filter.focus}`), icon: <Icon name="crosshair" size={14} /> }]}
-            selected={[filter.focus]}
-            onToggle={() => onChange({ ...filter, focus: null })}
-          />
-          <div className="msep" />
-        </>
-      )}
-      <FilterGroup
-        title={translate('group.status')}
-        options={statusOptions()}
-        selected={filter.status}
-        onToggle={value => onChange({ ...filter, status: toggled(filter.status, value) })}
-      />
-      <div className="msep" />
-      <FilterGroup
-        title={translate('group.priority')}
-        options={priorityOptions()}
-        selected={filter.priority}
-        onToggle={value => onChange({ ...filter, priority: toggled(filter.priority, value) })}
-      />
-      <div className="msep" />
-      <FilterGroup
-        title={translate('group.assignee')}
-        options={assigneeOptions(members)}
-        selected={filter.assignee}
-        onToggle={value => onChange({ ...filter, assignee: toggled(filter.assignee, value) })}
-      />
-      {count > 0 && (
+      <FocusGroup filter={filter} onChange={onChange} />
+      <FilterSections filter={filter} members={members} onChange={onChange} />
+      {activeFilterCount(filter) > 0 && (
         <>
           <div className="msep" />
           <button type="button" className="mi" role="menuitem" onClick={() => onChange(EMPTY_FILTER)}>

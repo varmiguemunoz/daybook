@@ -1,8 +1,8 @@
-import type { LabelId, Priority, Task, TaskStatus } from '@daybook/domain';
+import type { Label, Priority, Task, TaskStatus } from '@daybook/domain';
 import { PRIORITY_WEIGHT } from '@daybook/domain';
 import { diffDays, parseDate, relativeDate, today } from '../utils/dates';
 import { Icon } from './Icon';
-import { labelName, priorityName, statusName } from '@/modules/core/i18n/vocab-names';
+import { priorityName, statusName } from '@/modules/core/i18n/vocab-names';
 
 const PRIORITY_FILL: Record<Priority, string> = {
   urgent: 'var(--red)',
@@ -76,25 +76,19 @@ export function PriorityPill({ priority }: { priority: Priority }) {
   );
 }
 
-const LABEL_COLORS: Record<LabelId, string> = {
-  design: 'var(--violet)',
-  frontend: 'var(--blue)',
-  backend: 'var(--teal)',
-  research: 'var(--amber)',
-  content: 'var(--rose)',
-  bug: 'var(--red)',
-  qa: 'var(--green)',
-  growth: 'var(--orange)',
-};
+export function LabelDot({ color }: { color: Label['color'] }) {
+  return <span className="lbl-dot" style={{ ['--c' as string]: `var(--${color})` }} aria-hidden="true" />;
+}
 
-export function LabelChip({ label }: { label: LabelId }) {
+export function LabelChip({ label }: { label: Pick<Label, 'name' | 'color'> }) {
   return (
-    <span className="lbl" style={{ ['--c' as string]: LABEL_COLORS[label] }}>
+    <span className="lbl" style={{ ['--c' as string]: `var(--${label.color})` }}>
       <i />
-      {labelName(label)}
+      <span className="trunc">{label.name}</span>
     </span>
   );
 }
+
 export function ProgressBar({ value, tone = '' }: { value: number; tone?: string }) {
   return (
     <span className={`prog ${tone}`.trim()} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
@@ -103,7 +97,7 @@ export function ProgressBar({ value, tone = '' }: { value: number; tone?: string
   );
 }
 
-export function DueBadge({ task, withIcon = true }: { task: Task; withIcon?: boolean }) {
+export function DueBadge({ task, withIcon = true }: { task: Pick<Task, 'dueDate' | 'status'>; withIcon?: boolean }) {
   if (!task.dueDate) return null;
   const due = parseDate(task.dueDate);
   const delta = due ? diffDays(due, today()) : 0;

@@ -18,13 +18,14 @@ export interface TaskFilter {
   status: TaskStatus[];
   priority: Priority[];
   assignee: string[];
+  label: string[];
   focus: TaskFocus | null;
 }
 
 export type TaskDefaults = Partial<Pick<Task, 'status' | 'priority' | 'assigneeId' | 'dueDate'>>;
 
 export const UNASSIGNED = 'none';
-export const EMPTY_FILTER: TaskFilter = { status: [], priority: [], assignee: [], focus: null };
+export const EMPTY_FILTER: TaskFilter = { status: [], priority: [], assignee: [], label: [], focus: null };
 
 const SORTERS: Record<SortBy, (task: Task) => string | number> = {
   manual: task => task.order,
@@ -50,11 +51,15 @@ export function searchTasks(tasks: Task[], query: string): Task[] {
   return tasks.filter(task => task.title.toLowerCase().includes(term) || task.key.toLowerCase().includes(term));
 }
 
+function allows<Value>(selected: Value[], value: Value): boolean {
+  return !selected.length || selected.includes(value);
+}
+
 function matchesFilter(task: Task, filter: TaskFilter): boolean {
-  if (filter.status.length && !filter.status.includes(task.status)) return false;
-  if (filter.priority.length && !filter.priority.includes(task.priority)) return false;
-  if (filter.focus && !matchesFocus(task, filter.focus, today())) return false;
-  return !filter.assignee.length || filter.assignee.includes(task.assigneeId ?? UNASSIGNED);
+  if (!allows(filter.status, task.status) || !allows(filter.priority, task.priority)) return false;
+  if (!allows(filter.assignee, task.assigneeId ?? UNASSIGNED)) return false;
+  if (filter.label.length && !filter.label.some(id => task.labels.includes(id))) return false;
+  return !filter.focus || matchesFocus(task, filter.focus, today());
 }
 
 export function filterTasks(tasks: Task[], query: string, filter: TaskFilter): Task[] {
@@ -62,7 +67,7 @@ export function filterTasks(tasks: Task[], query: string, filter: TaskFilter): T
 }
 
 export function activeFilterCount(filter: TaskFilter): number {
-  return filter.status.length + filter.priority.length + filter.assignee.length + (filter.focus ? 1 : 0);
+  return filter.status.length + filter.priority.length + filter.assignee.length + filter.label.length + (filter.focus ? 1 : 0);
 }
 
 export function groupDefaults(group: GroupBy, key: string): TaskDefaults {

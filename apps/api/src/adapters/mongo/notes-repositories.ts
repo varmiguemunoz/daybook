@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { Folder, Note, NoteSummary } from '@daybook/domain';
+import { folderSchema, noteSchema, type Folder, type Note, type NoteSummary } from '@daybook/domain';
 import type { FolderRepository, NoteQuery, NoteRepository } from '../../ports/repositories';
-import { modelFor, toDomain } from './connection';
+import { modelFor, parsed, parsedMany, toDomain } from './connection';
 import { escapeRegExp } from './task-repository';
 import { FolderModel, NoteModel } from './models/notes';
 
@@ -25,19 +25,19 @@ function summaries(filter: Record<string, unknown>): Promise<NoteSummary[]> {
 
 export class MongoFolderRepository implements FolderRepository {
   async listByWorkspace(workspaceId: string): Promise<Folder[]> {
-    return many<Folder>(await FolderDocument.find({ workspaceId }).sort({ order: 1, name: 1 }).lean());
+    return parsedMany(folderSchema, await FolderDocument.find({ workspaceId }).sort({ order: 1, name: 1 }).lean());
   }
 
   async findById(workspaceId: string, id: string): Promise<Folder | null> {
-    return toDomain<Folder>(await FolderDocument.findOne({ _id: id, workspaceId }).lean());
+    return parsed(folderSchema, await FolderDocument.findOne({ _id: id, workspaceId }).lean());
   }
 
   async create(folder: Folder): Promise<Folder> {
-    return toDomain<Folder>(await FolderDocument.create({ _id: folder.id, ...folder })) as Folder;
+    return parsed(folderSchema, await FolderDocument.create({ _id: folder.id, ...folder })) as Folder;
   }
 
   async update(workspaceId: string, id: string, patch: Partial<Folder>): Promise<Folder | null> {
-    return toDomain<Folder>(await FolderDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, RETURN_NEW));
+    return parsed(folderSchema, await FolderDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, RETURN_NEW));
   }
 
   async moveChildren(workspaceId: string, fromParentId: string, toParentId: string | null): Promise<void> {
@@ -58,7 +58,7 @@ export class MongoNoteRepository implements NoteRepository {
   }
 
   async findById(workspaceId: string, id: string): Promise<Note | null> {
-    return toDomain<Note>(await NoteDocument.findOne({ _id: id, workspaceId }).lean());
+    return parsed(noteSchema, await NoteDocument.findOne({ _id: id, workspaceId }).lean());
   }
 
   findByIds(workspaceId: string, ids: string[]): Promise<NoteSummary[]> {
@@ -83,15 +83,15 @@ export class MongoNoteRepository implements NoteRepository {
   }
 
   async create(note: Note): Promise<Note> {
-    return toDomain<Note>(await NoteDocument.create({ _id: note.id, ...note })) as Note;
+    return parsed(noteSchema, await NoteDocument.create({ _id: note.id, ...note })) as Note;
   }
 
   async update(workspaceId: string, id: string, patch: Partial<Note>): Promise<Note | null> {
-    return toDomain<Note>(await NoteDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, RETURN_NEW));
+    return parsed(noteSchema, await NoteDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, RETURN_NEW));
   }
 
   async updateIfCurrent(workspaceId: string, id: string, updatedAt: number, patch: Partial<Note>): Promise<Note | null> {
-    return toDomain<Note>(await NoteDocument.findOneAndUpdate({ _id: id, workspaceId, updatedAt }, { $set: patch }, RETURN_NEW));
+    return parsed(noteSchema, await NoteDocument.findOneAndUpdate({ _id: id, workspaceId, updatedAt }, { $set: patch }, RETURN_NEW));
   }
 
   async moveFolder(workspaceId: string, fromFolderId: string, toFolderId: string | null): Promise<void> {

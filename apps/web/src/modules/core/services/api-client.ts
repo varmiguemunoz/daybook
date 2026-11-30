@@ -1,3 +1,4 @@
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
 
 // Where AI assistants (Claude, ChatGPT, Codex) connect over MCP.
@@ -23,9 +24,28 @@ export class ApiError extends Error {
   }
 }
 
-// A workspace limit explains itself; anything else gets the caller's generic message.
+const STATUS_MESSAGES: Record<number, MessageKey> = {
+  401: 'errors.session',
+  403: 'errors.forbidden',
+  404: 'errors.notFound',
+  409: 'errors.conflict',
+  413: 'errors.tooLarge',
+  429: 'errors.tooMany',
+};
+
+const CODE_MESSAGES: Record<string, MessageKey> = {
+  limit_reached: 'errors.limit',
+  label_exists: 'labels.exists',
+  last_organization: 'settings.deleteLastHint',
+};
+
 export function failureMessage(error: unknown, fallback: string): string {
-  return error instanceof ApiError && error.code === 'limit_reached' ? error.message : fallback;
+  if (error instanceof TypeError) return translate('errors.offline');
+  if (!(error instanceof ApiError)) return fallback;
+  const coded = error.code ? CODE_MESSAGES[error.code] : undefined;
+  if (coded) return translate(coded);
+  const key = STATUS_MESSAGES[error.status];
+  return key ? translate(key) : fallback;
 }
 
 interface ErrorBody {
@@ -60,6 +80,8 @@ export const queryKeys = {
   tasks: ['tasks'] as const,
   members: ['members'] as const,
   teams: ['teams'] as const,
+  labels: ['labels'] as const,
+  insights: (scope: string, timeZone: string) => ['insights', scope, timeZone] as const,
   comments: (taskId: string) => ['comments', taskId] as const,
   notifications: (unreadOnly?: boolean) => ['notifications', unreadOnly ?? false] as const,
   activityFeed: (kind: string, actorId: string | null) => ['activity', 'feed', kind, actorId ?? 'everyone'] as const,

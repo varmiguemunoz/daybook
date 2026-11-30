@@ -1,4 +1,4 @@
-import type { LabelId, Priority, Role, TaskStatus } from '@daybook/domain';
+import type { Priority, Role, TaskStatus } from '@daybook/domain';
 import { translate } from './i18n';
 
 export function statusName(status: TaskStatus): string {
@@ -7,10 +7,6 @@ export function statusName(status: TaskStatus): string {
 
 export function priorityName(priority: Priority): string {
   return translate(`priority.${priority}`);
-}
-
-export function labelName(label: LabelId): string {
-  return translate(`label.${label}`);
 }
 
 export function taskCount(count: number): string {

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { Activity } from '@daybook/domain';
 import { announce } from '@/modules/core/components/Announcer';
 import { EmptyState } from '@/modules/core/components/EmptyState';
 import { PageHeader } from '@/modules/core/components/PageHeader';
@@ -35,22 +36,43 @@ function MoreSkeleton() {
   );
 }
 
-export function ActivityPage() {
-  const [filter, setFilter] = useState<ActivityFilter>(ALL);
-  const feed = useActivityFeed(filter);
-  const { data: members = [] } = useMembers();
-  const { data: tasks = [] } = useTasks();
-  const { data: bootstrap } = useBootstrap();
-  const activity = feed.data?.pages.flatMap(page => page.items) ?? [];
-  const filtered = filter.kind !== 'all' || filter.actorId !== null;
+type Feed = ReturnType<typeof useActivityFeed>;
 
-  function loadMore() {
+function useLoadMore(feed: Feed) {
+  return () => {
     if (!feed.hasNextPage || feed.isFetchingNextPage) return;
     feed.fetchNextPage({ cancelRefetch: false }).then(result => {
       const count = result.data?.pages.at(-1)?.items.length ?? 0;
       if (count) announce(translate('activity.loaded', { count }));
     });
-  }
+  };
+}
+
+function FeedList({ feed, activity }: { feed: Feed; activity: Activity[] }) {
+  const { data: members = [] } = useMembers();
+  const { data: tasks = [] } = useTasks();
+  const { data: bootstrap } = useBootstrap();
+  const loadMore = useLoadMore(feed);
+  const busy = feed.isFetchingNextPage || feed.isPlaceholderData;
+
+  return (
+    <div className={feed.isPlaceholderData ? 'feed-stale' : undefined} aria-busy={busy}>
+      <p className="feed-keys" aria-hidden="true">
+        {translate('activity.keysHint')}
+      </p>
+      <ActivityFeedBody activity={activity} members={members} tasks={tasks} meId={bootstrap?.me.id} />
+      {feed.isFetchingNextPage && <MoreSkeleton />}
+      <LoadMore hasMore={feed.hasNextPage} loading={feed.isFetchingNextPage} onLoad={loadMore} />
+    </div>
+  );
+}
+
+export function ActivityPage() {
+  const [filter, setFilter] = useState<ActivityFilter>(ALL);
+  const feed = useActivityFeed(filter);
+  const { data: members = [] } = useMembers();
+  const activity = feed.data?.pages.flatMap(page => page.items) ?? [];
+  const filtered = filter.kind !== 'all' || filter.actorId !== null;
 
   return (
     <div className="page feed-page">
@@ -59,16 +81,7 @@ export function ActivityPage() {
       {feed.isPending && <ViewSkeleton variant="feed" />}
       {feed.isError && <ErrorState />}
       {feed.isSuccess && activity.length === 0 && <EmptyFeed filtered={filtered} />}
-      {activity.length > 0 && (
-        <div className={feed.isPlaceholderData ? 'feed-stale' : undefined} aria-busy={feed.isFetchingNextPage || feed.isPlaceholderData}>
-          <p className="feed-keys" aria-hidden="true">
-            {translate('activity.keysHint')}
-          </p>
-          <ActivityFeedBody activity={activity} members={members} tasks={tasks} meId={bootstrap?.me.id} />
-          {feed.isFetchingNextPage && <MoreSkeleton />}
-          <LoadMore hasMore={feed.hasNextPage} loading={feed.isFetchingNextPage} onLoad={loadMore} />
-        </div>
-      )}
+      {activity.length > 0 && <FeedList feed={feed} activity={activity} />}
     </div>
   );
 }

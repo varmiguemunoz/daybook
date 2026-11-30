@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { Task, TaskQuery } from '@daybook/domain';
-import { modelFor, toDomain } from './connection';
+import { taskSchema, type Task, type TaskQuery } from '@daybook/domain';
+import { modelFor, parsed, parsedMany } from './connection';
 import { TaskModel, TaskSequenceModel } from './models/task';
 
 const TaskDocument = modelFor(TaskModel) as any;
@@ -40,11 +40,11 @@ function applyTextFilter(filter: Record<string, unknown>, query: TaskQuery): voi
 export class MongoTaskRepository {
   async list(workspaceId: string, query: TaskQuery): Promise<Task[]> {
     const documents = await TaskDocument.find(taskFilter(workspaceId, query)).sort({ order: 1 }).lean();
-    return documents.map((document: any) => toDomain<Task>(document) as Task);
+    return parsedMany(taskSchema, documents);
   }
 
   async findById(workspaceId: string, id: string): Promise<Task | null> {
-    return toDomain<Task>(await TaskDocument.findOne({ _id: id, workspaceId }).lean());
+    return parsed(taskSchema, await TaskDocument.findOne({ _id: id, workspaceId }).lean());
   }
 
   async count(workspaceId: string): Promise<number> {
@@ -52,11 +52,11 @@ export class MongoTaskRepository {
   }
 
   async create(task: Task): Promise<Task> {
-    return toDomain<Task>(await TaskDocument.create({ _id: task.id, ...task })) as Task;
+    return parsed(taskSchema, await TaskDocument.create({ _id: task.id, ...task })) as Task;
   }
 
   async update(workspaceId: string, id: string, patch: Partial<Task>): Promise<Task | null> {
-    return toDomain<Task>(await TaskDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, { returnDocument: 'after', lean: true }));
+    return parsed(taskSchema, await TaskDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, { returnDocument: 'after', lean: true }));
   }
 
   async remove(workspaceId: string, id: string): Promise<boolean> {

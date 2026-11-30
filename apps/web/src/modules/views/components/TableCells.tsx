@@ -1,7 +1,8 @@
 import { Fragment, type ReactNode } from 'react';
 import type { Member, Task } from '@daybook/domain';
 import { Avatar } from '../../core/components/Avatar';
-import { DueBadge, LabelChip, PriorityIcon, StatusIcon } from '../../core/components/vocab';
+import { DueBadge, PriorityIcon, StatusIcon } from '../../core/components/vocab';
+import { TaskLabelChips } from '@/modules/labels/components/TaskLabelChips';
 import { formatDate } from '../../core/utils/dates';
 import { AssigneeMenu, DueMenu, PriorityMenu, StatusMenu } from '../../tasks/components/TaskMenus';
 import { translate } from '@/modules/core/i18n/i18n';
@@ -71,7 +72,7 @@ const CELLS: Record<string, (context: CellContext) => ReactNode> = {
   labels: ({ task }) => (
     <td className="cellbtn">
       <span className="row" style={{ gap: 4 }}>
-        {task.labels.length ? task.labels.map(label => <LabelChip key={label} label={label} />) : <span className="faint">—</span>}
+        {task.labels.length ? <TaskLabelChips ids={task.labels} /> : <span className="faint">—</span>}
       </span>
     </td>
   ),

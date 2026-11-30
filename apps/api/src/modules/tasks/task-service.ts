@@ -6,6 +6,7 @@ import { recordActivity } from '../activity/activity-service';
 import { notify } from '../notifications/notification-service';
 import { emit } from '../../shared/events/bus';
 import { assertQuota } from '../../shared/quotas';
+import { assertLabels } from '../labels/label-service';
 
 export function listTasks(repositories: Repositories, workspaceId: string, query: TaskQuery): Promise<Task[]> {
   return repositories.tasks.list(workspaceId, query);
@@ -71,6 +72,7 @@ async function assertAssignee(repositories: Repositories, workspaceId: string, a
 
 export async function createTask(repositories: Repositories, workspace: Workspace, input: CreateTaskInput, actorId: string): Promise<Task> {
   await assertAssignee(repositories, workspace.id, input.assigneeId);
+  await assertLabels(repositories, workspace.id, input.labels);
   await assertQuota('tasks', () => repositories.tasks.count(workspace.id));
   const number = await repositories.tasks.nextKeyNumber(workspace.id);
   const task = buildTask(input, workspace, number);
@@ -111,6 +113,7 @@ function verbFor(current: Task, next: Task): ActivityVerb {
 export async function updateTask(repositories: Repositories, workspace: Workspace, id: string, input: UpdateTaskInput, actorId: string): Promise<Task> {
   const current = await getTask(repositories, workspace.id, id);
   await assertAssignee(repositories, workspace.id, input.assigneeId);
+  await assertLabels(repositories, workspace.id, input.labels);
   const updated = await repositories.tasks.update(workspace.id, id, taskPatch(current, input));
   if (!updated) throw notFound('Task');
 

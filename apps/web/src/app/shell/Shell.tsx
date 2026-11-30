@@ -60,7 +60,7 @@ export function Shell() {
         <main className="main sky sky-quiet" id="main">
           <Topbar me={data?.me} unread={unread.length} />
           <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={`${day}:${locale}:${timeZone}`}>
-            <ErrorBoundary key={pathname}>
+            <ErrorBoundary key={pathname} name="page">
               <Suspense fallback={<ViewSkeleton variant="page" />}>
                 <Outlet />
               </Suspense>
@@ -69,7 +69,9 @@ export function Shell() {
         </main>
         <BottomNav />
       </div>
-      <CommandPalette />
+      <ErrorBoundary name="palette" fallback={() => null}>
+        <CommandPalette />
+      </ErrorBoundary>
       <TaskOverlays />
       <Pet />
     </>

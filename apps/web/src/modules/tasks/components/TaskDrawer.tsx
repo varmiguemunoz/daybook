@@ -8,6 +8,7 @@ import { translate } from '@/modules/core/i18n/i18n';
 import { timeAgo } from '@/modules/core/utils/dates';
 import { hasModifier, isTypingTarget } from '@/modules/core/utils/keyboard';
 import { CommentThread } from '@/modules/comments/components/CommentThread';
+import { SafeBlock } from '@/modules/core/components/ErrorBoundary';
 import { useMembers } from '@/modules/members/services/queries';
 import { useTask } from '../services/queries';
 import { useTaskUi } from '../states/task-ui-store';
@@ -80,10 +81,16 @@ export function TaskDrawer() {
         <TaskDrawerHeader task={task} canStep={stepper.canStep} onStep={stepper.step} onClose={close} />
         <div key={task.id} className="drawer-b td-body">
           <TaskTitle task={task} />
-          <TaskProperties task={task} members={members} />
-          <TaskDescription task={task} />
+          <SafeBlock name="task-properties">
+            <TaskProperties task={task} members={members} />
+          </SafeBlock>
+          <SafeBlock name="task-description">
+            <TaskDescription task={task} />
+          </SafeBlock>
           <TaskMeta task={task} />
-          <CommentThread task={task} />
+          <SafeBlock name="task-comments">
+            <CommentThread task={task} />
+          </SafeBlock>
         </div>
       </aside>
     </Dialog>

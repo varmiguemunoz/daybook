@@ -183,3 +183,79 @@
   grid-column: 1 / -1;
   height: 96px;
 }
+
+/* A failed block stays in place and leaves the rest of the screen working. */
+.block-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px dashed color-mix(in srgb, var(--red) 45%, var(--border));
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--red) 6%, transparent);
+  color: var(--text-2);
+}
+.block-error > svg {
+  color: var(--red);
+  flex-shrink: 0;
+}
+.block-error-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.block-error-text {
+  margin: 2px 0 0;
+  font-size: var(--fs-xs);
+}
+
+.route-error {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+.route-error-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 460px;
+  text-align: center;
+}
+.route-error-card h1 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+}
+.route-error-card p {
+  margin: 0;
+  color: var(--text-2);
+}
+.route-error-glyph {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+}
+.route-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.route-error-details {
+  margin-top: 12px;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.route-error-details code {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}

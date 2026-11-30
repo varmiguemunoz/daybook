@@ -153,7 +153,7 @@
   --blue: #2f62b8;
   --violet: #6c31dd;
   --teal: #0b7569;
-  --rose: #b8344b;
+  --rose: #a8306f;
   --orange: #a5521d;
   --gray: #6f6a8e;
   --green-soft: color-mix(in srgb, var(--green) 11%, transparent);
@@ -279,7 +279,7 @@
   --blue: #8db4f5;
   --violet: #b49cf6;
   --teal: #23ccb7;
-  --rose: #f28b98;
+  --rose: #f29ccb;
   --orange: #f0a070;
   --gray: #8b84a8;
   --pc-mix: 78%;
