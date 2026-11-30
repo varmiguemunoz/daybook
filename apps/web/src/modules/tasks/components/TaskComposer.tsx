@@ -8,6 +8,7 @@ import { useCreateTask } from '../services/queries';
 import { useTaskUi } from '../states/task-ui-store';
 import { draftFrom, payloadOf, useTaskDraft } from '../hooks/use-task-draft';
 import { TaskFields } from './TaskFields';
+import { translate } from '@/modules/core/i18n/i18n';
 
 function ComposerForm({ defaults, onDone }: { defaults: TaskDefaults; onDone: () => void }) {
   const { draft, update } = useTaskDraft(draftFrom(defaults));
@@ -23,7 +24,7 @@ function ComposerForm({ defaults, onDone }: { defaults: TaskDefaults; onDone: ()
         showToast(`${task.key} created`, 'success');
         onDone();
       },
-      onError: error => showToast(failureMessage(error, 'Could not create the task'), 'error'),
+      onError: error => showToast(failureMessage(error, translate('tasks.createFailed')), 'error'),
     });
   }
 
@@ -32,10 +33,10 @@ function ComposerForm({ defaults, onDone }: { defaults: TaskDefaults; onDone: ()
       <TaskFields draft={draft} members={members} onChange={update} autoFocus />
       <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
         <button className="btn btn-secondary" type="button" onClick={onDone}>
-          Cancel
+          {translate('dialog.cancel')}
         </button>
         <button className="btn btn-primary" type="submit" disabled={!canSubmit}>
-          {create.isPending ? 'Creating…' : 'Create task'}
+          {translate(create.isPending ? 'tasks.creating' : 'tasks.createTask')}
         </button>
       </div>
     </form>
@@ -47,7 +48,7 @@ export function TaskComposer() {
   const close = useTaskUi(state => state.closeComposer);
 
   return (
-    <Modal open={defaults !== null} onClose={close} title="New task">
+    <Modal open={defaults !== null} onClose={close} title={translate('tasks.newTask')}>
       {defaults && <ComposerForm defaults={defaults} onDone={close} />}
     </Modal>
   );

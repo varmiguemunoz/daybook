@@ -12,15 +12,20 @@
 .empty-state .glyph {
   display: grid;
   place-items: center;
-  color: var(--text-4);
-  margin-bottom: 4px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  background: radial-gradient(closest-side, var(--nebula), transparent);
 }
 .empty-state .glyph svg {
   width: 22px;
   height: 22px;
 }
 .empty-state .es-h {
-  font-size: var(--fs-md);
+  font-size: var(--fs-lg);
   font-weight: 600;
   margin: 0;
 }
@@ -35,6 +40,7 @@
 }
 .empty-state.err .glyph {
   color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 40%, transparent);
 }
 .alert {
   display: flex;
@@ -82,4 +88,98 @@
   to {
     background-position: -120% 0;
   }
+}
+
+.skeleton {
+  display: grid;
+  gap: 12px;
+  padding: 24px var(--gutter);
+}
+.skeleton-line {
+  height: 12px;
+}
+
+/* Shape-matched view placeholders */
+.vskel {
+  padding: 8px var(--gutter) 24px;
+}
+.vskel-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--row-h);
+  border-bottom: 1px solid var(--divider);
+}
+.vskel-board {
+  display: flex;
+  gap: 14px;
+  padding-top: 16px;
+}
+.vskel-col {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  width: 272px;
+  flex-shrink: 0;
+  padding: 12px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+}
+.vskel-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.vskel-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.vskel-day {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 104px;
+  padding: 8px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.vskel-feed {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+  padding-top: 16px;
+}
+.vskel-entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.vskel-entry .skel:nth-child(2) {
+  border-radius: 50%;
+}
+.vskel-page {
+  display: grid;
+  gap: 12px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px var(--gutter);
+}
+.vskel-blocks {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.vskel-blocks .skel {
+  height: 180px;
+  border-radius: var(--r-lg);
+}
+.vskel-blocks .skel:first-child {
+  grid-column: 1 / -1;
+  height: 96px;
 }

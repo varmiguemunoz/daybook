@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../../core/components/Icon';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
-const MODES = [
-  { to: '/tasks', label: 'List', icon: 'list' },
-  { to: '/board', label: 'Board', icon: 'square-kanban' },
-  { to: '/table', label: 'Table', icon: 'table-2' },
+const MODES: Array<{ to: string; labelKey: MessageKey; icon: string }> = [
+  { to: '/tasks', labelKey: 'views.list', icon: 'list' },
+  { to: '/board', labelKey: 'views.board', icon: 'square-kanban' },
+  { to: '/table', labelKey: 'views.table', icon: 'table-2' },
 ];
 
 export function ViewModeSwitch({ active }: { active: string }) {
@@ -13,9 +14,9 @@ export function ViewModeSwitch({ active }: { active: string }) {
   return (
     <div className="seg">
       {MODES.map(mode => (
-        <button key={mode.to} type="button" className={active === mode.to ? 'on' : ''} onClick={() => navigate(mode.to)}>
+        <button key={mode.to} type="button" className={active === mode.to ? 'on' : ''} aria-pressed={active === mode.to} onClick={() => navigate(mode.to, { viewTransition: true })}>
           <Icon name={mode.icon} size={13} />
-          <span className="hide-m">{mode.label}</span>
+          <span className="hide-m">{translate(mode.labelKey)}</span>
         </button>
       ))}
     </div>

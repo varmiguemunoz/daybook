@@ -3,9 +3,10 @@ import { useDroppable } from '@dnd-kit/core';
 import type { Member, Task } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { Popover } from '../../core/components/Popover';
-import { weekdayName, diffDays, isoDate, today } from '../../core/utils/dates';
+import { formatDate, weekdayName, diffDays, isoDate, today } from '../../core/utils/dates';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { MonthChip } from './CalendarChips';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   days: Date[];
@@ -55,7 +56,7 @@ function MonthCell({ day, month, tasks, members }: Omit<Props, 'days'> & { day: 
       <span className="dn" aria-current={isToday ? 'date' : undefined}>
         {day.getDate()}
       </span>
-      <button className="ibtn ibtn-xs add" type="button" aria-label={`Add task on ${key}`} onClick={() => openComposer({ dueDate: key })}>
+      <button className="ibtn ibtn-xs add" type="button" aria-label={translate('tasks.addTaskOn', { date: formatDate(key, true) })} onClick={() => openComposer({ dueDate: key })}>
         <Icon name="plus" size={13} />
       </button>
       {items.slice(0, VISIBLE_CHIPS).map(task => (

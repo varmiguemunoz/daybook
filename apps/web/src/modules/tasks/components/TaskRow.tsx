@@ -5,6 +5,7 @@ import { PriorityPill, StatusPill } from '../../core/components/vocab';
 import { isOverdue, relativeDate } from '../../core/utils/dates';
 import { useTaskUi } from '../states/task-ui-store';
 import { AssigneeMenu, DueMenu, PriorityMenu, StatusMenu } from './TaskMenus';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface TaskRowProps {
   task: Task;
@@ -31,7 +32,7 @@ function TaskRowCells({ task, assignee, members }: Pick<TaskRowProps, 'task' | '
       <div className="c-meta c-assignee">
         <AssigneeMenu task={task} members={members} className={`pillbtn ${assignee ? '' : 'empty'}`.trim()}>
           <Avatar member={assignee} className="sm" tip={false} />
-          <span className="trunc">{assignee ? assignee.name : 'Unassigned'}</span>
+          <span className="trunc">{assignee ? assignee.name : translate('tasks.unassigned')}</span>
         </AssigneeMenu>
       </div>
       <div className="c-meta c-priority">
@@ -42,7 +43,7 @@ function TaskRowCells({ task, assignee, members }: Pick<TaskRowProps, 'task' | '
       <div className="c-meta c-due">
         <DueMenu task={task} className={dueClass(task)}>
           <Icon name="calendar" size={13} />
-          <span className={task.dueDate ? 'num' : ''}>{task.dueDate ? relativeDate(task.dueDate) : 'Set date'}</span>
+          <span className={task.dueDate ? 'num' : ''}>{task.dueDate ? relativeDate(task.dueDate) : translate('tasks.setDate')}</span>
         </DueMenu>
       </div>
     </>
@@ -62,7 +63,7 @@ export function TaskRow({ task, assignee, members, template, selected, onSelect 
       tabIndex={0}
     >
       <div className="c-check" onClick={event => event.stopPropagation()}>
-        <input type="checkbox" className="check" aria-label={`Select ${task.title}`} checked={selected} onChange={onSelect} />
+        <input type="checkbox" className="check" aria-label={translate('tasks.select', { title: task.title })} checked={selected} onChange={onSelect} />
       </div>
       <div className="ttl">
         <span className="key">{task.key}</span>
@@ -73,7 +74,7 @@ export function TaskRow({ task, assignee, members, template, selected, onSelect 
         <button
           className="ibtn ibtn-sm"
           type="button"
-          aria-label={`Open ${task.key}`}
+          aria-label={translate('tasks.open', { key: task.key })}
           onClick={event => {
             event.stopPropagation();
             openTask(task.id);

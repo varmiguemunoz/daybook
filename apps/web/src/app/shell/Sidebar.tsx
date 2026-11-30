@@ -5,6 +5,7 @@ import { Icon } from '../../modules/core/components/Icon';
 import { Avatar } from '../../modules/core/components/Avatar';
 import { OrganizationSwitcher } from '../../modules/organizations/components/OrganizationSwitcher';
 import { useT } from '@/modules/core/i18n/i18n';
+import { useUiStore } from '@/modules/core/states/ui-store';
 import { PRIMARY_NAV, WORKSPACE_NAV } from './nav-items';
 import { SidebarItem } from './SidebarItem';
 
@@ -14,6 +15,16 @@ interface SidebarProps {
   onToggle: () => void;
 }
 
+function LiveDot() {
+  const t = useT();
+  const live = useUiStore(state => state.live);
+  const label = t(live ? 'live.connected' : 'live.offline');
+
+  return (
+    <span className={`live-dot ${live ? 'on' : ''}`.trim()} role="img" aria-label={label} data-tip={label} data-tip-pos="right" />
+  );
+}
+
 function SidebarHeader({ collapsed, onToggle }: Pick<SidebarProps, 'collapsed' | 'onToggle'>) {
   const t = useT();
 
@@ -21,6 +32,7 @@ function SidebarHeader({ collapsed, onToggle }: Pick<SidebarProps, 'collapsed' |
     <div className="side-top">
       <div className="row" style={{ gap: 2 }}>
         <OrganizationSwitcher />
+        <LiveDot />
         {!collapsed && (
           <button className="ibtn ibtn-sm hide-m" type="button" onClick={onToggle} data-tip={t('shell.collapseSidebar')} aria-label={t('shell.collapseSidebar')}>
             <Icon name="panel-left" size={15} />

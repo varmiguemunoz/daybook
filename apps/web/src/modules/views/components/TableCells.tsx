@@ -1,10 +1,11 @@
 import { Fragment, type ReactNode } from 'react';
 import type { Member, Task } from '@daybook/domain';
-import { PRIORITY_LABELS, TASK_STATUS_LABELS } from '@daybook/domain';
 import { Avatar } from '../../core/components/Avatar';
 import { DueBadge, LabelChip, PriorityIcon, StatusIcon } from '../../core/components/vocab';
 import { formatDate } from '../../core/utils/dates';
 import { AssigneeMenu, DueMenu, PriorityMenu, StatusMenu } from '../../tasks/components/TaskMenus';
+import { translate } from '@/modules/core/i18n/i18n';
+import { priorityName, statusName } from '@/modules/core/i18n/vocab-names';
 
 export interface CellContext {
   task: Task;
@@ -21,7 +22,7 @@ const CELLS: Record<string, (context: CellContext) => ReactNode> = {
         <input
           type="checkbox"
           className="check"
-          aria-label={`Select ${task.title}`}
+          aria-label={translate('tasks.select', { title: task.title })}
           checked={selected}
           onChange={onSelect}
           onClick={event => event.stopPropagation()}
@@ -40,7 +41,7 @@ const CELLS: Record<string, (context: CellContext) => ReactNode> = {
     <td className="cellbtn">
       <StatusMenu task={task}>
         <StatusIcon status={task.status} />
-        <span>{TASK_STATUS_LABELS[task.status]}</span>
+        <span>{statusName(task.status)}</span>
       </StatusMenu>
     </td>
   ),
@@ -48,7 +49,7 @@ const CELLS: Record<string, (context: CellContext) => ReactNode> = {
     <td className="cellbtn">
       <PriorityMenu task={task}>
         <PriorityIcon priority={task.priority} />
-        <span>{PRIORITY_LABELS[task.priority]}</span>
+        <span>{priorityName(task.priority)}</span>
       </PriorityMenu>
     </td>
   ),
@@ -56,7 +57,7 @@ const CELLS: Record<string, (context: CellContext) => ReactNode> = {
     <td className="cellbtn">
       <AssigneeMenu task={task} members={members}>
         <Avatar member={assignee} className="sm" tip={false} />
-        <span className={`trunc ${assignee ? '' : 'faint'}`.trim()}>{assignee?.name ?? 'Unassigned'}</span>
+        <span className={`trunc ${assignee ? '' : 'faint'}`.trim()}>{assignee?.name ?? translate('tasks.unassigned')}</span>
       </AssigneeMenu>
     </td>
   ),

@@ -8,6 +8,7 @@ import { subtaskProgress } from '../lib/view-model';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { useUpdateTask } from '../../tasks/services/queries';
 import { AssigneeMenu, DueMenu, PriorityMenu } from '../../tasks/components/TaskMenus';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface CardProps {
   task: Task;
@@ -57,7 +58,7 @@ function CardMeta({ task, members, memberById }: CardProps) {
         </DueMenu>
       )}
       {task.recurrence && (
-        <span className="m" data-tip={`Repeats ${task.recurrence}`}>
+        <span className="m" data-tip={translate('tasks.repeats', { value: task.recurrence ?? '' })}>
           <Icon name="repeat" size={12} />
         </span>
       )}
@@ -80,13 +81,13 @@ function CardActions({ task }: { task: Task }) {
       <button
         className="ibtn ibtn-xs"
         type="button"
-        data-tip={done ? 'Reopen' : 'Mark complete'}
-        aria-label={done ? 'Reopen' : 'Mark complete'}
+        data-tip={translate(done ? 'tasks.reopen' : 'tasks.markComplete')}
+        aria-label={translate(done ? 'tasks.reopen' : 'tasks.markComplete')}
         onClick={() => update.mutate({ id: task.id, patch: { status: done ? 'todo' : 'done' } })}
       >
         <Icon name={done ? 'rotate-ccw' : 'check'} size={13} />
       </button>
-      <button className="ibtn ibtn-xs" type="button" data-tip="Edit" aria-label={`Edit ${task.key}`} onClick={() => openTask(task.id)}>
+      <button className="ibtn ibtn-xs" type="button" data-tip={translate('tasks.editShort')} aria-label={translate('tasks.edit', { key: task.key })} onClick={() => openTask(task.id)}>
         <Icon name="pencil" size={12} />
       </button>
     </div>
@@ -99,7 +100,7 @@ export function BoardCardView({ task, members, memberById }: CardProps) {
       <CardLabels task={task} />
       <div className="top">
         {task.status === 'done' && (
-          <span className="done-ic" style={{ margin: '2px 7px 0 0', display: 'inline-flex' }} aria-label="Done">
+          <span className="done-ic" style={{ margin: '2px 7px 0 0', display: 'inline-flex' }} aria-label={translate('tasks.done')}>
             <StatusIcon status="done" size={14} />
           </span>
         )}

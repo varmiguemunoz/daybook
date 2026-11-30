@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApiError, apiRequest } from '../services/api-client';
+import { useUiStore } from '../states/ui-store';
 
 const FIRST_RETRY_MS = 2_000;
 const MAX_RETRY_MS = 60_000;
@@ -38,10 +39,19 @@ async function listen(signal: AbortSignal, onOpen: () => void, onEvent: (type: s
 
 async function stream(signal: AbortSignal, onEvent: (type: string) => void, onRejected: (error: ApiError) => void): Promise<void> {
   let delay = FIRST_RETRY_MS;
+  const setLive = useUiStore.getState().setLive;
   while (!signal.aborted) {
     try {
-      await listen(signal, () => (delay = FIRST_RETRY_MS), onEvent);
+      await listen(
+        signal,
+        () => {
+          delay = FIRST_RETRY_MS;
+          setLive(true);
+        },
+        onEvent,
+      );
     } catch (error) {
+      setLive(false);
       if (error instanceof ApiError && error.status < 500) return onRejected(error);
     }
     await new Promise(resolve => setTimeout(resolve, delay));

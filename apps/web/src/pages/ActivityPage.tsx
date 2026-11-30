@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Activity } from '@daybook/domain';
-import { Skeleton } from '../modules/core/components/Skeleton';
+import { ViewSkeleton } from '@/modules/core/components/ViewState';
 import { useActivity } from '../modules/activity/services/queries';
 import { useMembers } from '../modules/members/services/queries';
 import { useTasks } from '../modules/tasks/services/queries';
@@ -31,7 +31,7 @@ export function ActivityPage() {
         </div>
       </div>
       <ActivityFilters filter={filter} who={who} members={members} onFilter={setFilter} onWho={setWho} />
-      {isLoading ? <Skeleton lines={8} /> : <ActivityFeedBody activity={visible} members={members} tasks={tasks} />}
+      {isLoading ? <ViewSkeleton variant="feed" /> : <ActivityFeedBody activity={visible} members={members} tasks={tasks} />}
     </div>
   );
 }

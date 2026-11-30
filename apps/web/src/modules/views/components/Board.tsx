@@ -1,5 +1,5 @@
 import type { Member, Task, TaskStatus } from '@daybook/domain';
-import { TASK_STATUS_LABELS, TASK_STATUSES } from '@daybook/domain';
+import { TASK_STATUSES } from '@daybook/domain';
 import { DndContext, PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { useDroppable } from '@dnd-kit/core';
 import { useState } from 'react';
@@ -10,6 +10,8 @@ import { DragOverlay } from '@dnd-kit/core';
 import { tasksByStatus } from '../lib/view-model';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { useUpdateTask } from '../../tasks/services/queries';
+import { translate } from '@/modules/core/i18n/i18n';
+import { statusName } from '@/modules/core/i18n/vocab-names';
 
 interface Props {
   tasks: Task[];
@@ -22,13 +24,13 @@ function BoardColumn({ status, tasks, members, memberById }: Props & { status: T
   const openComposer = useTaskUi(state => state.openComposer);
   const onAdd = () => openComposer({ status });
   return (
-    <section className={`bcol ${isOver ? 'over' : ''}`.trim()} aria-label={TASK_STATUS_LABELS[status]}>
+    <section className={`bcol ${isOver ? 'over' : ''}`.trim()} aria-label={statusName(status)}>
       <div className="bcol-h">
         <StatusIcon status={status} />
-        <span>{TASK_STATUS_LABELS[status]}</span>
+        <span>{statusName(status)}</span>
         <span className="cnt">{tasks.length}</span>
         <span className="acts">
-          <button className="ibtn ibtn-xs" type="button" onClick={onAdd} data-tip="Add task" aria-label={`Add task to ${TASK_STATUS_LABELS[status]}`}>
+          <button className="ibtn ibtn-xs" type="button" onClick={onAdd} data-tip={translate('tasks.addTask')} aria-label={translate('tasks.addTaskTo', { name: statusName(status) })}>
             <Icon name="plus" size={14} />
           </button>
         </span>
@@ -39,7 +41,7 @@ function BoardColumn({ status, tasks, members, memberById }: Props & { status: T
         ))}
         <button className="addcard" type="button" onClick={onAdd}>
           <Icon name="plus" size={14} />
-          Add task
+          {translate('tasks.addTask')}
         </button>
       </div>
     </section>

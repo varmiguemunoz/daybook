@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Task } from '@daybook/domain';
-import { PRIORITY_LABELS, TASK_STATUS_LABELS } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { EmptyState } from '../../core/components/EmptyState';
 import { PriorityIcon, StatusIcon } from '../../core/components/vocab';
@@ -9,6 +8,7 @@ import { diffDays, parseDate, relativeDate, today } from '../../core/utils/dates
 import type { HomeData } from '../lib/home-data';
 import { useUpdateTask } from '../../tasks/services/queries';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
+import { priorityName, statusName } from '@/modules/core/i18n/vocab-names';
 
 type Tab = 'upcoming' | 'overdue' | 'completed';
 
@@ -63,11 +63,11 @@ function MiniRow({ task }: { task: Task }) {
         onChange={() => update.mutate({ id: task.id, patch: { status: done ? 'todo' : 'done' } })}
         aria-label={`${done ? 'Reopen' : 'Complete'} ${task.title}`}
       />
-      <span data-tip={TASK_STATUS_LABELS[task.status]}>
+      <span data-tip={statusName(task.status)}>
         <StatusIcon status={task.status} />
       </span>
       <span className="tt">{task.title}</span>
-      <span data-tip={`${PRIORITY_LABELS[task.priority]} priority`}>
+      <span data-tip={priorityName(task.priority)}>
         <PriorityIcon priority={task.priority} />
       </span>
       <span className="hide-m" style={{ width: 74, textAlign: 'right' }}>

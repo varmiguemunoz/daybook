@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import { Modal } from './Modal';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   open: boolean;
@@ -11,13 +12,13 @@ interface Props {
   children?: ReactNode;
 }
 
-export function ConfirmDialog({ open, title, message, confirmLabel = 'Delete', onConfirm, onClose }: Props) {
+export function ConfirmDialog({ open, title, message, confirmLabel = translate('dialog.delete'), onConfirm, onClose }: Props) {
   return (
     <Modal open={open} onClose={onClose} title={title}>
       <p style={{ margin: 0 }}>{message}</p>
       <div className="row" style={{ marginTop: 16, justifyContent: 'flex-end', gap: 8 }}>
         <button className="btn btn-secondary" type="button" onClick={onClose} data-autofocus>
-          Cancel
+          {translate('dialog.cancel')}
         </button>
         <button
           className="btn btn-primary"

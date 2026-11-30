@@ -4,7 +4,8 @@ import { OptionMenu } from '../../core/components/OptionMenu';
 import { DatePicker } from '../../core/components/DatePicker';
 import { UNASSIGNED } from '../../views/lib/view-model';
 import { useUpdateTask } from '../services/queries';
-import { PRIORITY_OPTIONS, STATUS_OPTIONS, assigneeOptions } from './task-options';
+import { assigneeOptions, priorityOptions, statusOptions } from './task-options';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface MenuProps {
   task: Task;
@@ -16,9 +17,9 @@ export function StatusMenu({ task, className, children }: MenuProps) {
   const update = useUpdateTask();
   return (
     <OptionMenu
-      label="Change status"
+      label={translate('tasks.changeStatus')}
       value={task.status}
-      options={STATUS_OPTIONS}
+      options={statusOptions()}
       onSelect={status => update.mutate({ id: task.id, patch: { status } })}
       className={className}
     >
@@ -31,9 +32,9 @@ export function PriorityMenu({ task, className, children }: MenuProps) {
   const update = useUpdateTask();
   return (
     <OptionMenu
-      label="Change priority"
+      label={translate('tasks.changePriority')}
       value={task.priority}
-      options={PRIORITY_OPTIONS}
+      options={priorityOptions()}
       onSelect={priority => update.mutate({ id: task.id, patch: { priority } })}
       className={className}
     >
@@ -46,7 +47,7 @@ export function AssigneeMenu({ task, members, className, children }: MenuProps &
   const update = useUpdateTask();
   return (
     <OptionMenu
-      label="Change assignee"
+      label={translate('tasks.changeAssignee')}
       value={task.assigneeId ?? UNASSIGNED}
       options={assigneeOptions(members)}
       onSelect={id => update.mutate({ id: task.id, patch: { assigneeId: id === UNASSIGNED ? null : id } })}

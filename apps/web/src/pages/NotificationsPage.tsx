@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Notification } from '@daybook/domain';
 import { Icon } from '../modules/core/components/Icon';
-import { Skeleton } from '../modules/core/components/Skeleton';
+import { ViewSkeleton } from '@/modules/core/components/ViewState';
 import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '../modules/notifications/services/queries';
 import { useMembers } from '../modules/members/services/queries';
 import { useTaskUi } from '../modules/tasks/states/task-ui-store';
@@ -44,7 +44,7 @@ export function NotificationsPage() {
         </div>
       </div>
       {error && <p className="error">{error.message}</p>}
-      {isLoading ? <Skeleton lines={6} /> : <NotificationGroups notifications={notifications} members={members} unreadOnly={unreadOnly} onOpen={open} />}
+      {isLoading ? <ViewSkeleton variant="feed" /> : <NotificationGroups notifications={notifications} members={members} unreadOnly={unreadOnly} onOpen={open} />}
     </div>
   );
 }

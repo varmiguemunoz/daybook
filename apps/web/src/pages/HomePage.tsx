@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useBootstrap } from '../modules/workspace/services/queries';
 import { useTaskUi } from '../modules/tasks/states/task-ui-store';
 import { useTasks } from '../modules/tasks/services/queries';
-import { Skeleton } from '../modules/core/components/Skeleton';
+import { ViewSkeleton } from '@/modules/core/components/ViewState';
 import { Modal } from '../modules/core/components/Modal';
 import { HomeHeader } from '../modules/home/components/HomeHeader';
 import { GetStarted } from '../modules/home/components/GetStarted';
@@ -17,7 +17,7 @@ export function HomePage() {
   const openComposer = useTaskUi(state => state.openComposer);
   const { data: tasks } = useTasks();
   const [inviteOpen, setInviteOpen] = useState(false);
-  if (isLoading || !data || !tasks) return <Skeleton lines={10} />;
+  if (isLoading || !data || !tasks) return <ViewSkeleton variant="page" />;
 
   const home: HomeData = {
     me: data.me,

@@ -4,7 +4,8 @@ import { Icon } from '../../core/components/Icon';
 import type { MenuOption } from '../../core/components/OptionMenu';
 import { Popover } from '../../core/components/Popover';
 import { EMPTY_FILTER, activeFilterCount, type TaskFilter } from '../../views/lib/view-model';
-import { PRIORITY_OPTIONS, STATUS_OPTIONS, assigneeOptions } from './task-options';
+import { assigneeOptions, priorityOptions, statusOptions } from './task-options';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   filter: TaskFilter;
@@ -52,23 +53,23 @@ function FilterMenu({ filter, members, onChange }: Props) {
   const count = activeFilterCount(filter);
 
   return (
-    <div role="menu" aria-label="Filter tasks">
+    <div role="menu" aria-label={translate('tasks.filter')}>
       <FilterGroup
-        title="Status"
-        options={STATUS_OPTIONS}
+        title={translate('group.status')}
+        options={statusOptions()}
         selected={filter.status}
         onToggle={value => onChange({ ...filter, status: toggled(filter.status, value) })}
       />
       <div className="msep" />
       <FilterGroup
-        title="Priority"
-        options={PRIORITY_OPTIONS}
+        title={translate('group.priority')}
+        options={priorityOptions()}
         selected={filter.priority}
         onToggle={value => onChange({ ...filter, priority: toggled(filter.priority, value) })}
       />
       <div className="msep" />
       <FilterGroup
-        title="Assignee"
+        title={translate('group.assignee')}
         options={assigneeOptions(members)}
         selected={filter.assignee}
         onToggle={value => onChange({ ...filter, assignee: toggled(filter.assignee, value) })}
@@ -100,7 +101,7 @@ export function TaskFilters({ filter, members, onChange }: Props) {
         onClick={event => setAnchor(anchor ? null : event.currentTarget)}
       >
         <Icon name="list-filter" size={14} />
-        Filter
+        {translate('toolbar.filter')}
         {count > 0 && <span className="num">· {count}</span>}
       </button>
       <Popover open={Boolean(anchor)} anchor={anchor} onClose={() => setAnchor(null)} className="pop enter">

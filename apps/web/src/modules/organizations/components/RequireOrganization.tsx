@@ -4,12 +4,13 @@ import { Outlet } from 'react-router-dom';
 import { Providers } from '../../../app/providers';
 import { Modal } from '../../core/components/Modal';
 import { CreateOrganizationForm } from './CreateOrganizationForm';
+import { translate } from '@/modules/core/i18n/i18n';
 
 function CreateOrganizationModal() {
   return (
     <div className="auth">
-      <Modal open title="Create your organization" centered>
-        <p className="muted">Your tasks and notes live inside an organization. Create one to start.</p>
+      <Modal open title={translate('org.createTitle')} centered>
+        <p className="muted">{translate('org.createLead')}</p>
         <CreateOrganizationForm />
       </Modal>
     </div>

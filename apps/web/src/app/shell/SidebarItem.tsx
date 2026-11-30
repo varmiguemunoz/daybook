@@ -18,6 +18,7 @@ export function SidebarItem({ entry, count, dot, collapsed }: SidebarItemProps) 
     <NavLink
       to={entry.to}
       end={entry.end}
+      viewTransition
       className={({ isActive }) => `sitem ${isActive ? 'on' : ''}`.trim()}
       data-tip={collapsed ? label : undefined}
       data-tip-pos={collapsed ? 'right' : undefined}

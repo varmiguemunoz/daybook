@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useIsFetching, useIsMutating } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router-dom';
 import type { Member } from '@daybook/domain';
 import { Icon } from '../../modules/core/components/Icon';
@@ -16,6 +17,21 @@ function labelKeyFor(pathname: string): MessageKey {
   return 'nav.home';
 }
 
+const ACTIVITY_DELAY_MS = 300;
+
+function ActivityBar() {
+  const busy = useIsFetching() + useIsMutating() > 0;
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (!busy) return setShown(false);
+    const timer = setTimeout(() => setShown(true), ACTIVITY_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [busy]);
+
+  return <span className={`topbar-progress ${shown ? 'on' : ''}`.trim()} aria-hidden="true" />;
+}
+
 function Breadcrumbs() {
   const { pathname } = useLocation();
   const t = useT();
@@ -31,7 +47,9 @@ function Breadcrumbs() {
         <button className="cur">{label}</button>
       ) : (
         <>
-          <Link to="/">{t('nav.home')}</Link>
+          <Link className="crumb-link" to="/" viewTransition>
+            {t('nav.home')}
+          </Link>
           <span className="sep">/</span>
           <button className="cur">{label}</button>
         </>
@@ -46,6 +64,7 @@ export function Topbar({ me, unread }: { me?: Member; unread: number }) {
 
   return (
     <header className="topbar">
+      <ActivityBar />
       <Breadcrumbs />
       <span className="sp" />
       <button className="topsearch" type="button" onClick={() => openPalette(true)} aria-label={t('shell.searchLabel')}>

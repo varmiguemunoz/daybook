@@ -6,21 +6,22 @@ import { TaskCells } from './TableCells';
 import { groupDefaults, groupTasks, sortTasks, type GroupBy, type SortBy, type TaskGroup } from '../lib/view-model';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import type { useTaskSelection } from '../../tasks/hooks/use-task-selection';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
 export interface TableColumn {
   id: string;
-  label: string;
+  labelKey: MessageKey;
   width: number;
 }
 
 export const TABLE_COLUMNS: TableColumn[] = [
-  { id: 'title', label: 'Task', width: 340 },
-  { id: 'status', label: 'Status', width: 132 },
-  { id: 'priority', label: 'Priority', width: 112 },
-  { id: 'assignee', label: 'Assignee', width: 156 },
-  { id: 'due', label: 'Due date', width: 112 },
-  { id: 'labels', label: 'Labels', width: 180 },
-  { id: 'estimate', label: 'Estimate', width: 92 },
+  { id: 'title', labelKey: 'tasks.columnTask', width: 340 },
+  { id: 'status', labelKey: 'tasks.columnStatus', width: 132 },
+  { id: 'priority', labelKey: 'tasks.columnPriority', width: 112 },
+  { id: 'assignee', labelKey: 'tasks.columnAssignee', width: 156 },
+  { id: 'due', labelKey: 'tasks.columnDue', width: 112 },
+  { id: 'labels', labelKey: 'tasks.columnLabels', width: 180 },
+  { id: 'estimate', labelKey: 'tasks.columnEstimate', width: 92 },
 ];
 
 const COLUMN_IDS = TABLE_COLUMNS.map(column => column.id);
@@ -42,9 +43,9 @@ function TableHead({ selection }: Pick<Props, 'selection'>) {
           <th key={column.id} className={column.id === 'title' ? 'sticky' : ''} scope="col" style={{ width: column.width }}>
             <div className="thi">
               {column.id === 'title' && (
-                <input type="checkbox" className="check" aria-label="Select all tasks" checked={selection.allSelected} onChange={selection.toggleAll} />
+                <input type="checkbox" className="check" aria-label={translate('tasks.selectAll')} checked={selection.allSelected} onChange={selection.toggleAll} />
               )}
-              {column.label}
+              {translate(column.labelKey)}
             </div>
           </th>
         ))}
@@ -64,7 +65,7 @@ function GroupHeading({ group, entry }: { group: GroupBy; entry: TaskGroup }) {
           <span className="faint" style={{ fontWeight: 500 }}>
             {entry.tasks.length}
           </span>
-          <button className="ibtn ibtn-xs" type="button" aria-label={`Add task to ${entry.name}`} onClick={() => openComposer(groupDefaults(group, entry.key))}>
+          <button className="ibtn ibtn-xs" type="button" aria-label={translate('tasks.addTaskTo', { name: entry.name })} onClick={() => openComposer(groupDefaults(group, entry.key))}>
             <Icon name="plus" size={13} />
           </button>
         </span>
@@ -102,7 +103,7 @@ function TableBody({ groups, group, members, memberById, selection }: { groups: 
         <td className="sticky" colSpan={TABLE_COLUMNS.length}>
           <button className="addrow" type="button" onClick={() => openComposer()}>
             <Icon name="plus" size={14} />
-            New task
+            {translate('tasks.newTask')}
           </button>
         </td>
       </tr>
@@ -111,14 +112,14 @@ function TableBody({ groups, group, members, memberById, selection }: { groups: 
 }
 
 export function Table({ tasks, members, memberById, group, sort, selection }: Props) {
-  if (!tasks.length) return <EmptyState icon="search-x" title="No tasks found" text="Create a task or adjust the search and filters." />;
+  if (!tasks.length) return <EmptyState icon="search-x" title={translate('tasks.notFound')} text={translate('tasks.emptyText')} />;
 
   const groups = groupTasks(sortTasks(tasks, sort), group, members);
   const totalWidth = TABLE_COLUMNS.reduce((sum, column) => sum + column.width, 0);
 
   return (
     <div className="tbl-wrap hide-m">
-      <table className="tbl" style={{ width: totalWidth }} aria-label="Tasks table">
+      <table className="tbl" style={{ width: totalWidth }} aria-label={translate('tasks.tableLabel')}>
         <colgroup>
           {TABLE_COLUMNS.map(column => (
             <col key={column.id} style={{ width: column.width }} />

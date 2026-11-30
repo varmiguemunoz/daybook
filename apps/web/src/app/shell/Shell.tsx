@@ -12,7 +12,7 @@ import { useI18n, useT } from '@/modules/core/i18n/i18n';
 import { Pet } from '@/modules/pet/components/Pet';
 import { usePetTaskEvents } from '@/modules/pet/hooks/use-pet-task-events';
 import { ErrorBoundary } from '../../modules/core/components/ErrorBoundary';
-import { Skeleton } from '../../modules/core/components/Skeleton';
+import { ViewSkeleton } from '@/modules/core/components/ViewState';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { BottomNav } from './BottomNav';
@@ -57,7 +57,7 @@ export function Shell() {
           <Topbar me={data?.me} unread={unread.length} />
           <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={`${day}:${locale}`}>
             <ErrorBoundary key={pathname}>
-              <Suspense fallback={<Skeleton lines={8} />}>
+              <Suspense fallback={<ViewSkeleton variant="page" />}>
                 <Outlet />
               </Suspense>
             </ErrorBoundary>

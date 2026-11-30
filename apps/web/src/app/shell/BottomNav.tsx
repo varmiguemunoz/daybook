@@ -8,7 +8,7 @@ export function BottomNav() {
   const t = useT();
 
   const item = (to: string, label: string, icon: string) => (
-    <button type="button" className={pathname === to ? 'on' : ''} onClick={() => navigate(to)}>
+    <button type="button" className={pathname === to ? 'on' : ''} onClick={() => navigate(to, { viewTransition: true })}>
       <Icon name={icon} size={19} />
       <span>{label}</span>
     </button>

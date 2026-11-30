@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: var(--r-sm);
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -54,7 +54,11 @@
   box-shadow: var(--shadow-sm);
 }
 .btn-secondary:hover {
-  background: var(--surface-2);
+  background: var(--surface-3);
+}
+:root[data-theme='dark'] .btn-secondary {
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  box-shadow: none;
 }
 .btn-secondary:active {
   background: var(--surface-3);
@@ -63,7 +67,7 @@
   color: var(--text-2);
 }
 .btn-ghost:hover {
-  background: var(--surface-2);
+  background: var(--surface-3);
   color: var(--text);
 }
 .btn-ghost:active,
@@ -98,7 +102,7 @@
   flex-shrink: 0;
 }
 .ibtn:hover {
-  background: var(--surface-2);
+  background: var(--surface-3);
   color: var(--text);
 }
 .ibtn.on,
@@ -111,8 +115,8 @@
   height: var(--h-sm);
 }
 .ibtn-xs {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--r-xs);
 }
 .ibtn:disabled {
@@ -234,7 +238,7 @@
 .select {
   appearance: none;
   padding-right: 28px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239C988F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a39cc0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 9px center;
   cursor: pointer;
@@ -363,7 +367,8 @@
   display: inline-flex;
   padding: 2px;
   border-radius: var(--r-sm);
-  background: var(--surface-3);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--border);
   gap: 2px;
 }
 .seg button {
@@ -386,9 +391,14 @@
 .seg button.on {
   background: var(--surface);
   color: var(--text);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    0 0 0 1px var(--border);
+  box-shadow: var(--shadow-card);
+}
+:root[data-theme='dark'] .seg button.on {
+  background: var(--surface-3);
+  box-shadow: none;
+}
+.seg button.on .i {
+  color: var(--accent);
 }
 
 /* tabs */

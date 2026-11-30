@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Skeleton } from '../modules/core/components/Skeleton';
+import { ErrorState, ViewSkeleton } from '@/modules/core/components/ViewState';
+import { translate } from '@/modules/core/i18n/i18n';
 import { PageHeader } from '../modules/core/components/PageHeader';
 import { SearchField } from '../modules/core/components/SearchField';
 import { monthName, today, addDays, formatDate, isoDate, startOfWeek } from '../modules/core/utils/dates';
@@ -30,7 +31,7 @@ export function CalendarPage() {
 
   return (
     <div className="page flush">
-      <PageHeader title="Calendar" subtitle="Deadlines across your workspace. Drag a task to another day to reschedule it." action={<NewTaskButton />} />
+      <PageHeader title={translate('views.calendarTitle')} subtitle={translate('views.calendarSubtitle')} action={<NewTaskButton />} />
       <CalendarToolbar
         mode={mode}
         label={mode === 'month' ? monthLabel(cursor) : rangeLabel(startOfWeek(cursor))}
@@ -44,8 +45,8 @@ export function CalendarPage() {
           </>
         }
       />
-      {view.isLoading && <Skeleton lines={8} />}
-      {view.error && <p className="error">{view.error.message}</p>}
+      {view.isLoading && <ViewSkeleton variant="calendar" />}
+      {view.error && <ErrorState />}
       {!view.isLoading && !view.error && <CalendarGrid mode={mode} cursor={cursor} tasks={view.tasks} memberById={view.memberById} />}
     </div>
   );

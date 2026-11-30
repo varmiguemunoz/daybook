@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from '../../core/components/Icon';
 import { SearchField } from '../../core/components/SearchField';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   query: string;
@@ -20,15 +21,15 @@ export function ViewToolbar({ query, onQuery, placeholder, filter, sortLabel, on
       <SearchField value={query} onChange={onQuery} placeholder={placeholder} />
       {filter}
       {sortLabel && (
-        <button className="btn btn-ghost" type="button" onClick={onCycleSort} aria-label={`Sort: ${sortLabel}`} data-tip="Click to change the sort">
+        <button className="btn btn-ghost" type="button" onClick={onCycleSort} aria-label={translate('toolbar.sortValue', { value: sortLabel })} data-tip={translate('toolbar.sortTip')}>
           <Icon name="arrow-up-down" size={14} />
-          <span className="hide-m">Sort:</span> {sortLabel}
+          <span className="hide-m">{translate('toolbar.sort')}:</span> {sortLabel}
         </button>
       )}
       {groupLabel && (
-        <button className="btn btn-ghost" type="button" onClick={onCycleGroup} aria-label={`Group: ${groupLabel}`} data-tip="Click to change grouping">
+        <button className="btn btn-ghost" type="button" onClick={onCycleGroup} aria-label={translate('toolbar.groupValue', { value: groupLabel })} data-tip={translate('toolbar.groupTip')}>
           <Icon name="rows-3" size={14} />
-          <span className="hide-m">Group:</span> {groupLabel}
+          <span className="hide-m">{translate('toolbar.group')}:</span> {groupLabel}
         </button>
       )}
       <span className="sp" />
