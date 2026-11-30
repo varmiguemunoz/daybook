@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useUser } from '@clerk/react';
 import { THEMES, type Theme } from '@daybook/domain';
 import { showToast } from '../../core/components/Toast';
+import { translate } from '@/modules/core/i18n/i18n';
 
 const STORAGE_KEY = 'sprintos-theme';
 
@@ -43,7 +44,7 @@ export function useSetTheme() {
     onMutate: applyTheme,
     onError: () => {
       applyTheme(current);
-      showToast('Could not save the theme', 'error');
+      showToast(translate('misc.themeFailed'), 'error');
     },
   });
 }

@@ -3,7 +3,8 @@ import { Icon } from '../../core/components/Icon';
 import { showToast } from '../../core/components/Toast';
 import { useMembers } from '../../members/services/queries';
 import { useSetNoteLinks } from '../services/queries';
-import { formatDate, isoDate, timeAgo } from '../../core/utils/dates';
+import { formatDate, isoDate, timeAgo, dayOf } from '../../core/utils/dates';
+import { translate } from '@/modules/core/i18n/i18n';
 import { NotePicker } from './NotePicker';
 
 interface Props {
@@ -19,7 +20,7 @@ function LinkRow({ note, icon, onOpen, onRemove }: { note: NoteSummary; icon: st
         <span className="trunc">{note.title}</span>
       </button>
       {onRemove && (
-        <button type="button" className="ibtn ibtn-xs" onClick={onRemove} aria-label={`Unlink ${note.title}`} data-tip="Unlink">
+        <button type="button" className="ibtn ibtn-xs" onClick={onRemove} aria-label={translate('notesUi.unlinkNote', { title: note.title })} data-tip={translate('notesUi.unlink')}>
           <Icon name="x" size={13} />
         </button>
       )}
@@ -31,12 +32,12 @@ function RailMeta({ note, members }: { note: NoteDetail['note']; members: Member
   const author = members.find(member => member.id === note.authorId);
   return (
     <dl className="rail-meta">
-      <dt>Author</dt>
-      <dd>{author?.name ?? 'Former member'}</dd>
-      <dt>Updated</dt>
+      <dt>{translate('notesUi.author')}</dt>
+      <dd>{author?.name ?? translate('notesUi.formerMember')}</dd>
+      <dt>{translate('notesUi.updated')}</dt>
       <dd>{timeAgo(note.updatedAt)}</dd>
-      <dt>Created</dt>
-      <dd>{formatDate(isoDate(new Date(note.createdAt)), true)}</dd>
+      <dt>{translate('notesUi.created')}</dt>
+      <dd>{formatDate(isoDate(dayOf(note.createdAt)), true)}</dd>
     </dl>
   );
 }
@@ -45,7 +46,7 @@ function Backlinks({ notes, onOpen }: { notes: NoteSummary[]; onOpen: (note: Not
   return (
     <section className="rail-sec">
       <h2>
-        Mentioned in <span className="ct">{notes.length || ''}</span>
+        {translate('notesUi.mentionedIn')} <span className="ct">{notes.length || ''}</span>
       </h2>
       {notes.length ? (
         <ul className="link-list">
@@ -54,7 +55,7 @@ function Backlinks({ notes, onOpen }: { notes: NoteSummary[]; onOpen: (note: Not
           ))}
         </ul>
       ) : (
-        <p className="rail-empty">No note links here yet.</p>
+        <p className="rail-empty">{translate('notesUi.noLinks')}</p>
       )}
     </section>
   );
@@ -64,14 +65,14 @@ export function RelatedNotes({ detail, onOpen }: Props) {
   const { note, related, backlinks } = detail;
   const { data: members = [] } = useMembers();
   const links = useSetNoteLinks();
-  const onLinksChange = (linkIds: string[]) => links.mutate({ id: note.id, linkIds }, { onError: () => showToast('Could not update the links', 'error') });
+  const onLinksChange = (linkIds: string[]) => links.mutate({ id: note.id, linkIds }, { onError: () => showToast(translate('notesUi.linksFailed'), 'error') });
   const linked = new Set([note.id, ...note.linkIds]);
 
   return (
-    <aside className="notes-rail" aria-label="Connections">
+    <aside className="notes-rail" aria-label={translate('notesUi.connections')}>
       <section className="rail-sec">
         <h2>
-          Related <span className="ct">{related.length || ''}</span>
+          {translate('notesUi.related')} <span className="ct">{related.length || ''}</span>
         </h2>
         {related.length > 0 && (
           <ul className="link-list">

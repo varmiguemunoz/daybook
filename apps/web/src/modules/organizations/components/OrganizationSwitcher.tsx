@@ -32,7 +32,7 @@ function OrganizationMenu({ onSelect, onCreate }: { onSelect: (id: string) => vo
       <div className="msep" />
       <button className="mi" type="button" role="menuitem" onClick={onCreate}>
         <Icon name="plus" size={14} />
-        New organization
+        {translate('org.newTitle')}
       </button>
     </div>
   );

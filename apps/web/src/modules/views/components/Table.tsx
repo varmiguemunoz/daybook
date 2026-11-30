@@ -133,7 +133,7 @@ export function Table({ tasks, members, memberById, group, sort, selection }: Pr
   const totalWidth = TABLE_COLUMNS.reduce((sum, column) => sum + column.width, 0);
 
   return (
-    <div className="tbl-wrap hide-m">
+    <div className="tbl-wrap">
       <table className="tbl" style={{ width: totalWidth }} aria-label={translate('tasks.tableLabel')}>
         <colgroup>
           {TABLE_COLUMNS.map(column => (

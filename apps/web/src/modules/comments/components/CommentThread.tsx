@@ -179,7 +179,7 @@ export function CommentThread({ task }: { task: Task }) {
   return (
     <section className="td-sec cm-sec" aria-labelledby={headingId}>
       <div className="td-sec-h">
-        <h3 id={headingId}>{translate('comments.title')}</h3>
+        <h2 id={headingId}>{translate('comments.title')}</h2>
         {comments.length > 0 && <span className="numeral td-count">{comments.filter(comment => !comment.deletedAt).length}</span>}
         <span className="sp" />
         {threads.length > 0 && <span className="td-hint cm-keys">{translate('comments.threadHint')}</span>}

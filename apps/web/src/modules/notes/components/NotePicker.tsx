@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Icon } from '../../core/components/Icon';
 import { Popover } from '../../core/components/Popover';
 import { SearchField } from '../../core/components/SearchField';
+import { translate } from '@/modules/core/i18n/i18n';
 import { useNoteIndex } from '../services/queries';
 
 interface Props {
@@ -44,7 +45,7 @@ function PickerBody({ exclude, onPick }: Props) {
 
   return (
     <div ref={ref} onKeyDown={pickFirst}>
-      <SearchField value={query} onChange={setQuery} placeholder="Find a note to link" />
+      <SearchField value={query} onChange={setQuery} placeholder={translate('notesUi.findToLink')} />
       <Results query={query} exclude={exclude} onPick={onPick} />
     </div>
   );
@@ -63,7 +64,7 @@ export function NotePicker({ exclude, onPick }: Props) {
         onClick={event => setAnchor(anchor ? null : event.currentTarget)}
       >
         <Icon name="link" size={14} />
-        Link note
+        {translate('notesUi.linkNote')}
       </button>
       <Popover open={Boolean(anchor)} anchor={anchor} onClose={() => setAnchor(null)} className="pop enter picker">
         <PickerBody

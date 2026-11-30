@@ -40,7 +40,7 @@ export function CreateOrganizationForm({ onCreated }: { onCreated?: () => void }
     <form className="col" style={{ gap: 14 }} onSubmit={submit}>
       <div className="field">
         <label className="label" htmlFor="organization-name">
-          Organization name
+          {translate('misc.orgName')}
         </label>
         <input
           id="organization-name"

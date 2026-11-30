@@ -36,7 +36,7 @@ function WeekColumn({ day, tasks, members }: Omit<Props, 'days'> & { day: Date }
           items.map(task => <WeekChip key={task.id} task={task} assignee={task.assigneeId ? members.get(task.assigneeId) : undefined} />)
         ) : (
           <span className="faint" style={{ fontSize: 12, padding: 4 }}>
-            No tasks
+            {translate('misc.noTasks')}
           </span>
         )}
       </div>

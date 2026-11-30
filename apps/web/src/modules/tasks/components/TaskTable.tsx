@@ -13,7 +13,7 @@ import { moveFocusWithArrows } from '@/modules/core/hooks/use-roving-list';
 
 type Selection = ReturnType<typeof useTaskSelection>;
 
-const TEMPLATE = '30px minmax(220px,1fr) 126px 150px 108px 104px 40px';
+const TEMPLATE = '30px minmax(160px,1fr) minmax(96px,126px) minmax(112px,150px) minmax(84px,108px) minmax(84px,104px) 40px';
 const COLUMN_KEYS: MessageKey[] = ['tasks.columnStatus', 'tasks.columnAssignee', 'tasks.columnPriority', 'tasks.columnDue'];
 
 interface Props {

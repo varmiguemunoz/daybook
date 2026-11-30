@@ -300,6 +300,10 @@ svg.logo {
 .page.wide {
   max-width: none;
 }
+.page.flush > .ph,
+.page.flush > .toolbar {
+  flex-shrink: 0;
+}
 .page.flush {
   padding: 0;
   max-width: none;

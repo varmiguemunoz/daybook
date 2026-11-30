@@ -18,7 +18,7 @@
   margin: 0;
   font-size: var(--fs-lg);
   letter-spacing: 0.04em;
-  color: var(--live);
+  color: var(--text-2);
 }
 .home-lead {
   margin: 0;

@@ -110,7 +110,7 @@ export function TaskDescription({ task }: { task: Task }) {
   return (
     <section ref={section} className="td-sec" aria-labelledby={labelId}>
       <div className="td-sec-h">
-        <h3 id={labelId}>{translate('drawer.description')}</h3>
+        <h2 id={labelId}>{translate('drawer.description')}</h2>
         {!editing && markdown.trim() && (
           <button type="button" className="ibtn ibtn-sm" onClick={() => setEditing(true)} aria-label={translate('drawer.editDescription')} data-tip={translate('drawer.editDescription')}>
             <Icon name="pencil" size={13} />

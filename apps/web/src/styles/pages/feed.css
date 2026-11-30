@@ -112,7 +112,7 @@ button.fitem:hover .obj:not(.gone) {
 }
 .fitem-via {
   font-size: var(--fs-xs);
-  color: var(--live);
+  color: var(--accent);
 }
 .fitem time {
   padding-top: 2px;

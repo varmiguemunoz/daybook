@@ -172,8 +172,7 @@
   min-width: 0;
   font-family: var(--mono);
   font-size: var(--fs-sm);
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   user-select: all;
 }
 .ai-steps .ai-copy {
@@ -368,4 +367,8 @@
   .tz-list {
     animation: none;
   }
+}
+
+.members-t {
+  min-width: 620px;
 }

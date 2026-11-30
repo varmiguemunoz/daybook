@@ -1,6 +1,7 @@
 import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { remarkWikiLinks } from '../lib/remark-wikilinks';
+import { translate } from '@/modules/core/i18n/i18n';
 import { MarkdownAnchor } from './WikiContext';
 
 const PLUGINS = [remarkGfm, remarkWikiLinks];
@@ -21,7 +22,7 @@ export function MarkdownView({ body, onEdit }: { body: string; onEdit: () => voi
   if (!body.trim()) {
     return (
       <button type="button" className="md-empty" onClick={onEdit}>
-        This note is empty. Double-click here or press Edit to start writing.
+        {translate('notesUi.emptyNote')}
       </button>
     );
   }

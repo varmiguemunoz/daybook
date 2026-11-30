@@ -3,6 +3,7 @@ import { MOD } from '../../core/utils/platform';
 import type { NoteEditorState } from '../hooks/use-note-editor';
 import { useWikiSuggest } from '../hooks/use-wiki-suggest';
 import { useNoteIndex } from '../services/queries';
+import { translate } from '@/modules/core/i18n/i18n';
 import { SUGGEST_ID, WikiSuggest } from './WikiSuggest';
 
 export function editorKeys(editor: NoteEditorState, onEscape: () => void) {
@@ -40,7 +41,7 @@ function Field({ editor, autoFocus, noteId }: { editor: NoteEditorState; autoFoc
       <textarea
         ref={ref}
         className="note-editor"
-        aria-label="Note body in Markdown"
+        aria-label={translate('notesUi.bodyLabel')}
         aria-autocomplete="list"
         aria-expanded={Boolean(suggest.open)}
         aria-controls={suggest.open ? SUGGEST_ID : undefined}
@@ -50,7 +51,7 @@ function Field({ editor, autoFocus, noteId }: { editor: NoteEditorState; autoFoc
         onSelect={suggest.update}
         onKeyDown={suggest.onKeyDown}
         onBlur={suggest.close}
-        placeholder="Write in Markdown… Type [[ to link another note."
+        placeholder={translate('notesUi.bodyPlaceholder')}
         maxLength={100_000}
         autoFocus={autoFocus}
       />

@@ -11,6 +11,7 @@ import { useCreateFolder, useFolders, useNoteIndex } from '../services/queries';
 import { FolderNameInput } from './FolderNameInput';
 import { FolderTree, type TreeContext } from './FolderTree';
 import { NoteListItem } from './NoteListItem';
+import { translate } from '@/modules/core/i18n/i18n';
 import { TreeDnd } from './TreeDnd';
 
 interface Props {
@@ -50,8 +51,8 @@ function Explorer({ ctx, notes, adding, onAdded }: { ctx: TreeContext; notes: No
       {adding && (
         <FolderNameInput
           depth={0}
-          label="New folder name"
-          onSubmit={name => create.mutate({ name, parentId: null }, { onSettled: onAdded, onError: () => showToast('Could not create the folder', 'error') })}
+          label={translate('notesUi.newFolderName')}
+          onSubmit={name => create.mutate({ name, parentId: null }, { onSettled: onAdded, onError: () => showToast(translate('notesUi.folderCreateFailed'), 'error') })}
           onCancel={onAdded}
         />
       )}
@@ -60,7 +61,7 @@ function Explorer({ ctx, notes, adding, onAdded }: { ctx: TreeContext; notes: No
           <FolderTree nodes={tree.folders} notes={tree.notes} depth={0} ctx={ctx} />
         </TreeDnd>
       ) : (
-        !adding && <EmptyState className="sm" icon="notebook-pen" title="No notes yet" text="Create a note, or a folder to group them." level={3} />
+        !adding && <EmptyState className="sm" icon="notebook-pen" title={translate('notesUi.emptyTitle')} text={translate('notesUi.emptyText')} level={2} />
       )}
     </>
   );
@@ -75,25 +76,25 @@ export function NotesSidebar({ creating, ...props }: Props) {
   const ctx: TreeContext = { ...props, folders: folders.data ?? [], collapsed, toggle };
 
   return (
-    <nav className="notes-side" aria-label="Notes">
+    <nav className="notes-side" aria-label={translate('notesUi.notes')}>
       <div className="notes-side-h">
-        <h1>Notes</h1>
-        <button type="button" className="ibtn ibtn-sm" onClick={() => setAdding(true)} aria-label="New folder" data-tip="New folder">
+        <h1 className="display">{translate('notesUi.notes')}</h1>
+        <button type="button" className="ibtn ibtn-sm" onClick={() => setAdding(true)} aria-label={translate('notesUi.newFolder')} data-tip={translate('notesUi.newFolder')}>
           <Icon name="folder-plus" size={15} />
         </button>
         <button type="button" className="btn btn-primary btn-sm" onClick={() => props.onCreateNote(props.activeFolderId)} disabled={creating}>
           <Icon name="plus" size={14} />
-          New note
+          {translate('notes.newNote')}
         </button>
       </div>
       <div className="notes-search">
-        <SearchField value={query} onChange={setQuery} placeholder="Search notes" />
+        <SearchField value={query} onChange={setQuery} placeholder={translate('notesUi.search')} />
       </div>
       <div className="notes-tree">
         {folders.isPending || notes.isPending ? (
           <Skeleton lines={6} />
         ) : folders.error || notes.error ? (
-          <EmptyState className="sm err" icon="circle-alert" title="Notes did not load" text="Check your connection and reload the page." level={3} />
+          <EmptyState className="sm err" icon="circle-alert" title={translate('notesUi.loadFailedTitle')} text={translate('notesUi.loadFailedText')} level={2} />
         ) : query.trim() ? (
           <SearchResults query={query} notes={notes.data} folders={ctx.folders} ctx={ctx} />
         ) : (

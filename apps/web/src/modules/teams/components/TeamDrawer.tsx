@@ -6,6 +6,7 @@ import { Icon } from '../../core/components/Icon';
 import { showToast } from '../../core/components/Toast';
 import { useDeleteTeam, useTeams, useUpdateTeam } from '../services/queries';
 import { TeamFields, type TeamDraft } from './TeamFields';
+import { translate } from '@/modules/core/i18n/i18n';
 import { TeamRoster } from './TeamRoster';
 
 function useTeamEditor(team: Team, onClose: () => void) {
@@ -18,7 +19,7 @@ function useTeamEditor(team: Team, onClose: () => void) {
     if (!draft.name.trim()) return;
     update.mutate(
       { id: team.id, patch: { ...draft, name: draft.name.trim() } },
-      { onSuccess: () => showToast('Team updated', 'success'), onError: () => showToast('Could not update the team', 'error') },
+      { onSuccess: () => showToast(translate('teams.updated'), 'success'), onError: () => showToast(translate('teams.updateFailed'), 'error') },
     );
   }
 
@@ -26,8 +27,8 @@ function useTeamEditor(team: Team, onClose: () => void) {
     onClose();
     remove
       .mutateAsync(team.id)
-      .then(() => showToast(`${team.name} deleted`, 'success'))
-      .catch(() => showToast('Could not delete the team', 'error'));
+      .then(() => showToast(translate('teams.deleted', { name: team.name }), 'success'))
+      .catch(() => showToast(translate('teams.deleteFailed'), 'error'));
   }
 
   return { draft, setDraft, save, destroy, saving: update.isPending };
@@ -44,19 +45,19 @@ function TeamEditor({ team, members, canManage, onClose }: { team: Team; members
         <div className="row" style={{ gap: 8 }}>
           <button className="btn btn-danger-ghost" type="button" onClick={() => setConfirming(true)}>
             <Icon name="trash-2" size={14} />
-            Delete team
+            {translate('teams.delete')}
           </button>
           <span className="sp" />
           <button className="btn btn-primary" type="submit" disabled={saving || !draft.name.trim()}>
-            {saving ? 'Saving…' : 'Save changes'}
+            {saving ? translate('teams.saving') : translate('teams.save')}
           </button>
         </div>
       </form>
       <TeamRoster team={team} members={members} />
       <ConfirmDialog
         open={confirming}
-        title="Delete team"
-        message={`${team.name} will be deleted. Its people stay in the workspace.`}
+        title={translate('teams.delete')}
+        message={translate('teams.deleteMessage', { name: team.name })}
         onConfirm={destroy}
         onClose={() => setConfirming(false)}
       />

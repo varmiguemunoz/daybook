@@ -34,7 +34,7 @@ export function NotificationRow({ notification, actor, task, rovingProps, onOpen
         <span className="grow nrow-body">
           <span>
             <b>{actor?.name ?? translate('notifications.someone')}</b> <span className="muted">{summary(notification, task)}</span>
-            {task && <span className="nrow-task trunc"> · {task.title}</span>}
+            {task && <span className="nrow-task"> · {task.title}</span>}
           </span>
           {notification.snippet && <span className="muted trunc nrow-snippet">{notification.snippet}</span>}
           <time className="faint nrow-time" dateTime={at.toISOString()} title={formatDateTime(notification.at)}>

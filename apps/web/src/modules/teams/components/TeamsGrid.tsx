@@ -1,6 +1,7 @@
 import type { Member, Team } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { AvatarStack } from '../../core/components/Avatar';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   teams: Team[];
@@ -25,7 +26,7 @@ export function TeamsGrid({ teams, members, onOpen }: Props) {
             <div className="foot">
               <span className="row" style={{ gap: 4 }}>
                 <Icon name="users" size={12} />
-                {roster.length} {roster.length === 1 ? 'member' : 'members'}
+                {translate(roster.length === 1 ? 'teams.memberOne' : 'teams.memberMany', { count: roster.length })}
               </span>
               <span className="sp" />
               <AvatarStack members={roster} max={4} />

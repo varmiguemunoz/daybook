@@ -21,7 +21,7 @@ function ComposerForm({ defaults, onDone }: { defaults: TaskDefaults; onDone: ()
     if (!canSubmit) return;
     create.mutate(payloadOf(draft), {
       onSuccess: task => {
-        showToast(`${task.key} created`, 'success');
+        showToast(translate('misc.taskCreated', { key: task.key }), 'success');
         onDone();
       },
       onError: error => showToast(failureMessage(error, translate('tasks.createFailed')), 'error'),

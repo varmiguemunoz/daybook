@@ -4,6 +4,7 @@ import type { Folder } from '@daybook/domain';
 import { showToast } from '../../core/components/Toast';
 import { ApiError } from '../../core/services/api-client';
 import { descendantIds } from '../lib/folder-tree';
+import { translate } from '@/modules/core/i18n/i18n';
 import { useSaveNote, useUpdateFolder } from '../services/queries';
 
 export interface DragItem {
@@ -26,7 +27,7 @@ const collision: CollisionDetection = args => {
   return folders.length ? folders : hits;
 };
 
-const onError = (error: Error) => showToast(error instanceof ApiError && error.status < 500 ? error.message : 'Could not move it', 'error');
+const onError = (error: Error) => showToast(error instanceof ApiError && error.status < 500 ? error.message : translate('notesUi.moveFailed'), 'error');
 
 export function useTreeDnd(folders: Folder[]) {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
