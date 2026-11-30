@@ -339,3 +339,13 @@ h3.sub {
 .bottomnav {
   display: none;
 }
+/* The cube keeps its own colours; on paper it sits on a small night tile so the beige panels stay visible. */
+.logo-tile {
+  display: inline-grid;
+  place-items: center;
+}
+:root[data-theme='light'] .logo-tile {
+  padding: 4px 5px;
+  border-radius: var(--r-sm);
+  background: var(--logo-backdrop);
+}

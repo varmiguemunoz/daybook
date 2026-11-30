@@ -14,7 +14,9 @@ export function LogoMark({ size = 24 }: { size?: number }) {
 export function Brand({ size = 26 }: { size?: number }) {
   return (
     <span className="brand">
-      <LogoMark size={size} />
+      <span className="logo-tile">
+        <LogoMark size={size} />
+      </span>
       <span className="brand-name">Sprintos</span>
     </span>
   );

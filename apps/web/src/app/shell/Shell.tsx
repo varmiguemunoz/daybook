@@ -9,6 +9,8 @@ import { useCurrentDay } from '../../modules/core/hooks/use-current-day';
 import { useSessionRecovery } from '../../modules/auth/hooks/use-session-recovery';
 import { useApplyTheme } from '../../modules/settings/hooks/use-theme';
 import { useI18n, useT } from '@/modules/core/i18n/i18n';
+import { Pet } from '@/modules/pet/components/Pet';
+import { usePetTaskEvents } from '@/modules/pet/hooks/use-pet-task-events';
 import { ErrorBoundary } from '../../modules/core/components/ErrorBoundary';
 import { Skeleton } from '../../modules/core/components/Skeleton';
 import { Sidebar } from './Sidebar';
@@ -40,6 +42,7 @@ export function Shell() {
   const locale = useI18n(state => state.locale);
   const { data: unread = [] } = useNotifications(true);
   useApplyTheme();
+  usePetTaskEvents();
   const { pathname } = useLocation();
   const sidebarOpen = useUiStore(state => state.sidebarOpen);
   const toggleSidebar = useUiStore(state => state.toggleSidebar);
@@ -64,6 +67,7 @@ export function Shell() {
       </div>
       <CommandPalette />
       <TaskOverlays />
+      <Pet />
     </>
   );
 }

@@ -66,3 +66,20 @@
 .alert b {
   font-weight: 600;
 }
+
+/* Shape-matched placeholders. A soft sweep of starlight; still under reduced motion. */
+.skel {
+  display: block;
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, var(--surface-3) 0%, color-mix(in srgb, var(--surface-3) 78%, var(--text-4)) 50%, var(--surface-3) 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skel-sweep 1.6s var(--ease) infinite;
+  }
+}
+@keyframes skel-sweep {
+  to {
+    background-position: -120% 0;
+  }
+}

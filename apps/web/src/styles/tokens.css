@@ -180,6 +180,7 @@
   --shadow-drag: 0 18px 38px -12px rgba(23, 19, 41, 0.3), 0 0 0 1px var(--border-strong);
   --shadow-panel: 0 0 0 1px var(--border), 0 20px 48px -24px rgba(77, 57, 141, 0.28);
   --ring-action: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --logo-backdrop: #171329;
   /* radius */
   --r-xs: 4px;
   --r-sm: 6px;

@@ -1,5 +1,5 @@
 /* ============================================================
-   AUTH / ONBOARDING
+   AUTH: the full star chart, one centred column
    ============================================================ */
 .auth {
   min-height: 100%;
@@ -8,29 +8,205 @@
   display: flex;
   flex-direction: column;
   --clerk-color-primary: var(--action);
+  --clerk-color-primary-foreground: var(--on-action);
   --clerk-color-foreground: var(--text);
   --clerk-color-muted-foreground: var(--text-3);
-  --clerk-color-background: var(--surface);
+  --clerk-color-background: var(--surface-2);
   --clerk-color-input: var(--surface);
   --clerk-color-input-foreground: var(--text);
   --clerk-color-neutral: var(--text);
   --clerk-color-danger: var(--red);
+  --clerk-color-ring: var(--accent);
+  --clerk-color-border: var(--border-strong);
   --clerk-font-family: var(--font);
   --clerk-border-radius: var(--r-sm);
 }
 .auth-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 24px;
+  padding: 20px var(--gutter);
 }
+.auth-lang {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.auth-lang button {
+  min-width: 36px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-full);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  color: var(--text-3);
+  transition:
+    color var(--dur-1),
+    background var(--dur-1);
+}
+.auth-lang button:hover {
+  color: var(--text);
+}
+.auth-lang button[aria-pressed='true'] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
 .auth-c {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 6vh 16px 40px;
+  gap: 28px;
+  padding: 8px 16px 72px;
+  text-align: center;
 }
+/* Behind the panel: one nebula, the only purple field on the page. */
+.auth-c::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 55%;
+  width: min(760px, 120vw);
+  aspect-ratio: 1.4;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--nebula), transparent);
+  pointer-events: none;
+}
+.auth-intro {
+  display: grid;
+  gap: 10px;
+  max-width: 34rem;
+}
+.auth-title {
+  margin: 0;
+  font-size: var(--fs-hero);
+}
+.auth-lead {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--text-2);
+}
+.auth-free {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 9px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+.auth-panel {
+  display: grid;
+  justify-items: center;
+  min-height: 360px;
+}
+.auth-clerk {
+  width: 100%;
+}
+.auth-card {
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+.auth-card-skel {
+  display: grid;
+  gap: 14px;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  padding: 32px 40px;
+  background: var(--surface-2);
+}
+.auth-card-skel .skel-title {
+  width: 60%;
+  height: 20px;
+  justify-self: center;
+}
+.auth-card-skel .skel-line {
+  width: 75%;
+  height: 12px;
+  justify-self: center;
+  margin-bottom: 8px;
+}
+.auth-card-skel .skel-btn,
+.auth-card-skel .skel-input {
+  height: 34px;
+}
+.auth-card-skel .skel-cta {
+  height: 36px;
+  margin-top: 6px;
+}
+
+.auth-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.auth-reasons li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-reasons svg {
+  color: var(--accent);
+}
+.auth-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent);
+}
+
+/* Four slow stars; nothing flashes, nothing moves under reduced motion. */
+.auth-twinkles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--star-bright);
+  box-shadow: 0 0 6px 1px var(--star-bright);
+  pointer-events: none;
+  opacity: 0.6;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: auth-twinkle 6s ease-in-out infinite;
+  }
+}
+:root[data-theme='light'] .auth-twinkles span {
+  box-shadow: none;
+}
+@keyframes auth-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
 .or {
   display: flex;
   align-items: center;
@@ -52,4 +228,23 @@
 .link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .auth-c {
+    justify-content: flex-start;
+    gap: 22px;
+    padding-top: 12px;
+    padding-bottom: 110px;
+  }
+  .auth-reasons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+@media (max-height: 760px) and (min-width: 641px) {
+  .auth-c {
+    gap: 20px;
+    padding-bottom: 40px;
+  }
 }
