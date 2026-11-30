@@ -149,6 +149,9 @@ export const en = {
     createTask: 'Create task',
     creating: 'Creating…',
     createFailed: 'Could not create the task',
+    updateFailed: 'Could not update the task',
+    updateManyFailed: 'Could not update the selected tasks',
+    deleteFailed: 'Could not delete the tasks',
     addTask: 'Add task',
     addTaskTo: 'Add task to {name}',
     addTaskOn: 'Add task on {date}',
@@ -233,5 +236,10 @@ export const en = {
     profile: 'Profile',
     shortcuts: 'Keyboard shortcuts',
     assistants: 'AI assistants',
+  },
+  comments: {
+    sendFailed: 'Could not send the comment',
+    editFailed: 'Could not save the edit',
+    deleteFailed: 'Could not delete the comment',
   },
 } as const;

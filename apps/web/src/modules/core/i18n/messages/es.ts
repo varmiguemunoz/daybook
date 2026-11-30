@@ -151,6 +151,9 @@ export const es: Messages = {
     createTask: 'Crear tarea',
     creating: 'Creando…',
     createFailed: 'No se pudo crear la tarea',
+    updateFailed: 'No se pudo actualizar la tarea',
+    updateManyFailed: 'No se pudieron actualizar las tareas seleccionadas',
+    deleteFailed: 'No se pudieron borrar las tareas',
     addTask: 'Agregar tarea',
     addTaskTo: 'Agregar tarea a {name}',
     addTaskOn: 'Agregar tarea el {date}',
@@ -235,5 +238,10 @@ export const es: Messages = {
     profile: 'Perfil',
     shortcuts: 'Atajos de teclado',
     assistants: 'Asistentes de IA',
+  },
+  comments: {
+    sendFailed: 'No se pudo enviar el comentario',
+    editFailed: 'No se pudo guardar la edición',
+    deleteFailed: 'No se pudo borrar el comentario',
   },
 };

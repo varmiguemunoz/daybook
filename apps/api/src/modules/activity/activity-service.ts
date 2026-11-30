@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { activitySchema, type Activity, type ActivityVerb } from '@daybook/domain';
 import type { Repositories } from '../../ports/repositories';
 import { currentSource } from '../../shared/request-context';
+import { emit } from '../../shared/events/bus';
 
 export interface ActivityInput {
   workspaceId: string;
@@ -26,6 +27,7 @@ export async function recordActivity(repositories: Repositories, input: Activity
   });
 
   await repositories.activity.append(activity);
+  emit(input.workspaceId, { type: 'activity.created', payload: activity });
 }
 
 export function recentActivity(repositories: Repositories, workspaceId: string, limit = 20): Promise<Activity[]> {

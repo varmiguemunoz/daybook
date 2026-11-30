@@ -1,4 +1,15 @@
 import type { Member } from '@daybook/domain';
+
+const memberMaps = new WeakMap<Member[], Map<string, Member>>();
+
+/** The same members array always yields the same map, so memoized rows and cards keep stable props. */
+function memberMapOf(members: Member[]): Map<string, Member> {
+  const cached = memberMaps.get(members);
+  if (cached) return cached;
+  const map = new Map(members.map(member => [member.id, member]));
+  memberMaps.set(members, map);
+  return map;
+}
 import { useMembers } from '../../members/services/queries';
 import { filterTasks, type TaskFilter } from '../../views/lib/view-model';
 import { useTasks } from '../services/queries';
@@ -13,7 +24,7 @@ export function useTaskView(key: TaskViewKey) {
   return {
     tasks: filterTasks(tasksQuery.data ?? [], view.query, view.filter),
     members,
-    memberById: new Map(members.map(member => [member.id, member])) as Map<string, Member>,
+    memberById: memberMapOf(members),
     isLoading: tasksQuery.isLoading,
     error: tasksQuery.error,
     query: view.query,

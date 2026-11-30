@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { Member, Task } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { useSortable } from '@dnd-kit/sortable';
@@ -113,7 +114,8 @@ export function BoardCardView({ task, members, memberById }: CardProps) {
   );
 }
 
-export function BoardCard({ task, members, memberById }: CardProps) {
+// Memoized so moving or editing one card does not re-render every card on the board.
+export const BoardCard = memo(function BoardCard({ task, members, memberById }: CardProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: task.id });
   const openTask = useTaskUi(state => state.openTask);
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1, cursor: 'grab' };
@@ -122,4 +124,4 @@ export function BoardCard({ task, members, memberById }: CardProps) {
       <BoardCardView task={task} members={members} memberById={memberById} />
     </div>
   );
-}
+});

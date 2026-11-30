@@ -5,7 +5,7 @@ import { Drawer } from '../../core/components/Drawer';
 import { Icon } from '../../core/components/Icon';
 import { showToast } from '../../core/components/Toast';
 import { useMembers } from '../../members/services/queries';
-import { useDeleteTasks, useTasks, useUpdateTask } from '../services/queries';
+import { useDeleteTasks, useTask, useUpdateTask } from '../services/queries';
 import { useTaskUi } from '../states/task-ui-store';
 import { draftFrom, payloadOf, useTaskDraft } from '../hooks/use-task-draft';
 import { TaskComments } from './TaskComments';
@@ -65,8 +65,7 @@ function TaskEditor({ task, onClose }: { task: Task; onClose: () => void }) {
 export function TaskDrawer() {
   const taskId = useTaskUi(state => state.openTaskId);
   const close = useTaskUi(state => state.closeTask);
-  const { data: tasks } = useTasks();
-  const task = tasks?.find(item => item.id === taskId);
+  const { data: task } = useTask(taskId);
 
   if (!task) return null;
 

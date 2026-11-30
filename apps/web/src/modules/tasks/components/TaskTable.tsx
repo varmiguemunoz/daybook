@@ -82,7 +82,7 @@ function GroupRows({ group, entry, members, memberById, selection }: Omit<Props,
             members={members}
             template={TEMPLATE}
             selected={selection.isSelected(task.id)}
-            onSelect={() => selection.toggle(task.id)}
+            onToggle={selection.toggle}
           />
         ))}
       {!collapsed && (

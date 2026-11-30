@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, memo } from 'react';
 import type { Member, Task } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { EmptyState } from '../../core/components/EmptyState';
@@ -74,6 +74,24 @@ function GroupHeading({ group, entry }: { group: GroupBy; entry: TaskGroup }) {
   );
 }
 
+interface TableRowProps {
+  task: Task;
+  assignee?: Member;
+  members: Member[];
+  selected: boolean;
+  onToggle: (id: string) => void;
+  onOpen: (id: string) => void;
+}
+
+// Memoized for the same reason as the list rows: one edit should not re-render the whole table.
+const TableRow = memo(function TableRow({ task, assignee, members, selected, onToggle, onOpen }: TableRowProps) {
+  return (
+    <tr className={selected ? 'sel' : ''} onClick={() => onOpen(task.id)} style={{ cursor: 'pointer' }}>
+      <TaskCells columns={COLUMN_IDS} context={{ task, assignee, members, selected, onSelect: () => onToggle(task.id) }} />
+    </tr>
+  );
+});
+
 function TableBody({ groups, group, members, memberById, selection }: { groups: TaskGroup[] } & Omit<Props, 'tasks' | 'sort'>) {
   const openTask = useTaskUi(state => state.openTask);
   const openComposer = useTaskUi(state => state.openComposer);
@@ -84,18 +102,15 @@ function TableBody({ groups, group, members, memberById, selection }: { groups: 
         <Fragment key={entry.key}>
           {group !== 'none' && <GroupHeading group={group} entry={entry} />}
           {entry.tasks.map(task => (
-            <tr key={task.id} className={selection.isSelected(task.id) ? 'sel' : ''} onClick={() => openTask(task.id)} style={{ cursor: 'pointer' }}>
-              <TaskCells
-                columns={COLUMN_IDS}
-                context={{
-                  task,
-                  assignee: task.assigneeId ? memberById.get(task.assigneeId) : undefined,
-                  members,
-                  selected: selection.isSelected(task.id),
-                  onSelect: () => selection.toggle(task.id),
-                }}
-              />
-            </tr>
+            <TableRow
+              key={task.id}
+              task={task}
+              assignee={task.assigneeId ? memberById.get(task.assigneeId) : undefined}
+              members={members}
+              selected={selection.isSelected(task.id)}
+              onToggle={selection.toggle}
+              onOpen={openTask}
+            />
           ))}
         </Fragment>
       ))}

@@ -82,6 +82,7 @@ export async function updateComment(repositories: Repositories, workspaceId: str
   if (comment.authorId !== actor.id) throw forbidden('edit comments written by someone else');
   const updated = await repositories.comments.update(workspaceId, id, { body, editedAt: Date.now() });
   if (!updated) throw notFound('Comment');
+  emit(workspaceId, { type: 'comment.updated', payload: updated });
   return updated;
 }
 
@@ -90,6 +91,7 @@ export async function deleteComment(repositories: Repositories, workspaceId: str
   if (comment.authorId !== actor.id && !can(actor.role, 'workspace:manage')) throw forbidden('delete comments written by someone else');
   const removed = await repositories.comments.remove(workspaceId, id);
   if (!removed) throw notFound('Comment');
+  emit(workspaceId, { type: 'comment.deleted', payload: { id, taskId: comment.taskId } });
 }
 
 export async function toggleReaction(repositories: Repositories, workspaceId: string, commentId: string, memberId: string, emoji: string): Promise<Comment> {
@@ -101,5 +103,6 @@ export async function toggleReaction(repositories: Repositories, workspaceId: st
   else reactions.set(emoji, next);
   const updated = await repositories.comments.update(workspaceId, commentId, { reactions: Object.fromEntries(reactions) });
   if (!updated) throw notFound('Comment');
+  emit(workspaceId, { type: 'comment.updated', payload: updated });
   return updated;
 }
