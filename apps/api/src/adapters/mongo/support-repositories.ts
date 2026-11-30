@@ -1,7 +1,7 @@
-import type { Activity, Member, Workspace } from '@daybook/domain';
+import { activitySchema, memberSchema, workspaceSchema, type Activity, type Member, type Workspace } from '@daybook/domain';
 import type { ActivityQuery } from '../../ports/repositories';
-import { modelFor, toDomain, upsertUpdate } from './connection';
-import { ActivityModel, CommentModel, MemberModel, NotificationModel, TeamModel, WorkspaceModel } from './models/support';
+import { modelFor, parsed, parsedMany, upsertUpdate } from './connection';
+import { ActivityModel, CommentModel, LabelModel, MemberModel, NotificationModel, TeamModel, WorkspaceModel } from './models/support';
 import { TaskModel, TaskSequenceModel } from './models/task';
 import { FolderModel, NoteModel } from './models/notes';
 
@@ -9,30 +9,30 @@ const WorkspaceDocument = modelFor(WorkspaceModel);
 const MemberDocument = modelFor(MemberModel);
 const ActivityDocument = modelFor(ActivityModel);
 const TaskSequenceDocument = modelFor(TaskSequenceModel);
-const SCOPED_DOCUMENTS = [MemberModel, ActivityModel, TeamModel, CommentModel, NotificationModel, TaskModel, FolderModel, NoteModel].map(modelFor);
+const SCOPED_DOCUMENTS = [MemberModel, ActivityModel, TeamModel, LabelModel, CommentModel, NotificationModel, TaskModel, FolderModel, NoteModel].map(modelFor);
 const UPSERT = { upsert: true, returnDocument: 'after', lean: true };
 
 export class MongoMemberRepository {
   async listByWorkspace(workspaceId: string): Promise<Member[]> {
     const documents = await MemberDocument.find({ workspaceId }).sort({ name: 1 }).lean();
-    return documents.map((document: unknown) => toDomain<Member>(document) as Member);
+    return parsedMany(memberSchema, documents);
   }
 
   async findById(workspaceId: string, id: string): Promise<Member | null> {
-    return toDomain<Member>(await MemberDocument.findOne({ _id: id, workspaceId }).lean());
+    return parsed(memberSchema, await MemberDocument.findOne({ _id: id, workspaceId }).lean());
   }
 
   async findByClerkUserId(workspaceId: string, clerkUserId: string): Promise<Member | null> {
-    return toDomain<Member>(await MemberDocument.findOne({ workspaceId, clerkUserId }).lean());
+    return parsed(memberSchema, await MemberDocument.findOne({ workspaceId, clerkUserId }).lean());
   }
 
   async upsert(member: Member, patch: Partial<Member>): Promise<Member> {
     const filter = { workspaceId: member.workspaceId, clerkUserId: member.clerkUserId };
-    return toDomain<Member>(await MemberDocument.findOneAndUpdate(filter, upsertUpdate(member, patch), UPSERT)) as Member;
+    return parsed(memberSchema, await MemberDocument.findOneAndUpdate(filter, upsertUpdate(member, patch), UPSERT)) as Member;
   }
 
   async update(workspaceId: string, id: string, patch: Partial<Member>): Promise<Member | null> {
-    return toDomain<Member>(await MemberDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, { returnDocument: 'after', lean: true }));
+    return parsed(memberSchema, await MemberDocument.findOneAndUpdate({ _id: id, workspaceId }, { $set: patch }, { returnDocument: 'after', lean: true }));
   }
 
   async updateByClerkUserId(clerkUserId: string, patch: Partial<Member>): Promise<void> {
@@ -47,12 +47,12 @@ export class MongoMemberRepository {
 
 export class MongoWorkspaceRepository {
   async findByClerkOrgId(clerkOrgId: string): Promise<Workspace | null> {
-    return toDomain<Workspace>(await WorkspaceDocument.findOne({ clerkOrgId }).lean());
+    return parsed(workspaceSchema, await WorkspaceDocument.findOne({ clerkOrgId }).lean());
   }
 
   async upsert(workspace: Workspace, patch: Partial<Workspace>): Promise<Workspace> {
     const filter = { clerkOrgId: workspace.clerkOrgId };
-    return toDomain<Workspace>(await WorkspaceDocument.findOneAndUpdate(filter, upsertUpdate(workspace, patch), UPSERT)) as Workspace;
+    return parsed(workspaceSchema, await WorkspaceDocument.findOneAndUpdate(filter, upsertUpdate(workspace, patch), UPSERT)) as Workspace;
   }
 
   async purge(id: string): Promise<void> {
@@ -71,7 +71,7 @@ export class MongoActivityRepository {
       ...(before && { $or: [{ at: { $lt: before.at } }, { at: before.at, _id: { $lt: before.id } }] }),
     };
     const documents = await ActivityDocument.find(filter).sort({ at: -1, _id: -1 }).limit(limit).lean();
-    return documents.map((document: unknown) => toDomain<Activity>(document) as Activity);
+    return parsedMany(activitySchema, documents);
   }
 
   async append(activity: Activity): Promise<void> {

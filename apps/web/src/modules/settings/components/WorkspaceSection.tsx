@@ -4,6 +4,7 @@ import { WorkspaceLogo } from '../../core/components/Brand';
 import { showToast } from '../../core/components/Toast';
 import { useCanManageOrganization } from '../../members/services/queries';
 import { translate } from '@/modules/core/i18n/i18n';
+import { DeleteWorkspace } from './DeleteWorkspace';
 
 const LOGO_COLOR = '#1D1C1A';
 
@@ -32,7 +33,13 @@ function WorkspaceRows({ name, slug, editable, onName }: { name: string; slug: s
           <div className="d">{translate('settings.workspaceNameHint')}</div>
         </div>
         <div className="row">
-          <input className="input" value={name} onChange={event => onName(event.target.value)} disabled={!editable} aria-label={translate('settings.workspaceName')} />
+          <input
+            className="input"
+            value={name}
+            onChange={event => onName(event.target.value)}
+            disabled={!editable}
+            aria-label={translate('settings.workspaceName')}
+          />
         </div>
       </div>
       <div className="srow">
@@ -89,6 +96,7 @@ export function WorkspaceSection() {
           </div>
         )}
       </div>
+      {editable && <DeleteWorkspace />}
     </>
   );
 }

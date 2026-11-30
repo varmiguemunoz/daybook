@@ -25,7 +25,7 @@ function matchesAssignee(task: Task, query: TaskQuery): boolean {
 
 function matchesLabel(task: Task, query: TaskQuery): boolean {
   if (!query.label?.length) return true;
-  return query.label.some(label => task.labels.includes(label as Task['labels'][number]));
+  return query.label.some(label => task.labels.includes(label));
 }
 
 function matchesDue(task: Task, query: TaskQuery): boolean {

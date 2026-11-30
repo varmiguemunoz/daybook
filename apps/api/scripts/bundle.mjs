@@ -1,12 +1,12 @@
-// Bundles the API into dist/server.js. @daybook/domain ships TypeScript sources, so it is inlined; npm packages stay external.
+// Bundles the API into dist/server.js and dist/migrate.js. @daybook/domain ships TypeScript sources, so it is inlined; npm packages stay external.
 import { readFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const { dependencies } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 await build({
-  entryPoints: ['src/server.ts'],
-  outfile: 'dist/server.js',
+  entryPoints: ['src/server.ts', 'src/migrate.ts'],
+  outdir: 'dist',
   bundle: true,
   platform: 'node',
   format: 'esm',

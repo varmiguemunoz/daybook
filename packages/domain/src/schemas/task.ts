@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { LABEL_IDS } from '../vocab/label';
 import { PRIORITIES } from '../vocab/priority';
 import { TASK_STATUSES } from '../vocab/task-status';
 import { htmlSchema, idSchema, isoDateSchema, nonEmptyText, timestampSchema } from './primitives';
@@ -25,7 +24,7 @@ export const taskSchema = z.object({
   priority: z.enum(PRIORITIES),
   startDate: isoDateSchema.nullable().default(null),
   dueDate: isoDateSchema.nullable().default(null),
-  labels: z.array(z.enum(LABEL_IDS)).default([]),
+  labels: z.array(idSchema).max(20).default([]),
   subtasks: z.array(subtaskSchema).default([]),
   dependencyIds: z.array(idSchema).default([]),
   description: htmlSchema.default(''),
@@ -47,7 +46,7 @@ const editableTaskFields = {
   priority: z.enum(PRIORITIES),
   startDate: isoDateSchema.nullable(),
   dueDate: isoDateSchema.nullable(),
-  labels: z.array(z.enum(LABEL_IDS)),
+  labels: z.array(idSchema).max(20),
   description: htmlSchema,
   estimate: estimateSchema.nullable(),
   recurrence: z.enum(RECURRENCES).nullable(),

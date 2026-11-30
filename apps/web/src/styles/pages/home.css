@@ -181,68 +181,75 @@
   white-space: nowrap;
 }
 
-/* week strip */
-.week-strip {
+/* next 7 days agenda */
+.agenda {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.week-day {
+.agenda-row {
   display: grid;
-  justify-items: center;
-  gap: 4px;
-  width: 100%;
-  padding: 8px 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  transition:
-    border-color var(--dur),
-    background var(--dur);
-}
-.week-day:hover {
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
-}
-.week-day.today {
-  border-color: var(--accent-line);
-  background: linear-gradient(to bottom, var(--accent-soft), transparent);
-}
-.week-name {
-  font-family: var(--mono);
-  font-size: var(--fs-2xs);
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-.week-num {
-  font-size: var(--fs-xl);
-  line-height: 1;
-}
-.week-meter {
-  display: flex;
-  align-items: flex-end;
-  width: 8px;
-  height: 36px;
-  border-radius: 4px;
-  background: var(--surface-3);
-  overflow: hidden;
-}
-.week-meter i {
-  width: 100%;
-  height: calc(var(--load) * 100%);
-  border-radius: 4px 4px 0 0;
-  background: var(--accent);
-  transition: height var(--dur-3) var(--ease);
-}
-.week-count {
+  grid-template-columns: minmax(84px, 1.1fr) 64px minmax(80px, 2fr) 72px 44px;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 16px);
+  min-height: 34px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
   font-size: var(--fs-sm);
+  text-align: left;
+  transition: background var(--dur);
+}
+.agenda li + li .agenda-row {
+  border-top: 1px solid var(--divider);
+  border-radius: 0;
+}
+.agenda-row:hover {
+  background: var(--surface-2);
+}
+.agenda-day {
+  color: var(--text);
+}
+.agenda-day::first-letter {
+  text-transform: uppercase;
+}
+.agenda-row.today .agenda-day {
   font-weight: 600;
 }
-.week-hours {
-  font-size: var(--fs-2xs);
+.agenda-date {
+  font-size: var(--fs-md);
+  color: var(--text-3);
+}
+.agenda-track {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+.agenda-track i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  min-inline-size: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: inline-size var(--dur-3) var(--ease);
+}
+.agenda-count {
+  color: var(--text-2);
+  text-align: right;
+  white-space: nowrap;
+}
+.agenda-hours {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  text-align: right;
+}
+.agenda-row.empty .agenda-day,
+.agenda-row.empty .agenda-count {
   color: var(--text-3);
 }
 
@@ -498,10 +505,16 @@
   }
 }
 @media (max-width: 560px) {
-  .week-strip {
-    gap: 3px;
+  .agenda-row {
+    grid-template-columns: minmax(72px, 1fr) minmax(60px, 2fr) 64px;
   }
-  .week-hours {
+  .agenda-date,
+  .agenda-hours {
     display: none;
   }
+}
+
+.home-grid[aria-busy='true'] > .panel {
+  opacity: 0.6;
+  transition: opacity var(--dur);
 }

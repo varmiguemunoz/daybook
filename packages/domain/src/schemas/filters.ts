@@ -8,7 +8,7 @@ export const taskQuerySchema = z.object({
   status: z.array(z.enum(TASK_STATUSES)).optional(),
   priority: z.array(z.enum(PRIORITIES)).optional(),
   assigneeId: z.array(idSchema).optional(),
-  label: z.array(z.string().max(32)).optional(),
+  label: z.array(idSchema).optional(),
   dueBefore: isoDateSchema.optional(),
   search: z.string().max(200).optional(),
 });

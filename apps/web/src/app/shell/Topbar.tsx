@@ -58,6 +58,30 @@ function Breadcrumbs() {
   );
 }
 
+const OFFLINE_GRACE_MS = 3_000;
+
+function ConnectionNotice() {
+  const t = useT();
+  const live = useUiStore(state => state.live);
+  const [late, setLate] = useState(false);
+
+  useEffect(() => {
+    if (live) return;
+    const timer = window.setTimeout(() => setLate(true), OFFLINE_GRACE_MS);
+    return () => {
+      window.clearTimeout(timer);
+      setLate(false);
+    };
+  }, [live]);
+
+  if (live || !late) return null;
+  return (
+    <span className="conn-notice" role="status">
+      {t('shell.reconnecting')}
+    </span>
+  );
+}
+
 export function Topbar({ me, unread }: { me?: Member; unread: number }) {
   const openPalette = useUiStore(state => state.setCommandPaletteOpen);
   const t = useT();
@@ -67,6 +91,7 @@ export function Topbar({ me, unread }: { me?: Member; unread: number }) {
       <ActivityBar />
       <Breadcrumbs />
       <span className="sp" />
+      <ConnectionNotice />
       <button className="topsearch" type="button" onClick={() => openPalette(true)} aria-label={t('shell.searchLabel')}>
         <Icon name="search" size={14} />
         <span className="lbltxt">{t('shell.searchPlaceholder')}</span>

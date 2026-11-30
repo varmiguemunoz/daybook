@@ -22,6 +22,7 @@ export function SidebarItem({ entry, count, dot, collapsed }: SidebarItemProps) 
       className={({ isActive }) => `sitem ${isActive ? 'on' : ''}`.trim()}
       data-tip={collapsed ? label : undefined}
       data-tip-pos={collapsed ? 'right' : undefined}
+      aria-label={collapsed ? label : undefined}
     >
       <Icon name={entry.icon} size={16} />
       <span className="trunc">{label}</span>

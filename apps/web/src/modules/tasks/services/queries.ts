@@ -3,12 +3,13 @@ import type { BulkTaskPatch, CreateTaskPayload, Task, UpdateTaskInput } from '@d
 import { queryKeys, apiFetch } from '@/modules/core/services/api-client';
 import { showToast } from '@/modules/core/components/Toast';
 import { releaseHeldTasks, upsertById } from '@/modules/core/services/cache-updates';
+import { toTask, toTasks } from '@/modules/core/services/normalize';
 import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
 type Snapshot = { previous?: Task[] };
 
 function fetchTasks(): Promise<Task[]> {
-  return apiFetch<Task[]>('/api/tasks');
+  return apiFetch<unknown[]>('/api/tasks').then(toTasks);
 }
 
 export function useTasks() {
@@ -61,7 +62,7 @@ function useOptimisticTasks<Variables>(
 export function useCreateTask() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: CreateTaskPayload) => apiFetch<Task>('/api/tasks', { method: 'POST', body: JSON.stringify(input) }),
+    mutationFn: (input: CreateTaskPayload) => apiFetch<unknown>('/api/tasks', { method: 'POST', body: JSON.stringify(input) }).then(toTask),
     onSuccess: created => client.setQueryData<Task[]>(queryKeys.tasks, current => upsertById(current, created)),
   });
 }

@@ -5,7 +5,7 @@ import { configureEmail } from './shared/notifications/email';
 import { configureQuotas } from './shared/quotas';
 import { broadcast, useTransport } from './shared/events/bus';
 import { log } from './shared/log';
-import { clerkAuth, clerkMembershipChecker, clerkMembershipRemover, createClerk } from './http/auth';
+import { clerkAuth, clerkMembershipChecker, clerkOrganizationAdmin, clerkMembershipRemover, createClerk } from './http/auth';
 import { clerkDirectory } from './http/directory';
 import { memoryHitCounter } from './http/rate-limit';
 import type { Repositories } from './ports/repositories';
@@ -57,6 +57,8 @@ async function main(): Promise<void> {
   configureQuotas(config);
 
   const mongo = config.PERSISTENCE === 'mongo' ? await createMongoRepositories(config.MONGODB_URI) : null;
+  // The server never starts on a database that is missing a migration: a failure here stops the deploy.
+  if (mongo) log('info', 'migrations checked', { applied: await mongo.migrate() });
   // Redis carries realtime events and rate-limit counts between instances; without it the API runs as a single instance.
   const redis = config.REDIS_URL ? await connectRedis(config.REDIS_URL) : null;
   useTransport(redis?.transport ?? null);
@@ -69,6 +71,7 @@ async function main(): Promise<void> {
     authenticate: clerkAuth(clerk, config),
     removeMembership: clerkMembershipRemover(clerk),
     confirmMembership: clerkMembershipChecker(clerk),
+    organizations: clerkOrganizationAdmin(clerk),
     allowedOrigins: config.ALLOWED_ORIGINS,
     webhookSigningSecret: config.CLERK_WEBHOOK_SIGNING_SECRET,
     ready: () => allReady([mongo, redis]),
@@ -82,4 +85,7 @@ async function main(): Promise<void> {
   shutdownOn(server, () => Promise.allSettled([mongo?.close(), redis?.close()]));
 }
 
-await main();
+await main().catch(error => {
+  log('error', 'startup failed', { error: error instanceof Error ? error.message : String(error) });
+  process.exit(1);
+});

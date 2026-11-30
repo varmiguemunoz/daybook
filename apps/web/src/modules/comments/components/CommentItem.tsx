@@ -70,7 +70,14 @@ function CommentEditor({ initial, onSave, onCancel }: { initial: string; onSave:
 
 function ActionButton({ icon, label, onClick, shortcut, danger }: { icon: string; label: string; onClick: () => void; shortcut?: string; danger?: boolean }) {
   return (
-    <button type="button" className={`ibtn ibtn-xs cm-act ${danger ? 'td-danger' : ''}`.trim()} onClick={onClick} aria-label={label} data-tip={label} aria-keyshortcuts={shortcut}>
+    <button
+      type="button"
+      className={`ibtn ibtn-xs cm-act ${danger ? 'td-danger' : ''}`.trim()}
+      onClick={onClick}
+      aria-label={label}
+      data-tip={label}
+      aria-keyshortcuts={shortcut}
+    >
       <Icon name={icon} size={14} />
     </button>
   );
@@ -122,13 +129,39 @@ function CommentHead({ comment, name, tools }: { comment: Comment; name: string;
   );
 }
 
+interface RowProps {
+  comment: Comment;
+  author: Props['author'];
+  name: string;
+  me: Props['me'];
+  editing: boolean;
+  actions: CommentActions;
+}
+
+function CommentRow({ comment, author, name, me, editing, actions }: RowProps) {
+  const interactive = !comment.deletedAt && !isPendingComment(comment) && !editing;
+  return (
+    <div className="cm-row">
+      <Avatar member={author} className="sm" tip={false} />
+      <div className="cm-main">
+        <CommentHead comment={comment} name={name} tools={interactive && <CommentTools comment={comment} actions={actions} />} />
+        <CommentBody comment={comment} editing={editing} actions={actions} />
+        {interactive && <CommentReactions comment={comment} me={me} />}
+      </div>
+    </div>
+  );
+}
+
+function itemClass(comment: Comment, editing: boolean): string {
+  return ['cm', isPendingComment(comment) && 'pending', editing && 'editing'].filter(Boolean).join(' ');
+}
+
 export function CommentItem({ comment, author, me, editing, removing, focusable, actions, children }: Props) {
   const name = author?.name ?? translate('comments.someone');
-  const quiet = Boolean(comment.deletedAt) || isPendingComment(comment);
 
   return (
     <li
-      className={`cm ${isPendingComment(comment) ? 'pending' : ''} ${editing ? 'editing' : ''}`.trim()}
+      className={itemClass(comment, editing)}
       data-comment-id={comment.id}
       tabIndex={focusable ? 0 : -1}
       aria-label={translate('comments.itemLabel', { name, time: timeAgo(comment.createdAt) })}
@@ -136,14 +169,7 @@ export function CommentItem({ comment, author, me, editing, removing, focusable,
       {removing ? (
         <UndoRow onUndo={actions.onUndo} />
       ) : (
-        <div className="cm-row">
-          <Avatar member={author} className="sm" tip={false} />
-          <div className="cm-main">
-            <CommentHead comment={comment} name={name} tools={!quiet && !editing && <CommentTools comment={comment} actions={actions} />} />
-            <CommentBody comment={comment} editing={editing} actions={actions} />
-            {!quiet && !editing && <CommentReactions comment={comment} me={me} />}
-          </div>
-        </div>
+        <CommentRow comment={comment} author={author} name={name} me={me} editing={editing} actions={actions} />
       )}
       {children}
     </li>

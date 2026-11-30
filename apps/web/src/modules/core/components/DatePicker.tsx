@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode, type SyntheticEvent } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { Popover } from './Popover';
@@ -28,9 +28,30 @@ function fromIso(value: string): Date | undefined {
   return new Date(year, month - 1, day);
 }
 
+const stop = (event: SyntheticEvent) => event.stopPropagation();
+
+function Calendar({ value, onPick }: { value: string; onPick: (value: string) => void }) {
+  return (
+    <div onClick={stop} onPointerDown={stop}>
+      <DayPicker mode="single" selected={fromIso(value)} onSelect={date => onPick(toIso(date))} />
+      {value && (
+        <button type="button" className="btn btn-ghost btn-sm dp-clear" onClick={() => onPick('')}>
+          <Icon name="x" size={13} />
+          {translate('drawer.clearDate')}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function DatePicker({ value, onChange, label = translate('tasks.dueDate'), className = 'btn btn-secondary btn-sm', children }: Props) {
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
+
+  function pick(next: string) {
+    onChange(next);
+    setOpen(false);
+  }
 
   return (
     <>
@@ -42,7 +63,7 @@ export function DatePicker({ value, onChange, label = translate('tasks.dueDate')
           event.stopPropagation();
           setOpen(current => !current);
         }}
-        onPointerDown={event => event.stopPropagation()}
+        onPointerDown={stop}
         aria-label={label}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -55,29 +76,7 @@ export function DatePicker({ value, onChange, label = translate('tasks.dueDate')
         )}
       </button>
       <Popover open={open} anchor={anchor} onClose={() => setOpen(false)}>
-        <div onClick={event => event.stopPropagation()} onPointerDown={event => event.stopPropagation()}>
-          <DayPicker
-            mode="single"
-            selected={fromIso(value)}
-            onSelect={date => {
-              onChange(toIso(date));
-              setOpen(false);
-            }}
-          />
-          {value && (
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm dp-clear"
-              onClick={() => {
-                onChange('');
-                setOpen(false);
-              }}
-            >
-              <Icon name="x" size={13} />
-              {translate('drawer.clearDate')}
-            </button>
-          )}
-        </div>
+        <Calendar value={value} onPick={pick} />
       </Popover>
     </>
   );

@@ -460,8 +460,17 @@
   border: 1px solid var(--border);
   background: var(--surface);
   white-space: nowrap;
+  max-width: 18ch;
+}
+.lbl-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--c);
 }
 .lbl i {
+  flex-shrink: 0;
   width: 6px;
   height: 6px;
   border-radius: 2px;
@@ -571,4 +580,11 @@
 }
 .prog.red > i {
   background: var(--red);
+}
+.btn-danger {
+  background: var(--red);
+  color: var(--on-accent, #fff);
+}
+.btn-danger:hover {
+  background: color-mix(in oklab, var(--red), black 10%);
 }

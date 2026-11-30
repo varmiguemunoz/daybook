@@ -66,3 +66,25 @@ export function clerkAuth(clerk: ClerkClient, config: Config): MiddlewareHandler
     await next();
   };
 }
+
+// What deleting an organization needs from Clerk: how many the user belongs to, and the deletion itself.
+export interface OrganizationAdmin {
+  countFor(userId: string): Promise<number>;
+  remove(organizationId: string): Promise<void>;
+}
+
+export function clerkOrganizationAdmin(clerk: ClerkClient): OrganizationAdmin {
+  return {
+    async countFor(userId) {
+      const memberships = await clerk.users.getOrganizationMembershipList({ userId, limit: 1 });
+      return memberships.totalCount;
+    },
+    async remove(organizationId) {
+      try {
+        await clerk.organizations.deleteOrganization(organizationId);
+      } catch (error) {
+        if (!isClerkAPIResponseError(error) || error.status !== 404) throw error;
+      }
+    },
+  };
+}

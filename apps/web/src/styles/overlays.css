@@ -451,3 +451,25 @@ dialog.drawer-wrap::backdrop {
   color: var(--on-accent);
   font-weight: 600;
 }
+
+.lblpick-q {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  margin-bottom: 4px;
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+.lblpick-q::placeholder {
+  color: var(--text-3);
+}
+.lblpick-empty {
+  margin: 0;
+  padding: 8px;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}

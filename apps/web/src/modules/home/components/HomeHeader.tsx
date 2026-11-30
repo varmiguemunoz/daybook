@@ -2,7 +2,7 @@ import { Icon } from '@/modules/core/components/Icon';
 import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 import { formatLongDate, formatTime, hourNow, today } from '@/modules/core/utils/dates';
 import { useClock } from '../hooks/use-clock';
-import type { Scope } from '../lib/insights';
+import type { InsightScope as Scope } from '@daybook/domain';
 
 interface Props {
   name: string;

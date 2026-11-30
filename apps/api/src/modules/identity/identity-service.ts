@@ -3,6 +3,7 @@ import { memberSchema, workspaceSchema, type Member, type Role, type Workspace }
 import type { Repositories } from '../../ports/repositories';
 import type { ConfirmMembership, Identity } from '../../http/auth';
 import { organizationRequired } from '../../http/errors';
+import { seedDefaultLabels } from '../labels/label-service';
 
 const ROLE_BY_CLERK_ROLE: Record<string, Role> = { 'org:admin': 'admin', 'org:member': 'member' };
 const WORKSPACE_COLOR = '#1D1C1A';
@@ -23,9 +24,12 @@ export function isCurrent(member: Member | null, profile: MemberProfile): member
   return member?.status === 'active' && member.role === profile.role && member.name === profile.name && member.email === profile.email;
 }
 
-export function syncWorkspace(repositories: Repositories, clerkOrgId: string, name: string): Promise<Workspace> {
+// The upsert keeps the stored id, so getting the fresh id back means this call created the workspace.
+export async function syncWorkspace(repositories: Repositories, clerkOrgId: string, name: string): Promise<Workspace> {
   const workspace = workspaceSchema.parse({ id: `w_${randomUUID()}`, clerkOrgId, name, color: WORKSPACE_COLOR, createdAt: Date.now() });
-  return repositories.workspaces.upsert(workspace, { name });
+  const stored = await repositories.workspaces.upsert(workspace, { name });
+  if (stored.id === workspace.id) await seedDefaultLabels(repositories, stored.id);
+  return stored;
 }
 
 export function syncMember(repositories: Repositories, workspaceId: string, profile: MemberProfile): Promise<Member> {

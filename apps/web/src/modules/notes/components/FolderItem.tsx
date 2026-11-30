@@ -3,7 +3,7 @@ import { ConfirmDialog } from '../../core/components/ConfirmDialog';
 import { OptionList } from '../../core/components/OptionMenu';
 import { Popover } from '../../core/components/Popover';
 import { showToast } from '../../core/components/Toast';
-import { ApiError } from '../../core/services/api-client';
+import { failureMessage } from '../../core/services/api-client';
 import { descendantIds, folderPath, type FolderNode } from '../lib/folder-tree';
 import { useCreateFolder, useDeleteFolder, useUpdateFolder } from '../services/queries';
 import { FolderNameInput } from './FolderNameInput';
@@ -22,7 +22,7 @@ type Mode = 'idle' | 'adding' | 'renaming' | 'deleting';
 
 const MODES: Partial<Record<FolderAction, Mode>> = { folder: 'adding', rename: 'renaming', delete: 'deleting' };
 
-const onError = (error: Error) => showToast(error instanceof ApiError && error.status < 500 ? error.message : translate('notesUi.folderUpdateFailed'), 'error');
+const onError = (error: Error) => showToast(failureMessage(error, translate('notesUi.folderUpdateFailed')), 'error');
 
 function MoveMenu({ node, ctx, anchor, onClose }: Props & { anchor: HTMLElement | null; onClose: () => void }) {
   const update = useUpdateFolder();

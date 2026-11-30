@@ -20,8 +20,8 @@ describe('task schema', () => {
     expect(() => parseTask({ key: 'web-13' })).toThrow();
   });
 
-  it('rejects an unknown label', () => {
-    expect(() => parseTask({ labels: ['design', 'invented'] })).toThrow();
+  it('rejects more than twenty labels', () => {
+    expect(() => parseTask({ labels: Array.from({ length: 21 }, (_, index) => `l_${index}`) })).toThrow();
   });
 
   it('round-trips a complete task', () => {

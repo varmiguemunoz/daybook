@@ -31,6 +31,7 @@ const taskSchema = new Schema(
 
 taskSchema.index({ workspaceId: 1, projectId: 1, status: 1 });
 taskSchema.index({ workspaceId: 1, assigneeId: 1, dueDate: 1 });
+taskSchema.index({ workspaceId: 1, labels: 1 });
 taskSchema.index({ title: 'text' });
 taskSchema.index({ workspaceId: 1, key: 1 }, { unique: true });
 

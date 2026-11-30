@@ -65,6 +65,20 @@ const teamSchema = new Schema(
 teamSchema.index({ workspaceId: 1 });
 export const TeamModel = { name: 'Team', schema: teamSchema };
 
+const labelSchema = new Schema(
+  {
+    _id: String,
+    workspaceId: { type: String, required: true },
+    name: String,
+    color: String,
+    order: { type: Number, default: 0 },
+    createdAt: Number,
+  },
+  { versionKey: false },
+);
+labelSchema.index({ workspaceId: 1, order: 1 });
+export const LabelModel = { name: 'Label', schema: labelSchema };
+
 const commentSchema = new Schema(
   {
     _id: String,
@@ -78,7 +92,7 @@ const commentSchema = new Schema(
     editedAt: { type: Number, default: null },
     deletedAt: { type: Number, default: null },
   },
-  { versionKey: false },
+  { versionKey: false, minimize: false },
 );
 commentSchema.index({ workspaceId: 1, taskId: 1, createdAt: 1 });
 export const CommentModel = { name: 'Comment', schema: commentSchema };

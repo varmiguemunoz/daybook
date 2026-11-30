@@ -1,50 +1,47 @@
 import { useId } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Task } from '@daybook/domain';
+import type { DayLoad, InsightScope, InsightTask, Insights } from '@daybook/domain';
 import { EmptyState } from '@/modules/core/components/EmptyState';
 import { DueBadge, StatusIcon } from '@/modules/core/components/vocab';
 import { translate } from '@/modules/core/i18n/i18n';
-import { parseDate, today, weekdayName } from '@/modules/core/utils/dates';
+import { formatDate, parseDate, today, weekdayName } from '@/modules/core/utils/dates';
+import { taskCount } from '@/modules/core/i18n/vocab-names';
 import { useShowTasks } from '@/modules/tasks/hooks/use-show-tasks';
 import type { TaskFocus } from '@/modules/tasks/lib/task-focus';
 import { useTaskUi } from '@/modules/tasks/states/task-ui-store';
-import { focusTasks, weekLoad, type DayLoad, type Scope } from '../lib/insights';
 import { StatButton } from './StatButton';
 
 interface Props {
-  tasks: Task[];
-  scope: Scope;
+  insights: Insights;
+  scope: InsightScope;
   meId: string;
   onNewTask: () => void;
 }
 
-const LIST_SIZE = 5;
-
-function WeekStrip({ loads }: { loads: DayLoad[] }) {
+function WeekAgenda({ loads }: { loads: DayLoad[] }) {
   const navigate = useNavigate();
   const busiest = Math.max(1, ...loads.map(load => load.count));
 
   return (
-    <ol className="week-strip" aria-label={translate('home.nextDays')}>
+    <ol className="agenda" aria-label={translate('home.nextDays')}>
       {loads.map((load, index) => {
         const date = parseDate(load.date) ?? today();
-        const name = index === 0 ? translate('focus.due-today') : weekdayName(date.getDay(), 'long');
+        const name = index === 0 ? translate('home.today') : weekdayName(date.getDay(), 'long');
         return (
           <li key={load.date}>
             <button
               type="button"
-              className={`week-day ${index === 0 ? 'today' : ''}`.trim()}
-              style={{ ['--load' as string]: load.count / busiest }}
+              className={`agenda-row ${index === 0 ? 'today' : ''} ${load.count === 0 ? 'empty' : ''}`.replace(/\s+/g, ' ').trim()}
               aria-label={translate('home.dayLoad', { day: name, count: load.count, hours: load.hours })}
               onClick={() => navigate(`/calendar?date=${load.date}&mode=week`, { viewTransition: true })}
             >
-              <span className="week-name">{weekdayName(date.getDay())}</span>
-              <span className="week-num numeral">{date.getDate()}</span>
-              <span className="week-meter" aria-hidden="true">
-                <i />
+              <span className="agenda-day">{name}</span>
+              <span className="agenda-date numeral">{formatDate(load.date)}</span>
+              <span className="agenda-track" aria-hidden="true">
+                <i style={{ inlineSize: `${(load.count / busiest) * 100}%` }} />
               </span>
-              <span className="week-count">{load.count}</span>
-              {load.hours > 0 && <span className="week-hours">{translate('home.hours', { hours: load.hours })}</span>}
+              <span className="agenda-count">{taskCount(load.count)}</span>
+              <span className="agenda-hours">{load.hours > 0 ? translate('home.hours', { hours: load.hours }) : ''}</span>
             </button>
           </li>
         );
@@ -53,7 +50,7 @@ function WeekStrip({ loads }: { loads: DayLoad[] }) {
   );
 }
 
-function DueList({ tasks }: { tasks: Task[] }) {
+function DueList({ tasks }: { tasks: InsightTask[] }) {
   const openTask = useTaskUi(state => state.openTask);
   return (
     <ul className="due-list">
@@ -71,14 +68,10 @@ function DueList({ tasks }: { tasks: Task[] }) {
   );
 }
 
-export function DayPanel({ tasks, scope, meId, onNewTask }: Props) {
+export function DayPanel({ insights, scope, meId, onNewTask }: Props) {
   const headingId = useId();
   const showTasks = useShowTasks();
-  const day = today();
-  const overdue = focusTasks(tasks, 'overdue', day);
-  const dueToday = focusTasks(tasks, 'due-today', day);
-  const urgent = focusTasks(tasks, 'urgent-no-date', day);
-  const pressing = [...overdue, ...dueToday].slice(0, LIST_SIZE);
+  const { dueToday, overdue, urgentNoDate, pressing } = insights.day;
   const show = (focus: TaskFocus) => showTasks({ focus, assignee: scope === 'me' ? [meId] : [] });
 
   return (
@@ -87,9 +80,9 @@ export function DayPanel({ tasks, scope, meId, onNewTask }: Props) {
         <h2 id={headingId}>{translate(scope === 'me' ? 'home.dayTitleMe' : 'home.dayTitleTeam')}</h2>
       </div>
       <div className="stat-row">
-        <StatButton value={dueToday.length} label={translate('home.dueToday')} tone="warn" onClick={() => show('due-today')} />
-        <StatButton value={overdue.length} label={translate('home.overdue')} tone="bad" onClick={() => show('overdue')} />
-        <StatButton value={urgent.length} label={translate('home.urgentNoDate')} tone="warn" onClick={() => show('urgent-no-date')} />
+        <StatButton value={dueToday} label={translate('home.dueToday')} tone="warn" onClick={() => show('due-today')} />
+        <StatButton value={overdue} label={translate('home.overdue')} tone="bad" onClick={() => show('overdue')} />
+        <StatButton value={urgentNoDate} label={translate('home.urgentNoDate')} tone="warn" onClick={() => show('urgent-no-date')} />
       </div>
       {pressing.length ? (
         <DueList tasks={pressing} />
@@ -108,7 +101,7 @@ export function DayPanel({ tasks, scope, meId, onNewTask }: Props) {
         />
       )}
       <h3 className="home-sub">{translate('home.nextDays')}</h3>
-      <WeekStrip loads={weekLoad(tasks, day)} />
+      <WeekAgenda loads={insights.week} />
     </section>
   );
 }

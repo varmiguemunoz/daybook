@@ -35,7 +35,14 @@ export function ReactionPicker({ comment }: { comment: Comment }) {
       </button>
       <Popover open={Boolean(anchor)} anchor={anchor} onClose={() => setAnchor(null)} className="pop enter cm-picker">
         {QUICK_REACTIONS.map((emoji, index) => (
-          <button key={emoji} type="button" className="cm-emoji" onClick={() => pick(emoji)} aria-label={translate('comments.reactWith', { emoji })} autoFocus={index === 0}>
+          <button
+            key={emoji}
+            type="button"
+            className="cm-emoji"
+            onClick={() => pick(emoji)}
+            aria-label={translate('comments.reactWith', { emoji })}
+            autoFocus={index === 0}
+          >
             {emoji}
           </button>
         ))}
@@ -46,7 +53,7 @@ export function ReactionPicker({ comment }: { comment: Comment }) {
 
 export function CommentReactions({ comment, me }: Props) {
   const toggle = useToggleReaction(comment.taskId);
-  const entries = Object.entries(comment.reactions).filter(([, members]) => members.length > 0);
+  const entries = Object.entries(comment.reactions ?? {}).filter(([, members]) => members.length > 0);
   if (entries.length === 0) return null;
 
   return (

@@ -9,9 +9,10 @@ import { noteTools } from './tools/notes';
 import { folderTools } from './tools/folders';
 import { memberTools } from './tools/members';
 import { teamTools } from './tools/teams';
+import { labelTools } from './tools/labels';
 import { notificationTools } from './tools/notifications';
 
-const TOOLS = [...workspaceTools, ...taskTools, ...commentTools, ...noteTools, ...folderTools, ...memberTools, ...teamTools, ...notificationTools];
+const TOOLS = [...workspaceTools, ...taskTools, ...commentTools, ...noteTools, ...folderTools, ...memberTools, ...teamTools, ...labelTools, ...notificationTools];
 
 const INSTRUCTIONS = `Daybook keeps a team's tasks and Markdown notes, organised in workspaces (one per company).
 - The user can belong to several workspaces. Call list_workspaces first when you do not know which one they mean, and pass it as workspace; with a single workspace you can leave it out.

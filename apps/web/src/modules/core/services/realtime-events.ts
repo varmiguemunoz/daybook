@@ -1,9 +1,19 @@
 import type { QueryClient } from '@tanstack/react-query';
-import type { Activity, Comment, Task } from '@daybook/domain';
-import { addActivity, dropComment, dropTask, writeComment, writeTask } from './cache-updates';
+import type { Label } from '@daybook/domain';
+import { addActivity, dropComment, dropTask, removeById, upsertById, writeComment, writeTask } from './cache-updates';
+import { toActivity, toComment, toTask } from './normalize';
 import { queryKeys } from './api-client';
 
 type Handler = (client: QueryClient, payload: unknown) => void;
+
+const INSIGHTS_DEBOUNCE_MS = 1500;
+let insightsTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** Task bursts (bulk edits, drags) refetch the dashboard report once they settle, not once per event. */
+function refreshInsightsSoon(client: QueryClient): void {
+  clearTimeout(insightsTimer);
+  insightsTimer = setTimeout(() => void client.invalidateQueries({ queryKey: ['insights'] }), INSIGHTS_DEBOUNCE_MS);
+}
 
 function idOf(payload: unknown): string | undefined {
   return (payload as { id?: string } | undefined)?.id;
@@ -11,6 +21,15 @@ function idOf(payload: unknown): string | undefined {
 
 function invalidate(...keys: ReadonlyArray<readonly unknown[]>): Handler {
   return client => keys.forEach(queryKey => void client.invalidateQueries({ queryKey }));
+}
+
+function writeLabel(client: QueryClient, payload: unknown): void {
+  client.setQueryData<Label[]>(queryKeys.labels, list => upsertById(list, payload as Label));
+}
+
+function dropLabel(client: QueryClient, payload: unknown): void {
+  const id = idOf(payload);
+  if (id) client.setQueryData<Label[]>(queryKeys.labels, list => removeById(list, id));
 }
 
 function refreshNote(client: QueryClient, payload: unknown): void {
@@ -27,19 +46,22 @@ function forgetNote(client: QueryClient, payload: unknown): void {
 
 /** What each server event changes in the cache. Events that carry their entity patch it in place; the rest refetch only what they touch. */
 const HANDLERS: Record<string, Handler> = {
-  'task.created': (client, payload) => writeTask(client, payload as Task),
-  'task.updated': (client, payload) => writeTask(client, payload as Task),
+  'task.created': (client, payload) => writeTask(client, toTask(payload)),
+  'task.updated': (client, payload) => writeTask(client, toTask(payload)),
   'task.deleted': (client, payload) => {
     const id = idOf(payload);
     if (id) dropTask(client, id);
   },
-  'comment.created': (client, payload) => writeComment(client, payload as Comment),
-  'comment.updated': (client, payload) => writeComment(client, payload as Comment),
+  'comment.created': (client, payload) => writeComment(client, toComment(payload)),
+  'comment.updated': (client, payload) => writeComment(client, toComment(payload)),
   'comment.deleted': (client, payload) => {
     const { id, taskId } = payload as { id: string; taskId: string };
     dropComment(client, taskId, id);
   },
-  'activity.created': (client, payload) => addActivity(client, payload as Activity),
+  'label.created': writeLabel,
+  'label.updated': writeLabel,
+  'label.deleted': dropLabel,
+  'activity.created': (client, payload) => addActivity(client, toActivity(payload)),
   'note.created': invalidate(queryKeys.notes),
   'note.updated': refreshNote,
   'note.deleted': forgetNote,
@@ -51,4 +73,5 @@ const HANDLERS: Record<string, Handler> = {
 
 export function applyServerEvent(client: QueryClient, type: string, payload: unknown): void {
   HANDLERS[type]?.(client, payload);
+  if (type.startsWith('task.') || type.startsWith('member.')) refreshInsightsSoon(client);
 }

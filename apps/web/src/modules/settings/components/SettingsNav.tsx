@@ -19,6 +19,7 @@ const GROUPS: Array<[MessageKey, Entry[]]> = [
     [
       { key: 'members', icon: 'users' },
       { key: 'teams', icon: 'users-round' },
+      { key: 'labels', icon: 'tag' },
       { key: 'permissions', icon: 'shield' },
     ],
   ],

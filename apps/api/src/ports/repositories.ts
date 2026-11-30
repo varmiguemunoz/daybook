@@ -1,4 +1,18 @@
-import type { Activity, ActivityVerb, Comment, Folder, Member, Note, NoteSummary, Notification, Task, TaskQuery, Team, Workspace } from '@daybook/domain';
+import type {
+  Activity,
+  ActivityVerb,
+  Comment,
+  Folder,
+  Label,
+  Member,
+  Note,
+  NoteSummary,
+  Notification,
+  Task,
+  TaskQuery,
+  Team,
+  Workspace,
+} from '@daybook/domain';
 
 export interface TaskRepository {
   list(workspaceId: string, query: TaskQuery): Promise<Task[]>;
@@ -36,6 +50,14 @@ export interface ActivityQuery {
 export interface ActivityRepository {
   list(workspaceId: string, query: ActivityQuery): Promise<Activity[]>;
   append(activity: Activity): Promise<void>;
+}
+
+export interface LabelRepository {
+  listByWorkspace(workspaceId: string): Promise<Label[]>;
+  findById(workspaceId: string, id: string): Promise<Label | null>;
+  create(label: Label): Promise<Label>;
+  update(workspaceId: string, id: string, patch: Partial<Label>): Promise<Label | null>;
+  remove(workspaceId: string, id: string): Promise<boolean>;
 }
 
 export interface TeamRepository {
@@ -97,6 +119,7 @@ export interface Repositories {
   workspaces: WorkspaceRepository;
   activity: ActivityRepository;
   teams: TeamRepository;
+  labels: LabelRepository;
   comments: CommentRepository;
   notifications: NotificationRepository;
   folders: FolderRepository;

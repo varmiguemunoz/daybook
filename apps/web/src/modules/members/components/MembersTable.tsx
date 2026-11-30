@@ -7,7 +7,7 @@ import { Avatar } from '../../core/components/Avatar';
 import { ConfirmDialog } from '../../core/components/ConfirmDialog';
 import { Icon } from '../../core/components/Icon';
 import { showToast } from '../../core/components/Toast';
-import { ApiError } from '../../core/services/api-client';
+import { failureMessage } from '../../core/services/api-client';
 import { useCanManageOrganization, useChangeRole, useRemoveMember } from '../services/queries';
 
 interface RowProps {
@@ -45,7 +45,7 @@ function RemoveMember({ member }: { member: Member }) {
     setConfirming(false);
     remove.mutate(member.id, {
       onSuccess: () => showToast(translate('members.removed', { name: member.name }), 'success'),
-      onError: error => showToast(error instanceof ApiError && error.status < 500 ? error.message : translate('members.removeFailed'), 'error'),
+      onError: error => showToast(failureMessage(error, translate('members.removeFailed')), 'error'),
     });
   }
 

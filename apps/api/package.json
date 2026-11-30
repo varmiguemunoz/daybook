@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "seed": "tsx src/scripts/seed.ts",
+    "migrate": "tsx src/migrate.ts",
+    "migrate:status": "tsx src/migrate.ts --status",
     "bundle": "node scripts/bundle.mjs",
     "start": "node --enable-source-maps dist/server.js"
   },

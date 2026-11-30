@@ -11,6 +11,7 @@ import { NotesSidebar } from '../modules/notes/components/NotesSidebar';
 import { useUnsavedGuard } from '../modules/notes/hooks/use-unsaved-guard';
 import { useCreateNote } from '../modules/notes/services/queries';
 import { translate } from '@/modules/core/i18n/i18n';
+import { SafeBlock } from '@/modules/core/components/ErrorBoundary';
 import { failureMessage } from '../modules/core/services/api-client';
 
 function useNotesLocation() {
@@ -101,6 +102,7 @@ export function NotesPage() {
         onCreateNote={createNote}
       />
       {noteId ? (
+        <SafeBlock key={noteId} name="note">
         <NotePane
           key={noteId}
           id={noteId}
@@ -110,6 +112,7 @@ export function NotesPage() {
           onClose={() => go({ note: null })}
           onDirty={guard.setDirty}
         />
+        </SafeBlock>
       ) : (
         <NotesHome onCreate={() => createNote(folderId)} />
       )}
