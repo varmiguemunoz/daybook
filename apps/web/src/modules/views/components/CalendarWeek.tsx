@@ -1,9 +1,10 @@
 import { useDroppable } from '@dnd-kit/core';
 import type { Member, Task } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
-import { WD, diffDays, isoDate, today } from '../../core/utils/dates';
+import { formatDate, weekdayName, diffDays, isoDate, today } from '../../core/utils/dates';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
 import { WeekChip } from './CalendarChips';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   days: Date[];
@@ -23,10 +24,10 @@ function WeekColumn({ day, tasks, members }: Omit<Props, 'days'> & { day: Date }
       <div className={`wcol-h ${isToday ? 'today' : ''}`.trim()}>
         <span className="n">{day.getDate()}</span>
         <span className="muted" style={{ fontSize: 12 }}>
-          {WD[day.getDay()]}
+          {weekdayName(day.getDay())}
         </span>
         <span className="sp" />
-        <button className="ibtn ibtn-xs" type="button" aria-label={`Add task on ${key}`} onClick={() => openComposer({ dueDate: key })}>
+        <button className="ibtn ibtn-xs" type="button" aria-label={translate('tasks.addTaskOn', { date: formatDate(key, true) })} onClick={() => openComposer({ dueDate: key })}>
           <Icon name="plus" size={13} />
         </button>
       </div>
@@ -35,7 +36,7 @@ function WeekColumn({ day, tasks, members }: Omit<Props, 'days'> & { day: Date }
           items.map(task => <WeekChip key={task.id} task={task} assignee={task.assigneeId ? members.get(task.assigneeId) : undefined} />)
         ) : (
           <span className="faint" style={{ fontSize: 12, padding: 4 }}>
-            No tasks
+            {translate('misc.noTasks')}
           </span>
         )}
       </div>

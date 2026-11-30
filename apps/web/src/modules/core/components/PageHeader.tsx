@@ -10,7 +10,7 @@ export function PageHeader({ title, subtitle, action }: Props) {
   return (
     <div className="ph">
       <div>
-        <h1>{title}</h1>
+        <h1 className="display ph-title">{title}</h1>
         <p>{subtitle}</p>
       </div>
       {action && <div className="acts">{action}</div>}

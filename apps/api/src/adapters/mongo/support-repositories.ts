@@ -1,4 +1,5 @@
 import type { Activity, Member, Workspace } from '@daybook/domain';
+import type { ActivityQuery } from '../../ports/repositories';
 import { modelFor, toDomain, upsertUpdate } from './connection';
 import { ActivityModel, CommentModel, MemberModel, NotificationModel, TeamModel, WorkspaceModel } from './models/support';
 import { TaskModel, TaskSequenceModel } from './models/task';
@@ -62,8 +63,14 @@ export class MongoWorkspaceRepository {
 }
 
 export class MongoActivityRepository {
-  async recent(workspaceId: string, limit: number): Promise<Activity[]> {
-    const documents = await ActivityDocument.find({ workspaceId }).sort({ at: -1 }).limit(limit).lean();
+  async list(workspaceId: string, { limit, before, actorId, verbs }: ActivityQuery): Promise<Activity[]> {
+    const filter = {
+      workspaceId,
+      ...(actorId && { actorId }),
+      ...(verbs && { verb: { $in: verbs } }),
+      ...(before && { $or: [{ at: { $lt: before.at } }, { at: before.at, _id: { $lt: before.id } }] }),
+    };
+    const documents = await ActivityDocument.find(filter).sort({ at: -1, _id: -1 }).limit(limit).lean();
     return documents.map((document: unknown) => toDomain<Activity>(document) as Activity);
   }
 

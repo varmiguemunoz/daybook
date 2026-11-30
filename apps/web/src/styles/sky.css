@@ -1,0 +1,62 @@
+/* ============================================================
+   SKY: the static star chart behind the app
+   Stars and graticule are masks painted with theme tokens, so one
+   SVG serves both the night sky and the printed atlas.
+   ============================================================ */
+.sky {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 55% 45% at 82% -8%, var(--nebula), transparent 72%),
+    radial-gradient(ellipse 38% 34% at 6% 104%, var(--nebula-2), transparent 70%),
+    linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+}
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.sky::before {
+  background-color: var(--star);
+  mask-image: url('/sky/stars.svg'), url('/sky/stars-bright.svg');
+  mask-size:
+    720px 720px,
+    1130px 1130px;
+  mask-position:
+    0 0,
+    310px 170px;
+}
+.sky::after {
+  background-color: var(--grid-line);
+  mask: url('/sky/graticule.svg') top right / 1600px auto no-repeat;
+}
+
+/* Behind working screens: the chart recedes, the canvas stays readable. */
+.sky-quiet {
+  background:
+    radial-gradient(ellipse 50% 32% at 88% -12%, var(--nebula), transparent 70%),
+    var(--bg);
+}
+.sky-quiet::before {
+  opacity: 0.32;
+  mask-image: url('/sky/stars.svg');
+  mask-size: 720px 720px;
+}
+.sky-quiet::after {
+  opacity: 0.45;
+}
+
+/* A sealed surface for dense content: tables, boards and editors sit on flat night. */
+.sky-sealed {
+  background: var(--bg);
+}
+
+@media (forced-colors: active) {
+  .sky::before,
+  .sky::after {
+    display: none;
+  }
+}

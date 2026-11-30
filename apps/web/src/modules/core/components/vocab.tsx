@@ -1,9 +1,8 @@
 import type { LabelId, Priority, Task, TaskStatus } from '@daybook/domain';
-import { LABEL_LABELS, PRIORITY_LABELS, PRIORITY_WEIGHT, TASK_STATUS_LABELS } from '@daybook/domain';
+import { PRIORITY_WEIGHT } from '@daybook/domain';
 import { diffDays, parseDate, relativeDate, today } from '../utils/dates';
 import { Icon } from './Icon';
-
-export const STATUS_NAMES: Record<TaskStatus, string> = TASK_STATUS_LABELS;
+import { labelName, priorityName, statusName } from '@/modules/core/i18n/vocab-names';
 
 const PRIORITY_FILL: Record<Priority, string> = {
   urgent: 'var(--red)',
@@ -39,8 +38,8 @@ export function PriorityIcon({ priority, size = 14 }: { priority: Priority; size
     return (
       <svg width={size} height={size} viewBox="0 0 14 14" aria-hidden="true" style={{ flexShrink: 0 }}>
         <rect x="1" y="1" width="12" height="12" rx="3" fill="var(--red)" />
-        <path d="M7 3.8v4" stroke="#fff" strokeWidth={1.7} strokeLinecap="round" />
-        <circle cx="7" cy="10.1" r=".95" fill="#fff" />
+        <path d="M7 3.8v4" stroke="var(--text-inv)" strokeWidth={1.7} strokeLinecap="round" />
+        <circle cx="7" cy="10.1" r=".95" fill="var(--text-inv)" />
       </svg>
     );
   }
@@ -63,7 +62,7 @@ export function StatusPill({ status }: { status: TaskStatus }) {
   return (
     <>
       <StatusIcon status={status} />
-      <span>{STATUS_NAMES[status]}</span>
+      <span>{statusName(status)}</span>
     </>
   );
 }
@@ -72,7 +71,7 @@ export function PriorityPill({ priority }: { priority: Priority }) {
   return (
     <>
       <PriorityIcon priority={priority} />
-      <span>{PRIORITY_LABELS[priority]}</span>
+      <span>{priorityName(priority)}</span>
     </>
   );
 }
@@ -92,7 +91,7 @@ export function LabelChip({ label }: { label: LabelId }) {
   return (
     <span className="lbl" style={{ ['--c' as string]: LABEL_COLORS[label] }}>
       <i />
-      {LABEL_LABELS[label]}
+      {labelName(label)}
     </span>
   );
 }

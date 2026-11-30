@@ -1,79 +1,91 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type RefObject } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import type { Task } from '@daybook/domain';
-import { ConfirmDialog } from '../../core/components/ConfirmDialog';
-import { Drawer } from '../../core/components/Drawer';
-import { Icon } from '../../core/components/Icon';
-import { showToast } from '../../core/components/Toast';
-import { useMembers } from '../../members/services/queries';
-import { useDeleteTasks, useTasks, useUpdateTask } from '../services/queries';
+import { Dialog } from '@/modules/core/components/Dialog';
+import { announce } from '@/modules/core/components/Announcer';
+import { queryKeys } from '@/modules/core/services/api-client';
+import { translate } from '@/modules/core/i18n/i18n';
+import { timeAgo } from '@/modules/core/utils/dates';
+import { hasModifier, isTypingTarget } from '@/modules/core/utils/keyboard';
+import { CommentThread } from '@/modules/comments/components/CommentThread';
+import { useMembers } from '@/modules/members/services/queries';
+import { useTask } from '../services/queries';
 import { useTaskUi } from '../states/task-ui-store';
-import { draftFrom, payloadOf, useTaskDraft } from '../hooks/use-task-draft';
-import { TaskComments } from './TaskComments';
-import { TaskFields } from './TaskFields';
+import { neighborTaskId, type Step } from '../lib/task-neighbors';
+import { TaskDrawerHeader } from './drawer/TaskDrawerHeader';
+import { TaskTitle } from './drawer/TaskTitle';
+import { TaskProperties } from './drawer/TaskProperties';
+import { TaskDescription } from './drawer/TaskDescription';
 
-function useTaskEditor(task: Task, onClose: () => void) {
-  const { draft, update } = useTaskDraft(draftFrom(task));
-  const save = useUpdateTask();
-  const remove = useDeleteTasks();
+const STEP_KEYS: Record<string, Step> = { ArrowLeft: -1, ArrowRight: 1 };
 
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!draft.title.trim()) return;
-    save.mutate({ id: task.id, patch: payloadOf(draft) }, { onSuccess: () => showToast('Task updated', 'success') });
-  }
-
-  function destroy() {
-    onClose();
-    remove
-      .mutateAsync([task.id])
-      .then(() => showToast(`${task.key} deleted`, 'success'))
-      .catch(() => undefined);
-  }
-
-  return { draft, update, submit, destroy, saving: save.isPending };
+function TaskMeta({ task }: { task: Task }) {
+  return (
+    <p className="td-meta">
+      {translate('drawer.created', { time: timeAgo(task.createdAt) })} · {translate('drawer.updated', { time: timeAgo(task.updatedAt) })}
+      <span className="td-keys" aria-hidden="true">
+        {translate('drawer.switchHint')}
+      </span>
+    </p>
+  );
 }
 
-function TaskEditor({ task, onClose }: { task: Task; onClose: () => void }) {
-  const { draft, update, submit, destroy, saving } = useTaskEditor(task, onClose);
-  const { data: members = [] } = useMembers();
-  const [confirming, setConfirming] = useState(false);
+function useTaskStepper(task: Task | undefined, panel: RefObject<HTMLElement | null>) {
+  const client = useQueryClient();
+  const openTask = useTaskUi(state => state.openTask);
 
-  return (
-    <form className="col" style={{ gap: 14 }} onSubmit={submit}>
-      <TaskFields draft={draft} members={members} onChange={update} />
-      <div className="row" style={{ gap: 8 }}>
-        <button className="btn btn-danger-ghost" type="button" onClick={() => setConfirming(true)}>
-          <Icon name="trash-2" size={14} />
-          Delete
-        </button>
-        <span className="sp" />
-        <button className="btn btn-primary" type="submit" disabled={saving || !draft.title.trim()}>
-          {saving ? 'Saving…' : 'Save changes'}
-        </button>
-      </div>
-      <ConfirmDialog
-        open={confirming}
-        title="Delete task"
-        message={`${task.key} "${task.title}" will be deleted. This cannot be undone.`}
-        onConfirm={destroy}
-        onClose={() => setConfirming(false)}
-      />
-    </form>
-  );
+  function step(direction: Step) {
+    if (!task) return;
+    const nextId = neighborTaskId(task.id, direction);
+    if (!nextId) return;
+    openTask(nextId);
+    const next = client.getQueryData<Task[]>(queryKeys.tasks)?.find(entry => entry.id === nextId);
+    if (next) announce(`${next.key}: ${next.title}`);
+    requestAnimationFrame(() => {
+      if (!panel.current?.contains(document.activeElement)) panel.current?.focus();
+    });
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const direction = STEP_KEYS[event.key];
+    if (!direction || hasModifier(event) || isTypingTarget(event.target)) return;
+    event.preventDefault();
+    step(direction);
+  }
+
+  const canStep: Record<Step, boolean> = { [-1]: Boolean(task && neighborTaskId(task.id, -1)), 1: Boolean(task && neighborTaskId(task.id, 1)) };
+  return { step, onKeyDown, canStep };
+}
+
+function useCloseWhenGone(task: Task | undefined, loaded: boolean, close: () => void) {
+  useEffect(() => {
+    if (loaded && !task) close();
+  }, [loaded, task, close]);
 }
 
 export function TaskDrawer() {
   const taskId = useTaskUi(state => state.openTaskId);
   const close = useTaskUi(state => state.closeTask);
-  const { data: tasks } = useTasks();
-  const task = tasks?.find(item => item.id === taskId);
+  const { data: task, isSuccess } = useTask(taskId);
+  const { data: members = [] } = useMembers();
+  const panel = useRef<HTMLElement>(null);
+  const stepper = useTaskStepper(task, panel);
+  useCloseWhenGone(task, isSuccess, close);
 
   if (!task) return null;
 
   return (
-    <Drawer open title={task.key} onClose={close}>
-      <TaskEditor key={task.id} task={task} onClose={close} />
-      <TaskComments taskId={task.id} />
-    </Drawer>
+    <Dialog className="drawer-wrap" onClose={close} aria-label={`${task.key}: ${task.title}`}>
+      <aside ref={panel} className="drawer td-drawer enter" tabIndex={-1} data-autofocus onKeyDown={stepper.onKeyDown}>
+        <TaskDrawerHeader task={task} canStep={stepper.canStep} onStep={stepper.step} onClose={close} />
+        <div key={task.id} className="drawer-b td-body">
+          <TaskTitle task={task} />
+          <TaskProperties task={task} members={members} />
+          <TaskDescription task={task} />
+          <TaskMeta task={task} />
+          <CommentThread task={task} />
+        </div>
+      </aside>
+    </Dialog>
   );
 }

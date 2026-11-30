@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Note } from '@daybook/domain';
 import { useAutosave } from './use-autosave';
+import { translate } from '@/modules/core/i18n/i18n';
 import { useNoteSaver } from './use-note-saver';
 
 interface Draft {
@@ -12,15 +13,15 @@ interface Baseline extends Draft {
   updatedAt: number;
 }
 
-const titleOf = (title: string) => title.trim() || 'Untitled';
+const titleOf = (title: string) => title.trim() || translate('notes.untitled');
 const snapshot = ({ title, body, updatedAt }: Note): Baseline => ({ title, body, updatedAt });
 const differs = (draft: Draft, base: Baseline) => titleOf(draft.title) !== base.title || draft.body !== base.body;
 
 function statusOf(saving: boolean, conflict: boolean, dirty: boolean, saved: boolean): string {
-  if (saving) return 'Saving…';
-  if (conflict) return 'Not saved';
-  if (dirty) return 'Unsaved changes';
-  return saved ? 'Saved' : '';
+  if (saving) return translate('notesUi.saving');
+  if (conflict) return translate('notesUi.notSaved');
+  if (dirty) return translate('notesUi.unsaved');
+  return saved ? translate('notesUi.saved') : '';
 }
 
 // The baseline is the version the draft started from, so a newer save by someone else is caught, not overwritten.

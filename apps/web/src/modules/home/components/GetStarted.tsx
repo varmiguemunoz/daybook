@@ -4,6 +4,7 @@ import { can } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { useNoteIndex } from '../../notes/services/queries';
 import type { Bootstrap } from '../../workspace/services/queries';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Step {
   id: string;
@@ -52,18 +53,18 @@ function useSteps({ bootstrap, taskCount, onNewTask, onInvite }: GetStartedProps
   const steps: Step[] = [
     {
       id: 'task',
-      title: 'Add your first task',
-      text: 'Give it an owner and a due date so it lands on their Home.',
+      title: translate('home.stepTask'),
+      text: translate('home.stepTaskText'),
       done: taskCount > 0,
-      action: 'New task',
+      action: translate('home.newTask'),
       onAction: onNewTask,
     },
     {
       id: 'note',
-      title: 'Write your first note',
-      text: 'Keep decisions, specs and meeting notes next to the work.',
+      title: translate('home.stepNote'),
+      text: translate('home.stepNoteText'),
       done: notes.length > 0,
-      action: 'Open Notes',
+      action: translate('home.stepNoteAction'),
       onAction: () => navigate('/notes'),
     },
   ];
@@ -71,10 +72,10 @@ function useSteps({ bootstrap, taskCount, onNewTask, onInvite }: GetStartedProps
     const active = members.filter(member => member.status === 'active').length;
     steps.push({
       id: 'invite',
-      title: 'Invite your team',
-      text: `Tasks and notes update live for everyone in ${workspace.name}.`,
+      title: translate('home.stepInvite'),
+      text: translate('home.stepInviteText', { name: workspace.name }),
       done: active > 1,
-      action: 'Invite member',
+      action: translate('home.invite'),
       onAction: onInvite,
     });
   }
@@ -92,7 +93,7 @@ function StepRow({ step }: { step: Step }) {
         <span className="gs-text">{step.text}</span>
       </span>
       {step.done ? (
-        <span className="gs-state">Done</span>
+        <span className="gs-state">{translate('home.setupDone')}</span>
       ) : (
         <button className="btn btn-secondary btn-sm" type="button" onClick={step.onAction}>
           {step.action}
@@ -112,12 +113,12 @@ export function GetStarted(props: GetStartedProps) {
   return (
     <section className="panel get-started" aria-labelledby="h-get-started">
       <div className="panel-h">
-        <h2 id="h-get-started">Set up {workspace.name}</h2>
+        <h2 id="h-get-started">{translate('home.setupTitle', { name: workspace.name })}</h2>
         <span className="gs-count">
-          {done} of {steps.length} done
+          {translate('home.setupCount', { done, total: steps.length })}
         </span>
         <div className="acts">
-          <button className="ibtn ibtn-sm" type="button" data-tip="Hide" aria-label="Hide setup steps" onClick={hide}>
+          <button className="ibtn ibtn-sm" type="button" data-tip={translate('home.setupHide')} aria-label={translate('home.setupHide')} onClick={hide}>
             <Icon name="x" size={15} />
           </button>
         </div>

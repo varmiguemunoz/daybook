@@ -3,6 +3,7 @@ import { Dialog } from '../../core/components/Dialog';
 import { Icon } from '../../core/components/Icon';
 import { useUiStore } from '../../core/states/ui-store';
 import { useSearchResults, type SearchItem } from '../hooks/use-search-results';
+import { translate } from '@/modules/core/i18n/i18n';
 
 function ResultList({
   items,
@@ -16,7 +17,7 @@ function ResultList({
   onHover: (index: number) => void;
 }) {
   return (
-    <div className="pal-list" id="palette-list" role="listbox" aria-label="Results">
+    <div className="pal-list" id="palette-list" role="listbox" aria-label={translate('palette.results')}>
       {items.map((item, index) => (
         <div key={`${item.group}:${item.id}`}>
           {item.group !== items[index - 1]?.group && <div className="pal-sec">{item.group}</div>}
@@ -66,7 +67,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
   const { index, setActive, run, onKeyDown } = usePaletteKeys(items, onClose);
 
   return (
-    <Dialog className="palette-wrap" onClose={onClose} aria-label="Search">
+    <Dialog className="palette-wrap" onClose={onClose} aria-label={translate('palette.label')}>
       <div className="palette">
         <div className="pal-in">
           <Icon name="search" size={16} />
@@ -78,7 +79,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Search tasks, notes, people, teams and pages…"
+            placeholder={translate('palette.placeholder')}
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"
@@ -90,7 +91,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
           <ResultList items={items} active={index} onRun={run} onHover={setActive} />
         ) : (
           <p className="muted" style={{ padding: 16, margin: 0 }}>
-            No results for “{query}”.
+            {translate('palette.noResults', { query })}
           </p>
         )}
       </div>

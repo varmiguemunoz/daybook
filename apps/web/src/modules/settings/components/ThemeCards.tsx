@@ -1,10 +1,11 @@
 import { Icon } from '../../core/components/Icon';
 import type { Theme } from '@daybook/domain';
 import { useSetTheme, useTheme } from '../hooks/use-theme';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
-const THEMES: Array<[Theme, string]> = [
-  ['light', 'Light'],
-  ['dark', 'Dark'],
+const THEMES: Array<[Theme, MessageKey]> = [
+  ['light', 'settings.themeLight'],
+  ['dark', 'settings.themeDark'],
 ];
 
 export function ThemeCards() {
@@ -13,7 +14,7 @@ export function ThemeCards() {
   const theme = setTheme.isPending ? setTheme.variables : saved;
 
   return (
-    <div className="themecards" style={{ marginTop: 12 }} role="radiogroup" aria-label="Theme">
+    <div className="themecards" style={{ marginTop: 12 }} role="radiogroup" aria-label={translate('appearance.theme')}>
       {THEMES.map(([value, label]) => (
         <button
           key={value}
@@ -28,7 +29,7 @@ export function ThemeCards() {
             <span className="s" />
             <span className="m" />
           </div>
-          <span>{label}</span>
+          <span>{translate(label)}</span>
           {theme === value && <Icon name="check" size={14} />}
         </button>
       ))}

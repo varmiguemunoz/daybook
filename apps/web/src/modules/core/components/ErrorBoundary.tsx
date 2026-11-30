@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { EmptyState } from './EmptyState';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   children: ReactNode;
@@ -26,12 +27,12 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div role="alert">
         <EmptyState
-          icon="triangle-alert"
-          title="This view could not load"
-          text="Try again. If it keeps failing, reload the app."
+          icon="cloud-off"
+          title={translate('states.errorTitle')}
+          text={translate('states.errorText')}
           action={
             <button className="btn btn-secondary" type="button" onClick={() => this.setState({ failed: false })}>
-              Try again
+              {translate('states.retry')}
             </button>
           }
         />

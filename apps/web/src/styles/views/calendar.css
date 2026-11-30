@@ -6,6 +6,7 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  background: var(--bg);
 }
 .cal-h {
   display: grid;
@@ -14,9 +15,11 @@
 }
 .cal-h div {
   padding: 8px 10px;
-  font-size: var(--fs-xs);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
   color: var(--text-3);
-  font-weight: 500;
 }
 .cal-g {
   display: grid;
@@ -48,11 +51,12 @@
   background: var(--accent-soft);
 }
 .cday .dn {
-  font-size: var(--fs-xs);
-  font-weight: 500;
+  font-family: var(--numeral);
+  font-size: 17px;
+  line-height: 1;
   color: var(--text-2);
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -105,8 +109,8 @@
   border-color: color-mix(in srgb, var(--c) 45%, transparent);
 }
 .cev .av {
-  --sz: 16px;
-  font-size: 7.5px;
+  --sz: 12px;
+  font-size: 0;
 }
 .cmore {
   font-size: var(--fs-2xs);

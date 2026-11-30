@@ -3,8 +3,9 @@ import { useMutation } from '@tanstack/react-query';
 import { useUser } from '@clerk/react';
 import { THEMES, type Theme } from '@daybook/domain';
 import { showToast } from '../../core/components/Toast';
+import { translate } from '@/modules/core/i18n/i18n';
 
-const STORAGE_KEY = 'daybook-theme';
+const STORAGE_KEY = 'sprintos-theme';
 
 function isTheme(value: unknown): value is Theme {
   return THEMES.includes(value as Theme);
@@ -24,7 +25,7 @@ export function useTheme(): Theme {
   const { user } = useUser();
   const saved = user?.unsafeMetadata.theme;
   if (isTheme(saved)) return saved;
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
 export function useApplyTheme(): void {
@@ -43,7 +44,7 @@ export function useSetTheme() {
     onMutate: applyTheme,
     onError: () => {
       applyTheme(current);
-      showToast('Could not save the theme', 'error');
+      showToast(translate('misc.themeFailed'), 'error');
     },
   });
 }

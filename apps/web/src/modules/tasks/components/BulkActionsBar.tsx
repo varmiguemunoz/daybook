@@ -6,16 +6,14 @@ import { OptionMenu } from '../../core/components/OptionMenu';
 import { showToast } from '../../core/components/Toast';
 import { UNASSIGNED } from '../../views/lib/view-model';
 import { useDeleteTasks, useUpdateTasks } from '../services/queries';
-import { PRIORITY_OPTIONS, STATUS_OPTIONS, assigneeOptions } from './task-options';
+import { assigneeOptions, priorityOptions, statusOptions } from './task-options';
+import { translate } from '@/modules/core/i18n/i18n';
+import { taskCount } from '@/modules/core/i18n/vocab-names';
 
 interface Props {
   ids: string[];
   members: Member[];
   onClear: () => void;
-}
-
-function plural(count: number): string {
-  return `${count} ${count === 1 ? 'task' : 'tasks'}`;
 }
 
 function useBulkActions(ids: string[], onClear: () => void) {
@@ -25,7 +23,7 @@ function useBulkActions(ids: string[], onClear: () => void) {
   function apply(patch: BulkTaskPatch) {
     update
       .mutateAsync({ ids, patch })
-      .then(() => showToast(`${plural(ids.length)} updated`, 'success'))
+      .then(() => showToast(translate('tasks.updatedCount', { count: taskCount(ids.length) }), 'success'))
       .catch(() => undefined);
   }
 
@@ -34,7 +32,7 @@ function useBulkActions(ids: string[], onClear: () => void) {
     onClear();
     remove
       .mutateAsync(ids)
-      .then(() => showToast(`${plural(count)} deleted`, 'success'))
+      .then(() => showToast(translate('tasks.deletedCount', { count: taskCount(count) }), 'success'))
       .catch(() => undefined);
   }
 
@@ -44,22 +42,22 @@ function useBulkActions(ids: string[], onClear: () => void) {
 function BulkFieldMenus({ members, onApply }: { members: Member[]; onApply: (patch: BulkTaskPatch) => void }) {
   return (
     <>
-      <OptionMenu label="Set status" options={STATUS_OPTIONS} onSelect={status => onApply({ status })} className="btn btn-sm">
+      <OptionMenu label={translate('tasks.setStatus')} options={statusOptions()} onSelect={status => onApply({ status })} className="btn btn-sm">
         <Icon name="circle-dot" size={14} />
-        Status
+        {translate('group.status')}
       </OptionMenu>
-      <OptionMenu label="Set priority" options={PRIORITY_OPTIONS} onSelect={priority => onApply({ priority })} className="btn btn-sm">
+      <OptionMenu label={translate('tasks.setPriority')} options={priorityOptions()} onSelect={priority => onApply({ priority })} className="btn btn-sm">
         <Icon name="flag" size={14} />
-        Priority
+        {translate('group.priority')}
       </OptionMenu>
       <OptionMenu
-        label="Assign"
+        label={translate('tasks.assign')}
         options={assigneeOptions(members)}
         onSelect={id => onApply({ assigneeId: id === UNASSIGNED ? null : id })}
         className="btn btn-sm"
       >
         <Icon name="user-round" size={14} />
-        Assign
+        {translate('tasks.assign')}
       </OptionMenu>
     </>
   );
@@ -72,22 +70,22 @@ export function BulkActionsBar({ ids, members, onClear }: Props) {
   if (!ids.length) return null;
 
   return (
-    <div className="bulkbar enter" role="toolbar" aria-label="Bulk actions">
-      <span className="num">{ids.length} selected</span>
+    <div className="bulkbar enter" role="toolbar" aria-label={translate('tasks.bulkActions')}>
+      <span className="num">{translate('tasks.selectedCount', { count: ids.length })}</span>
       <span className="sep" />
       <BulkFieldMenus members={members} onApply={apply} />
       <span className="sep" />
       <button className="btn btn-sm" type="button" onClick={() => setConfirming(true)}>
         <Icon name="trash-2" size={14} />
-        Delete
+        {translate('dialog.delete')}
       </button>
-      <button className="btn btn-sm" type="button" onClick={onClear} aria-label="Clear selection">
+      <button className="btn btn-sm" type="button" onClick={onClear} aria-label={translate('tasks.clearSelection')}>
         <Icon name="x" size={14} />
       </button>
       <ConfirmDialog
         open={confirming}
-        title={`Delete ${plural(ids.length)}`}
-        message={`${plural(ids.length)} will be deleted. This cannot be undone.`}
+        title={translate('tasks.deleteCount', { count: taskCount(ids.length) })}
+        message={translate('tasks.deleteWarning', { count: taskCount(ids.length) })}
         onConfirm={() => {
           setConfirming(false);
           destroy();

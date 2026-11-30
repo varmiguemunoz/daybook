@@ -71,10 +71,12 @@ const commentSchema = new Schema(
     workspaceId: { type: String, required: true },
     taskId: { type: String, required: true, index: true },
     authorId: String,
+    parentId: { type: String, default: null },
     body: String,
     reactions: { type: Schema.Types.Mixed, default: {} },
     createdAt: Number,
     editedAt: { type: Number, default: null },
+    deletedAt: { type: Number, default: null },
   },
   { versionKey: false },
 );

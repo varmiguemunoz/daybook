@@ -45,21 +45,24 @@
   border-left: 1px solid var(--border);
 }
 .stat:hover {
-  background: var(--surface-2);
+  background: var(--surface-3);
 }
 .stat .k {
-  font-size: var(--fs-sm);
-  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-3);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .stat .v {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--numeral);
+  font-size: var(--fs-numeral-lg);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1;
 }
 .stat .d {
   font-size: var(--fs-xs);

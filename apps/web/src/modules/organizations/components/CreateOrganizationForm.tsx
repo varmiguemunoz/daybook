@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useOrganizationList } from '@clerk/react';
 import { isClerkAPIResponseError } from '@clerk/react/errors';
+import { translate } from '@/modules/core/i18n/i18n';
 
-const FALLBACK_ERROR = 'Could not create the organization. Try again.';
 
 function useCreateOrganization(onCreated?: () => void) {
   const { createOrganization, setActive } = useOrganizationList();
@@ -18,7 +18,7 @@ function useCreateOrganization(onCreated?: () => void) {
       await setActive({ organization: organization.id });
       onCreated?.();
     } catch (cause) {
-      setError(isClerkAPIResponseError(cause) ? (cause.errors[0]?.longMessage ?? FALLBACK_ERROR) : FALLBACK_ERROR);
+      setError(isClerkAPIResponseError(cause) ? (cause.errors[0]?.longMessage ?? translate('org.createFailed')) : translate('org.createFailed'));
     } finally {
       setPending(false);
     }
@@ -40,25 +40,25 @@ export function CreateOrganizationForm({ onCreated }: { onCreated?: () => void }
     <form className="col" style={{ gap: 14 }} onSubmit={submit}>
       <div className="field">
         <label className="label" htmlFor="organization-name">
-          Organization name
+          {translate('misc.orgName')}
         </label>
         <input
           id="organization-name"
           className="input input-lg"
           value={name}
           onChange={event => setName(event.target.value)}
-          placeholder="Acme Studio"
+          placeholder={translate('org.namePlaceholder')}
           maxLength={64}
           autoFocus
           aria-invalid={Boolean(error)}
           aria-describedby="organization-name-note"
         />
         <p id="organization-name-note" className={error ? 'err' : 'hint'} role={error ? 'alert' : undefined}>
-          {error || 'You can rename it and invite people later.'}
+          {error || translate('org.nameHint')}
         </p>
       </div>
       <button className="btn btn-primary" type="submit" disabled={pending || !name.trim()}>
-        {pending ? 'Creating…' : 'Create organization'}
+        {translate(pending ? 'org.creating' : 'org.create')}
       </button>
     </form>
   );

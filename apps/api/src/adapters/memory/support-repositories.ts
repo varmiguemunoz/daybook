@@ -1,5 +1,5 @@
 import type { Activity, Member, Workspace } from '@daybook/domain';
-import type { ActivityRepository, MemberRepository, WorkspaceRepository } from '../../ports/repositories';
+import type { ActivityQuery, ActivityRepository, MemberRepository, WorkspaceRepository } from '../../ports/repositories';
 import type { Collection } from './collection';
 
 export class MemoryMemberRepository implements MemberRepository {
@@ -57,10 +57,13 @@ export class MemoryWorkspaceRepository implements WorkspaceRepository {
 export class MemoryActivityRepository implements ActivityRepository {
   constructor(private readonly items: Collection<Activity>) {}
 
-  async recent(workspaceId: string, limit: number): Promise<Activity[]> {
+  async list(workspaceId: string, { limit, before, actorId, verbs }: ActivityQuery): Promise<Activity[]> {
     return this.items
       .filter({ workspaceId })
-      .sort((a, b) => b.at - a.at)
+      .filter(entry => !actorId || entry.actorId === actorId)
+      .filter(entry => !verbs || verbs.includes(entry.verb))
+      .filter(entry => !before || entry.at < before.at || (entry.at === before.at && entry.id < before.id))
+      .sort((a, b) => b.at - a.at || b.id.localeCompare(a.id))
       .slice(0, limit);
   }
 

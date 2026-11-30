@@ -1,4 +1,4 @@
-import type { Activity, Comment, Folder, Member, Note, NoteSummary, Notification, Task, TaskQuery, Team, Workspace } from '@daybook/domain';
+import type { Activity, ActivityVerb, Comment, Folder, Member, Note, NoteSummary, Notification, Task, TaskQuery, Team, Workspace } from '@daybook/domain';
 
 export interface TaskRepository {
   list(workspaceId: string, query: TaskQuery): Promise<Task[]>;
@@ -26,8 +26,15 @@ export interface WorkspaceRepository {
   purge(id: string): Promise<void>;
 }
 
+export interface ActivityQuery {
+  limit: number;
+  before?: { at: number; id: string };
+  actorId?: string;
+  verbs?: ActivityVerb[];
+}
+
 export interface ActivityRepository {
-  recent(workspaceId: string, limit: number): Promise<Activity[]>;
+  list(workspaceId: string, query: ActivityQuery): Promise<Activity[]>;
   append(activity: Activity): Promise<void>;
 }
 

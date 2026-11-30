@@ -2,6 +2,8 @@ import { useOrganization } from '@clerk/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys, apiFetch } from '../../core/services/api-client';
 import type { Member, Role, UpdateMemberInput } from '@daybook/domain';
+import { removeById, upsertById } from '@/modules/core/services/cache-updates';
+import type { Bootstrap } from '@/modules/workspace/services/queries';
 
 function useActiveOrganization() {
   const { organization } = useOrganization();
@@ -33,7 +35,10 @@ export function useUpdateMember(id: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (input: UpdateMemberInput) => apiFetch<Member>(`/api/members/${id}`, { method: 'PATCH', body: JSON.stringify(input) }),
-    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.members }),
+    onSuccess: member => {
+      client.setQueryData<Member[]>(queryKeys.members, list => upsertById(list, member));
+      client.setQueryData<Bootstrap>(queryKeys.bootstrap, data => (data && data.me.id === member.id ? { ...data, me: member } : data));
+    },
   });
 }
 
@@ -50,7 +55,10 @@ export function useRemoveMember() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => apiFetch<void>(`/api/members/${id}`, { method: 'DELETE' }),
-    onSuccess: () =>
-      Promise.all([queryKeys.members, queryKeys.tasks, queryKeys.teams, queryKeys.bootstrap].map(queryKey => client.invalidateQueries({ queryKey }))),
+    onSuccess: (_result, id) => {
+      client.setQueryData<Member[]>(queryKeys.members, list => removeById(list, id));
+      void client.invalidateQueries({ queryKey: queryKeys.teams });
+      void client.invalidateQueries({ queryKey: queryKeys.tasks });
+    },
   });
 }

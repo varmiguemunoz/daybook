@@ -15,13 +15,16 @@
 }
 .thead {
   min-height: 32px;
-  font-size: var(--fs-xs);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
   color: var(--text-3);
-  font-weight: 500;
+  font-weight: 400;
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: var(--surface);
+  background: var(--bg);
   z-index: 2;
 }
 .thead > div {
@@ -41,6 +44,10 @@
 }
 .trow.sel {
   background: var(--accent-soft);
+}
+.trow.open {
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .trow > div {
   padding: 0 8px;
@@ -206,3 +213,8 @@
 }
 /* List rows start with an 18px drag handle + 30px checkbox column; pulling the wrapper left by
    the handle+cell inset puts the checkbox (and group chevrons) exactly on the shared gutter. */
+/* Leave room so the last rows can scroll clear of the companion. */
+.tlist {
+  padding-bottom: 96px;
+  background: var(--bg);
+}

@@ -10,6 +10,7 @@ import { NoteEditor, editorKeys } from './NoteEditor';
 import { NoteConflict } from './NoteConflict';
 import { NoteHeader } from './NoteHeader';
 import { RelatedNotes } from './RelatedNotes';
+import { translate } from '@/modules/core/i18n/i18n';
 import { WikiContext } from './WikiContext';
 
 export interface NoteViewProps {
@@ -39,22 +40,22 @@ function NoteDialogs({ confirm, note, onDiscard, onDeleted, onClose }: DialogsPr
     onDiscard();
     onDeleted();
   };
-  const onDelete = () => remove.mutate(note.id, { onSuccess: afterDelete, onError: () => showToast('Could not delete the note', 'error') });
+  const onDelete = () => remove.mutate(note.id, { onSuccess: afterDelete, onError: () => showToast(translate('notesUi.deleteFailed'), 'error') });
   return (
     <>
       <ConfirmDialog
         open={confirm === 'discard'}
-        title="Discard your changes?"
-        message="The edits since your last save will be lost."
-        confirmLabel="Discard"
+        title={translate('notesUi.discardTitle')}
+        message={translate('notesUi.discardText')}
+        confirmLabel={translate('notesUi.discard')}
         onConfirm={onDiscard}
         onClose={onClose}
       />
       <ConfirmDialog
         open={confirm === 'delete'}
-        title={`Delete “${note.title}”?`}
-        message="The note and its links are removed for everyone in the workspace. This cannot be undone."
-        confirmLabel="Delete note"
+        title={translate('notesUi.deleteNoteTitle', { title: note.title })}
+        message={translate('notesUi.deleteNoteText')}
+        confirmLabel={translate('notesUi.deleteNote')}
         onConfirm={onDelete}
         onClose={onClose}
       />

@@ -2,6 +2,7 @@ import { EmptyState } from '../../core/components/EmptyState';
 import { Skeleton } from '../../core/components/Skeleton';
 import { ApiError } from '../../core/services/api-client';
 import { useFolders, useNote } from '../services/queries';
+import { translate } from '@/modules/core/i18n/i18n';
 import { NoteView, type NoteViewProps } from './NoteView';
 
 type Props = Omit<NoteViewProps, 'detail' | 'folders'> & { id: string };
@@ -13,11 +14,11 @@ function NoteError({ error, onClose, onRetry }: { error: Error; onClose: () => v
       <EmptyState
         className={missing ? '' : 'err'}
         icon={missing ? 'file-x' : 'circle-alert'}
-        title={missing ? 'This note no longer exists' : 'The note did not load'}
-        text={missing ? 'Someone may have deleted it. Pick another note from the list.' : 'Check your connection and try again.'}
+        title={translate(missing ? 'notesUi.missingTitle' : 'notesUi.failedTitle')}
+        text={translate(missing ? 'notesUi.missingText' : 'notesUi.failedText')}
         action={
           <button type="button" className="btn btn-secondary btn-sm" onClick={missing ? onClose : onRetry}>
-            {missing ? 'Back to notes' : 'Try again'}
+            {translate(missing ? 'notesUi.back' : 'notesUi.retry')}
           </button>
         }
       />

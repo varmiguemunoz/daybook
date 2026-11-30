@@ -20,6 +20,24 @@ export const activitySchema = z.object({
 
 export type Activity = z.infer<typeof activitySchema>;
 export type ActivityVerb = (typeof ACTIVITY_VERBS)[number];
+
+export const ACTIVITY_KINDS = ['all', 'status', 'comments'] as const;
+export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
+
+export const ACTIVITY_KIND_VERBS: Record<Exclude<ActivityKind, 'all'>, ActivityVerb[]> = {
+  status: ['moved', 'completed', 'reopened'],
+  comments: ['commented'],
+};
+
+export function activityMatches(activity: Activity, kind: ActivityKind, actorId: string | null): boolean {
+  if (actorId && activity.actorId !== actorId) return false;
+  return kind === 'all' || ACTIVITY_KIND_VERBS[kind].includes(activity.verb);
+}
+
+export interface ActivityPage {
+  items: Activity[];
+  nextCursor: string | null;
+}
 export type ActivitySource = (typeof ACTIVITY_SOURCES)[number];
 
 export const NOTIFICATION_TYPES = ['mention', 'assign', 'comment', 'update'] as const;

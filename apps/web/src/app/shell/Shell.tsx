@@ -8,14 +8,20 @@ import { useSSE } from '../../modules/core/hooks/use-sse';
 import { useCurrentDay } from '../../modules/core/hooks/use-current-day';
 import { useSessionRecovery } from '../../modules/auth/hooks/use-session-recovery';
 import { useApplyTheme } from '../../modules/settings/hooks/use-theme';
+import { useI18n, useT } from '@/modules/core/i18n/i18n';
+import { Pet } from '@/modules/pet/components/Pet';
+import { usePetTaskEvents } from '@/modules/pet/hooks/use-pet-task-events';
 import { ErrorBoundary } from '../../modules/core/components/ErrorBoundary';
-import { Skeleton } from '../../modules/core/components/Skeleton';
+import { ViewSkeleton } from '@/modules/core/components/ViewState';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { BottomNav } from './BottomNav';
+import { useLanguageSync, useProfileTimeZone } from '@/modules/settings/hooks/use-profile-preferences';
 import { TaskOverlays } from './TaskOverlays';
 
 function SkipLink() {
+  const t = useT();
+
   return (
     <a
       className="skip"
@@ -25,7 +31,7 @@ function SkipLink() {
         document.getElementById('main-content')?.focus();
       }}
     >
-      Skip to content
+      {t('shell.skipToContent')}
     </a>
   );
 }
@@ -34,8 +40,13 @@ export function Shell() {
   const { data } = useBootstrap();
   useSSE(data?.workspace.id, useSessionRecovery());
   const day = useCurrentDay();
+  const locale = useI18n(state => state.locale);
+  const timeZone = useI18n(state => state.timeZone);
+  useProfileTimeZone(data?.me);
+  useLanguageSync();
   const { data: unread = [] } = useNotifications(true);
   useApplyTheme();
+  usePetTaskEvents();
   const { pathname } = useLocation();
   const sidebarOpen = useUiStore(state => state.sidebarOpen);
   const toggleSidebar = useUiStore(state => state.toggleSidebar);
@@ -46,11 +57,11 @@ export function Shell() {
       <SkipLink />
       <div className={`shell ${collapsed ? 'collapsed' : ''}`.trim()}>
         <Sidebar me={data?.me} collapsed={collapsed} onToggle={toggleSidebar} />
-        <main className="main" id="main">
+        <main className="main sky sky-quiet" id="main">
           <Topbar me={data?.me} unread={unread.length} />
-          <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={day}>
+          <div className="content" id="main-content" tabIndex={-1} data-keep={`c:${pathname}`} key={`${day}:${locale}:${timeZone}`}>
             <ErrorBoundary key={pathname}>
-              <Suspense fallback={<Skeleton lines={8} />}>
+              <Suspense fallback={<ViewSkeleton variant="page" />}>
                 <Outlet />
               </Suspense>
             </ErrorBoundary>
@@ -60,6 +71,7 @@ export function Shell() {
       </div>
       <CommandPalette />
       <TaskOverlays />
+      <Pet />
     </>
   );
 }

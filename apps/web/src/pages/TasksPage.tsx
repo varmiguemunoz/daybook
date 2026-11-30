@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Skeleton } from '../modules/core/components/Skeleton';
+import { ErrorState, ViewSkeleton } from '@/modules/core/components/ViewState';
+import { translate } from '@/modules/core/i18n/i18n';
 import { PageHeader } from '../modules/core/components/PageHeader';
 import type { GroupBy } from '../modules/views/lib/view-model';
 import { ViewModeSwitch } from '../modules/views/components/ViewModeSwitch';
@@ -11,7 +12,6 @@ import { TaskFilters } from '../modules/tasks/components/TaskFilters';
 import { TaskTable } from '../modules/tasks/components/TaskTable';
 import { BulkActionsBar } from '../modules/tasks/components/BulkActionsBar';
 
-const GROUP_LABELS: Record<GroupBy, string> = { status: 'Status', priority: 'Priority', assignee: 'Assignee', none: 'None' };
 const GROUP_ORDER: GroupBy[] = ['status', 'priority', 'assignee', 'none'];
 
 export function TasksPage() {
@@ -22,17 +22,17 @@ export function TasksPage() {
 
   return (
     <div className="page flush">
-      <PageHeader title="Tasks" subtitle="Every task across your workspace." action={<NewTaskButton />} />
+      <PageHeader title={translate('views.tasksTitle')} subtitle={translate('views.tasksSubtitle')} action={<NewTaskButton />} />
       <ViewToolbar
         query={view.query}
         onQuery={view.setQuery}
         filter={<TaskFilters filter={view.filter} members={view.members} onChange={view.setFilter} />}
-        groupLabel={GROUP_LABELS[group]}
+        groupLabel={translate(`group.${group}`)}
         onCycleGroup={() => setGroup(nextGroup)}
         right={<ViewModeSwitch active="/tasks" />}
       />
-      {view.isLoading && <Skeleton lines={8} />}
-      {view.error && <p className="error">{view.error.message}</p>}
+      {view.isLoading && <ViewSkeleton variant="list" />}
+      {view.error && <ErrorState />}
       {!view.isLoading && !view.error && (
         <TaskTable tasks={view.tasks} members={view.members} memberById={view.memberById} group={group} selection={selection} />
       )}

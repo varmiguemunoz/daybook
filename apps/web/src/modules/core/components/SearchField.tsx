@@ -1,6 +1,7 @@
 import { Icon } from './Icon';
+import { translate } from '@/modules/core/i18n/i18n';
 
-export function SearchField({ value, onChange, placeholder = 'Search tasks' }: { value: string; onChange: (value: string) => void; placeholder?: string }) {
+export function SearchField({ value, onChange, placeholder = translate('toolbar.searchTasks') }: { value: string; onChange: (value: string) => void; placeholder?: string }) {
   return (
     <div className="inwrap">
       <Icon name="search" size={13} />

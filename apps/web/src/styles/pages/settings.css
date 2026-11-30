@@ -100,7 +100,7 @@
   display: grid;
   grid-template-columns: 30% 1fr;
   overflow: hidden;
-  border: 1px solid rgba(128, 128, 128, 0.2);
+  border: 1px solid var(--border);
 }
 .tprev .s {
   padding: 8px 6px;
@@ -117,19 +117,19 @@
 .tprev i {
   display: block;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
 }
 .tcard[data-theme-preview='light'] .tprev .s {
-  background: #f4f3f0;
+  background: #efeaf9;
 }
 .tcard[data-theme-preview='light'] .tprev .m {
-  background: #ffffff;
+  background: linear-gradient(160deg, #ffffff 55%, color-mix(in srgb, #b49cf6 24%, #ffffff));
 }
 .tcard[data-theme-preview='dark'] .tprev .s {
-  background: #151514;
+  background: #171329;
 }
 .tcard[data-theme-preview='dark'] .tprev .m {
-  background: #1d1d1c;
+  background: radial-gradient(circle at 80% 20%, #f7f5ff 0 1px, transparent 2px), linear-gradient(160deg, #100d1f 55%, #4d398d);
 }
 .perm-t {
   width: 100%;
@@ -172,8 +172,7 @@
   min-width: 0;
   font-family: var(--mono);
   font-size: var(--fs-sm);
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   user-select: all;
 }
 .ai-steps .ai-copy {
@@ -199,4 +198,177 @@
 .ai-body {
   font-size: var(--fs);
   max-width: 36rem;
+}
+
+/* language */
+.lang-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lang-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition:
+    border-color var(--dur),
+    background var(--dur);
+}
+.lang-option:hover {
+  border-color: var(--accent-line);
+}
+.lang-option.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.lang-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lang-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lang-code {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--label-track);
+  color: var(--text-3);
+}
+
+/* time zone combobox */
+.tz-row {
+  align-items: flex-start;
+}
+.tz-cell {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  width: min(360px, 100%);
+}
+.tz-combo {
+  position: relative;
+  width: 100%;
+}
+.tz-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-md);
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text-3);
+  transition:
+    border-color var(--dur),
+    box-shadow var(--dur);
+}
+.tz-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.tz-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs);
+}
+.tz-input:focus {
+  outline: none;
+}
+.tz-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: min(340px, 50vh);
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-pop);
+  animation: popIn 0.16s var(--ease) both;
+}
+.tz-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tz-region {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  padding: 8px 8px 4px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.tz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.tz-option.active {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.tz-option[aria-selected='true'] {
+  font-weight: 600;
+}
+.tz-offset {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.tz-zone {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.tz-option .ck {
+  color: var(--accent);
+}
+.tz-empty {
+  padding: 12px 8px;
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+}
+.tz-suggest {
+  padding-inline: 4px;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-list {
+    animation: none;
+  }
+}
+
+.members-t {
+  min-width: 620px;
 }

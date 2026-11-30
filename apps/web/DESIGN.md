@@ -1,286 +1,247 @@
 ---
-name: Daybook
-description: Tasks and notes for a small team, in one calm workspace
+name: Sprintos
+description: Atlas nocturno. A team's tasks and notes on a star chart drawn after midnight, and the same chart printed on paper by day.
 colors:
-  ink-indigo: '#4b5bd6'
-  ink-indigo-night: '#8e9af3'
-  on-accent: '#ffffff'
-  warm-paper: '#fbfaf8'
-  sidebar-linen: '#f4f3f0'
-  clean-sheet: '#ffffff'
-  pressed-paper: '#f6f5f2'
-  folded-paper: '#eeede9'
-  sunken-paper: '#f7f6f3'
-  hairline: '#e9e7e2'
-  hairline-strong: '#dad7d0'
-  graphite-ink: '#1d1c1a'
-  pencil: '#57544e'
-  faded-pencil: '#6b6760'
-  ghost-pencil: '#8c8880'
-  ledger-green: '#25754b'
-  ochre: '#8f5e0e'
-  stamp-red: '#b23c30'
+  abyss: "#100d1f"
+  night: "#171329"
+  night-raised: "#1e1937"
+  night-hover: "#262046"
+  line: "#2e2750"
+  line-strong: "#3d3466"
+  star: "#f7f5ff"
+  ink: "#c9c2de"
+  mute: "#a39cc0"
+  faint: "#8a83ac"
+  purple: "#6c31dd"
+  purple-hover: "#7b44ea"
+  purple-soft: "#b49cf6"
+  deep: "#4d398d"
+  teal: "#23ccb7"
+  coral: "#f28b98"
+  mint: "#7fd6a6"
+  amber: "#e8b45a"
+  paper: "#f6f4fb"
+  sheet: "#ffffff"
+  margin: "#efecf8"
+  paper-line: "#dcd6ee"
+  night-ink: "#171329"
+  print-ink: "#3b3458"
+  print-mute: "#5d5680"
+  print-teal: "#0b7569"
+  print-coral: "#b8344b"
+  print-green: "#22754a"
+  print-amber: "#8a5a0c"
+  logo-panel: "#f0e1c9"
+  logo-tile: "#f17919"
 typography:
+  display:
+    fontFamily: "Alfa Slab One, Georgia, serif"
+    fontSize: "clamp(2rem, 1.4rem + 2.2vw, 2.75rem)"
+    fontWeight: 400
+    lineHeight: 1.06
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: '23px'
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: '-0.022em'
+    fontFamily: "Alfa Slab One, Georgia, serif"
+    fontSize: "clamp(1.625rem, 1.3rem + 1vw, 2rem)"
+    fontWeight: 400
+    lineHeight: 1.06
   title:
-    fontFamily: "Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: '19px'
+    fontFamily: "Fira Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
     fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: '-0.015em'
-  body:
-    fontFamily: "Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: '13.5px'
-    fontWeight: 400
-    lineHeight: 1.45
-    fontFeature: "'ss01', 'cv11'"
-  reading:
-    fontFamily: "Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: '15px'
-    fontWeight: 400
-    lineHeight: 1.7
-  label:
-    fontFamily: "Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: '12px'
-    fontWeight: 500
     lineHeight: 1.3
-  mono:
-    fontFamily: "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    fontSize: '13.5px'
+  body:
+    fontFamily: "Fira Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14.5px"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.5
+  small:
+    fontFamily: "Fira Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: "Fira Mono, ui-monospace, monospace"
+    fontSize: "11.5px"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.06em"
+  numeral:
+    fontFamily: "Jersey 15, Fira Mono, monospace"
+    fontSize: "22px"
+    fontWeight: 400
+    lineHeight: 1
+  numeral-lg:
+    fontFamily: "Jersey 15, Fira Mono, monospace"
+    fontSize: "34px"
+    fontWeight: 400
+    lineHeight: 1
 rounded:
-  xs: '4px'
-  sm: '6px'
-  md: '8px'
-  lg: '10px'
-  dialog: '12px'
-  full: '999px'
+  xs: "4px"
+  sm: "6px"
+  md: "8px"
+  lg: "14px"
+  pill: "999px"
 spacing:
-  '1': '4px'
-  '2': '8px'
-  '3': '12px'
-  '4': '16px'
-  '5': '20px'
-  '6': '24px'
-  '8': '32px'
-  '10': '40px'
-  '12': '48px'
-  gutter: '24px'
+  "1": "4px"
+  "2": "8px"
+  "3": "12px"
+  "4": "16px"
+  "5": "20px"
+  "6": "24px"
+  "8": "32px"
+  "10": "40px"
+  "12": "48px"
+  "16": "64px"
+  gutter: "28px"
 components:
   button-primary:
-    backgroundColor: '{colors.ink-indigo}'
-    textColor: '{colors.on-accent}'
-    typography: '{typography.label}'
-    rounded: '{rounded.sm}'
-    padding: '0 11px'
-    height: '30px'
-  button-secondary:
-    backgroundColor: '{colors.clean-sheet}'
-    textColor: '{colors.graphite-ink}'
-    typography: '{typography.label}'
-    rounded: '{rounded.sm}'
-    padding: '0 11px'
-    height: '30px'
-  button-secondary-hover:
-    backgroundColor: '{colors.pressed-paper}'
+    backgroundColor: "{colors.purple}"
+    textColor: "{colors.star}"
+    rounded: "{rounded.sm}"
+    height: "34px"
+    padding: "0 14px"
+  button-primary-hover:
+    backgroundColor: "{colors.purple-hover}"
   button-ghost:
-    textColor: '{colors.pencil}'
-    typography: '{typography.label}'
-    rounded: '{rounded.sm}'
-    padding: '0 11px'
-    height: '30px'
-  button-ghost-hover:
-    backgroundColor: '{colors.pressed-paper}'
-    textColor: '{colors.graphite-ink}'
-  input:
-    backgroundColor: '{colors.clean-sheet}'
-    textColor: '{colors.graphite-ink}'
-    typography: '{typography.body}'
-    rounded: '{rounded.sm}'
-    padding: '0 10px'
-    height: '30px'
-  nav-item:
-    textColor: '{colors.pencil}'
-    typography: '{typography.body}'
-    rounded: '{rounded.sm}'
-    padding: '0 8px'
-    height: '30px'
-  nav-item-active:
-    backgroundColor: '{colors.clean-sheet}'
-    textColor: '{colors.graphite-ink}'
+    backgroundColor: "transparent"
+    textColor: "{colors.star}"
+    rounded: "{rounded.sm}"
+    height: "34px"
+    padding: "0 14px"
   panel:
-    backgroundColor: '{colors.clean-sheet}'
-    rounded: '{rounded.lg}'
-  menu:
-    backgroundColor: '{colors.clean-sheet}'
-    rounded: '{rounded.lg}'
-    padding: '4px'
-  label-chip:
-    backgroundColor: '{colors.clean-sheet}'
-    textColor: '{colors.pencil}'
-    rounded: '5px'
-    padding: '0 7px 0 6px'
-    height: '20px'
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.star}"
+    rounded: "{rounded.lg}"
+  popover:
+    backgroundColor: "{colors.night-raised}"
+    textColor: "{colors.star}"
+    rounded: "{rounded.md}"
+  label:
+    textColor: "{colors.mute}"
+    typography: "{typography.label}"
+  figure:
+    textColor: "{colors.star}"
+    typography: "{typography.numeral-lg}"
 ---
 
-# Design System: Daybook
+# Design System: Sprintos
 
 ## Overview
 
-**Creative North Star: "The Working Notebook"**
+**Creative North Star: "Atlas nocturno"**
 
-Daybook is a notebook that a small team keeps open all day. The ground is warm paper, the text is graphite, and one ink colour marks what you chose, what you can follow and what you can do next. Nothing on the page competes with the work: tasks, notes and people sit in compact rows separated by hairlines, and the interface steps back so writing and finding things again stay fast.
+The team's work is a sky chart drawn after midnight: every task is a plotted point, every change a logged line with its time. In daylight the same chart comes off the press: ink on lavender paper. Mystery comes from darkness and restraint; luxury comes from space, scarce large type and care in small details, never from ornament.
 
-The system is refined and restrained. Depth comes from tone (paper laid on paper) rather than shadow; shadows appear only on things that genuinely float above the page, such as menus, dialogs and dragged cards. Density is deliberate: 30px rows, 13.5px body text, a 4pt spacing scale and one horizontal gutter (24px) shared by every header, toolbar, list, table and board.
-
-Light and dark are two separate palettes, not an inversion. Dark mode keeps the paper warmth in near-black greys and lifts the indigo so it still reads as ink.
+Sprintos is a working tool, so the world lends four things only: type, palette, density and one signature move. Navigation, controls and layout stay the ones people already know. The signature move is the sky itself: a static star field, a graticule and slow nebula washes behind the canvas, strongest on the sign-in screen and receding behind working screens.
 
 **Key Characteristics:**
-
-- Warm paper neutrals with a single indigo accent
-- Geist for everything, Geist Mono only for code, Markdown source and measured values
-- Tonal layering for depth; shadows only on floating layers
-- Compact 30px rows, hairline dividers, 6–10px corners
-- One content gutter shared by every view
+- Dark night (Atlas nocturno) is the default; light (Atlas impreso) is the printed edition, redefined rather than inverted.
+- One action colour, purple, used as a fill only on the primary control.
+- Four voices of type, each with one job: slab for titles, sans for reading, mono for labels, pixel numerals for figures and times.
+- Depth is light in the dark theme and a hairline in the light one.
 
 ## Colors
 
-A paper-and-ink palette: tinted warm neutrals carry the whole surface and one indigo does the pointing.
+The palette is about 85% night, 8% starlight, 4% purple, 2% turquoise and 1% deep purple. State colours sit on top only where they carry meaning.
 
 ### Primary
+- **Nebula Purple** (#6c31dd): the primary button fill, the checkbox fill and the glows behind floating surfaces. Never a filled band or section.
+- **Soft Purple** (#b49cf6): in the dark theme, links, active navigation, focus rings and accent icons. In the light theme that role moves to Nebula Purple (#6c31dd), with Deep Purple for strong text links.
+- **Deep Purple** (#4d398d): graticule hairlines and the light theme's strong links.
 
-- **Ink Indigo** (light theme; lifted to Ink Indigo Night in dark): selection, links, focus rings, the caret, the primary button and checked controls. Soft tints of it (10% for fills, 22% for text selection, 38% for lines) mark the selected or focused thing without a second hue.
+### Secondary
+- **Live Turquoise** (#23ccb7; printed #0b7569): only what is live: the connection dot, presence, the current time.
+
+### Tertiary
+- **Coral** (#f28b98; printed #b8344b): overdue dates, destructive actions, errors.
+- **Mint** (#7fd6a6; printed #22754a) and **Amber** (#e8b45a; printed #8a5a0c): done and in-progress states only.
 
 ### Neutral
-
-- **Warm Paper**: the app background behind every view.
-- **Sidebar Linen**: the main navigation rail, one step darker than the page so the rail reads as a separate sheet.
-- **Clean Sheet**: content surfaces: the main area, panels, menus, dialogs and the active navigation row.
-- **Pressed Paper** and **Folded Paper**: hover and pressed fills, table headers and inline code backgrounds.
-- **Sunken Paper**: wells that hold raw input, such as the Markdown editor and code blocks.
-- **Hairline** and **Hairline Strong**: dividers and control borders; strong for inputs and secondary buttons.
-- **Graphite Ink**, **Pencil**, **Faded Pencil**: primary, secondary and tertiary text. Faded Pencil is the floor for any readable text, placeholders included.
-- **Ghost Pencil**: resting icons only; never body text.
-
-### Semantic
-
-- **Ledger Green**, **Ochre**, **Stamp Red**: done or success, warning or unsaved, and destructive or error. Each has a soft tint (about 11%) for backgrounds. Status colours for tasks (backlog, todo, in progress, review, done) sit beside them and only label state.
+- **Abyss** (#100d1f): the dark canvas.
+- **Night** (#171329): sidebar, panels and cards.
+- **Night Raised** (#1e1937): popovers, the drawer and dialogs.
+- **Night Hover** (#262046): hover and selected rows.
+- **Line** (#2e2750) and **Line Strong** (#3d3466): hairlines and control borders.
+- **Star** (#f7f5ff), **Ink** (#c9c2de), **Mute** (#a39cc0), **Faint** (#8a83ac): headings, reading text, fine print and icons, all AA on Night (16.8, 10.6, 7.0 and 5.1 to 1).
+- **Paper** (#f6f4fb), **Sheet** (#ffffff), **Margin** (#efecf8), **Paper Line** (#dcd6ee): the light canvas, panels, sidebar and hairlines.
+- **Night Ink** (#171329), **Print Ink** (#3b3458), **Print Mute** (#5d5680): light theme text, AA on Paper.
 
 ### Named Rules
+**The One Action Rule.** Only the primary control is filled with purple. Turquoise never sits on a button.
 
-**The One Ink Rule.** Indigo is the only accent. It marks selection, links, focus and the one primary action in view; it never decorates.
+**The Live Turquoise Rule.** Turquoise marks something happening now, nothing else.
 
-**The Swappable Ink Rule.** The accent is a variable, and the tokens already define blue, violet, teal, rose and graphite alternates for a future accent setting. Never hard-code the indigo hex in a component; always use the accent token.
+**The Untouched Logo Rule.** The cube keeps its beige panels (#f0e1c9) and orange tile (#f17919) on both themes; never recolour or stretch it.
 
 ## Typography
 
-**Body Font:** Geist (with the system UI stack)
-**Mono Font:** Geist Mono (with ui-monospace)
+**Display Font:** Alfa Slab One (with Georgia, serif)
+**Body Font:** Fira Sans (with ui-sans-serif, system-ui)
+**Label Font:** Fira Mono (with ui-monospace)
+**Numeral Font:** Jersey 15 (with Fira Mono)
 
-**Character:** One workhorse sans at small, exact sizes with stylistic sets ss01 and cv11 on; the mono appears only where characters must line up.
+All four are self-hosted as WOFF2 (latin and latin-ext) in `public/fonts`, so the Tauri app works offline. Only Fira Sans 400 is preloaded; `font-size-adjust: from-font` keeps fallbacks stable.
 
 ### Hierarchy
-
-- **Headline** (600, 23px, 1.2, -0.022em, balanced): page titles and note titles.
-- **Title** (600, 19px, 1.25): section pages such as Settings.
-- **Section** (600, 14.5px): dialog titles, panel and rail headings.
-- **Body** (400, 13.5px, 1.45): every list, row, field and paragraph of chrome.
-- **Reading** (400, 15px, 1.7, max 36rem, about 68 characters): rendered notes and other long-form text.
-- **Label** (500, 12–12.5px): buttons, chips, hints and metadata; 11px only for counts and keyboard hints.
-- **Mono** (400, 13.5px, 1.65): the Markdown editor, code, keyboard keys.
+- **Display** (Alfa Slab One 400, clamp(2rem, 1.4rem + 2.2vw, 2.75rem), 1.06): the sign-in headline and the Home greeting.
+- **Headline** (Alfa Slab One 400, clamp(1.625rem, 1.3rem + 1vw, 2rem), 1.06): one page title per view.
+- **Title** (Fira Sans 600, 17px, 1.3): section and panel titles, task titles in the drawer.
+- **Body** (Fira Sans 400, 14.5px, 1.5): all UI and reading text; 500 and 600 for names and emphasis; italic for notes and asides.
+- **Label** (Fira Mono 400, 11.5px, 0.06em, uppercase): table heads, sidebar groups, panel labels, task keys.
+- **Numeral** (Jersey 15 400, 22px and 34px): counts, metrics, times, calendar days.
 
 ### Named Rules
+**The Scarce Slab Rule.** Alfa Slab One appears once per view at most, never in dense UI, never in long text, one weight only (never synthesize bold).
 
-**The Small Steps Rule.** The scale moves in small steps (11, 12, 12.5, 13.5, 14.5, 16, 19, 23px). Hierarchy comes from weight and colour first, size second; nothing in the app is larger than 23px.
-
-**The Honest Mono Rule.** Monospace is for code, Markdown source, keys and figures that must align, never as a "technical" costume.
+**The Pixel Figure Rule.** Jersey 15 is for numbers and times at 16px or larger; never for words.
 
 ## Layout
 
-The app is a fixed shell: a 252px navigation rail, a 46px top bar with breadcrumbs and search, and a scrolling content area. Pages with a reading width centre at up to 1160px; full-bleed views (board, table, calendar, notes) use the whole area. Every view starts its content on the same 24px gutter (16px on narrow screens).
-
-Spacing follows a 4pt scale (4, 8, 12, 16, 20, 24, 32, 40, 48px). Groups are tight (4–8px), separations generous (20–32px), with more space above a heading than below it. Rows are 30px tall in navigation and trees and 40px in lists (34px in compact density).
-
-Multi-pane screens divide the width with hairline borders, never with cards: Settings uses navigation plus body; Notes uses explorer (260px), page and connections rail (260px). Breakpoints at 1240px, 1100px, 900px and 640px collapse rails first, then switch to one pane at a time with a fixed bottom navigation on phones.
+The shell is a 256px sidebar and a working area with a 52px top bar. Every view starts on a shared 28px gutter. Content pages centre at 1160px; full-bleed views (board, table, calendar) use the whole width. Spacing follows a 4px scale (4 to 64px). Rows are 42px (36px compact); controls are 28, 34 and 40px tall. Hierarchy comes from brightness and space; rows are separated by hairlines rather than boxed.
 
 ## Elevation & Depth
 
-Flat by default. Surfaces separate by tone (Sidebar Linen, Warm Paper, Clean Sheet, Sunken Paper) and hairlines. Shadows are reserved for layers that float: popovers and menus, dialogs, toasts and dragged cards. Dark mode replaces most shadows with a stronger border, because shadows vanish on dark grounds.
+Depth is light, not shadow. In the dark theme, floating surfaces carry a 1px soft-purple ring and a long purple glow beneath; the sign-in panel uses the strongest version. In the light theme the same surfaces get a hairline and a soft ink shadow.
 
 ### Shadow Vocabulary
+- **Pop** (dark: `0 0 0 1px rgba(180,156,246,.16), 0 22px 48px -18px rgba(0,0,0,.75), 0 26px 70px -34px rgba(108,49,221,.5)`): popovers, menus, the command palette.
+- **Panel** (dark: `0 0 0 1px rgba(108,49,221,.38), 0 30px 80px -30px rgba(108,49,221,.6), 0 18px 40px -20px rgba(0,0,0,.7)`): the sign-in panel and the task drawer.
+- **Drag** (dark: `0 0 0 1px rgba(180,156,246,.3), 0 22px 44px -14px rgba(0,0,0,.8)`): a card being dragged.
 
-- **Hairline lift** (`0 1px 2px rgba(28,25,20,0.05)`): buttons with a border and the active navigation row.
-- **Card ring** (`0 1px 2px rgba(28,25,20,0.04), 0 0 0 1px hairline`): resting cards on the board.
-- **Pop** (`0 12px 32px -8px rgba(28,25,20,0.16), 0 2px 6px -2px rgba(28,25,20,0.06), 0 0 0 1px hairline`): menus, popovers and dialogs.
-- **Drag** (`0 16px 36px -10px rgba(28,25,20,0.28), 0 0 0 1px hairline-strong`): an item being dragged.
+### The Sky
+The background is three static layers painted with theme tokens, so one set of SVGs serves both themes: a night-to-abyss gradient with nebula washes, a star field (two tiles at 720px and 1130px, masked), and a graticule of declination circles and meridians around a pole above the top-right corner. `.sky` is the full chart (sign-in); `.sky-quiet` dims stars to 32% and the graticule to 45% behind working screens; `.sky-sealed` is flat night for dense content. In the light theme stars are ink dots and the graticule is tenue ink. The sky is hidden in forced-colours mode.
 
 ### Named Rules
-
-**The Paper-On-Paper Rule.** If a surface does not float above the page, it gets a tone or a hairline, not a shadow.
+**The Quiet Sky Rule.** Stars never sit behind dense text; tables, boards and editors work on flat night.
 
 ## Shapes
 
-Gently rounded and consistent: 4px for small marks (code, keys, checkboxes), 6px for controls and rows, 8px for fields and wells, 10px for panels and menus, 12px for dialogs, fully round only for avatars and dots. Borders are always 1px hairlines; a strong hairline outlines inputs and secondary buttons. Emphasis is a full border or a tint, never a bar down one side.
+Gently rounded controls (6px), menus and inputs (8px), large panels (14px), pills only for status and counts.
 
 ## Components
 
 ### Buttons
+- **Primary:** Nebula Purple fill, Star text, 6px radius, a faint inner ring; hover Purple Hover (#7b44ea).
+- **Ghost / secondary:** transparent with a hairline border, Star text.
+- **Focus:** a 2px Soft Purple outline (Nebula Purple in light) with 2px offset.
 
-- **Shape:** gently rounded (6px), 30px tall (26px small), 12.5px medium label, 6px gap to a 14–16px icon.
-- **Primary:** Ink Indigo fill with white label and a faint inner bottom edge; one per view.
-- **Secondary:** Clean Sheet with a strong hairline and hairline lift.
-- **Ghost:** no fill; Pencil text that darkens on hover over a Pressed Paper fill.
-- **States:** 140ms transitions on background, border and colour; a 0.97 press scale; disabled at 45% opacity with no pointer events. Icon-only buttons are 30px squares with a tooltip and an accessible label.
-
-### Inputs / Fields
-
-- **Style:** Clean Sheet, strong hairline, 6px corners, 30px tall, 10px inside padding, placeholder in Faded Pencil.
-- **Focus:** the border turns Ink Indigo with a 3px soft indigo ring.
-- **Error / Disabled:** errors in Stamp Red below the field; disabled fields drop to Pressed Paper with tertiary text.
+### Labels and figures
+- Mono uppercase labels sit above Jersey 15 figures; the pair is the system's way to show a metric without a card.
 
 ### Navigation
-
-- **Style:** 30px rows, a 9px gap between icon and label, Pencil text, icons in Ghost Pencil.
-- **Hover:** Folded Paper fill, text and icon darken.
-- **Active:** a Clean Sheet tile with hairline lift and medium weight, so the current place reads as a sheet laid on the rail. Dark mode uses a tonal fill instead of the ring.
-- **Mobile:** below 640px a fixed bottom bar with icon and label buttons replaces the rail.
-
-### Menus and Popovers
-
-- **Style:** Clean Sheet, 10px corners, Pop shadow, 4px inner padding, entering with a 160ms scale and fade.
-- **Items:** 30px rows; hover and keyboard focus share the Pressed Paper fill; the chosen value shows an indigo check.
-
-### Panels and Dialogs
-
-- **Panels:** Clean Sheet, hairline border, 10px corners, a 13.5px semibold heading row. Never nested.
-- **Dialogs:** native modal dialogs, 12px corners, Pop shadow, a dimmed warm overlay; Escape and the backdrop close them, focus lands on the safe action.
-
-### Explorer tree (signature)
-
-The notes explorer is the navigation rail's language applied to content: 28px rows indented 14px per level, a rotating chevron (160ms), folder and file icons in Ghost Pencil, the open note as a Clean Sheet tile, actions revealed on hover or focus.
+- Sidebar on Night with Fira Sans 500 items; the active item is a Night Hover tile with Star text; group headings are labels.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** use the accent token for every indigo use, never the hex.
-- **Do** separate panes with 1px hairlines and surfaces with tone.
-- **Do** keep readable text at Faded Pencil or darker, placeholders included.
-- **Do** start every view's content on the shared 24px gutter.
-- **Do** cover hover, focus, disabled, loading, empty and error for every control and view.
-- **Do** keep long-form reading at 15px with a 36rem measure (about 68 characters).
+- **Do** use `--action` for the primary fill and `--accent` for text, icons and focus; never hard-code the hex.
+- **Do** keep readable text at Mute (#a39cc0) or brighter in the dark theme and Print Mute (#5d5680) or darker in the light theme.
+- **Do** start every view on the 28px gutter.
+- **Do** keep motion short (120, 200, 320ms) with an exponential ease-out, and opt into spatial motion inside `prefers-reduced-motion: no-preference`.
 
 ### Don't:
-
-- **Don't** add a second accent hue; semantic colours only mark state.
-- **Don't** put shadows on surfaces that do not float.
-- **Don't** nest cards or wrap whole pages in cards.
-- **Don't** use a coloured bar down one side of a box for emphasis.
-- **Don't** exceed 23px type in the product UI.
-- **Don't** use Ghost Pencil for text.
+- **Don't** fill sections with purple or turquoise.
+- **Don't** put stars behind tables, boards or editors.
+- **Don't** add eyebrows or kickers above headings.
+- **Don't** invent testimonials, client logos or results.

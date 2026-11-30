@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { Member, Task, Team } from '@daybook/domain';
-import { ROLE_LABELS, ROLES } from '@daybook/domain';
+import { ROLES } from '@daybook/domain';
+import { translate } from '@/modules/core/i18n/i18n';
+import { roleName } from '@/modules/core/i18n/vocab-names';
 import { Avatar } from '../../core/components/Avatar';
 import { ConfirmDialog } from '../../core/components/ConfirmDialog';
 import { Icon } from '../../core/components/Icon';
@@ -22,13 +24,13 @@ function RoleSelect({ member, disabled }: { member: Member; disabled: boolean })
     <select
       className="select"
       value={member.role}
-      onChange={event => changeRole.mutate(event.target.value as Member['role'], { onError: () => showToast('Could not change the role', 'error') })}
-      aria-label={`Role of ${member.name}`}
+      onChange={event => changeRole.mutate(event.target.value as Member['role'], { onError: () => showToast(translate('members.roleFailed'), 'error') })}
+      aria-label={translate('members.roleOf', { name: member.name })}
       disabled={disabled || changeRole.isPending}
     >
       {ROLES.map(role => (
         <option key={role} value={role}>
-          {ROLE_LABELS[role]}
+          {roleName(role)}
         </option>
       ))}
     </select>
@@ -42,8 +44,8 @@ function RemoveMember({ member }: { member: Member }) {
   function confirm() {
     setConfirming(false);
     remove.mutate(member.id, {
-      onSuccess: () => showToast(`${member.name} was removed`, 'success'),
-      onError: error => showToast(error instanceof ApiError && error.status < 500 ? error.message : 'Could not remove the member', 'error'),
+      onSuccess: () => showToast(translate('members.removed', { name: member.name }), 'success'),
+      onError: error => showToast(error instanceof ApiError && error.status < 500 ? error.message : translate('members.removeFailed'), 'error'),
     });
   }
 
@@ -52,8 +54,8 @@ function RemoveMember({ member }: { member: Member }) {
       <button
         className="ibtn ibtn-sm"
         type="button"
-        aria-label={`Remove ${member.name}`}
-        data-tip="Remove from workspace"
+        aria-label={translate('members.remove', { name: member.name })}
+        data-tip={translate('members.removeTip')}
         onClick={() => setConfirming(true)}
         disabled={remove.isPending}
       >
@@ -61,9 +63,9 @@ function RemoveMember({ member }: { member: Member }) {
       </button>
       <ConfirmDialog
         open={confirming}
-        title="Remove member"
-        message={`${member.name} loses access to this workspace. Their tasks become unassigned and they leave every team.`}
-        confirmLabel="Remove"
+        title={translate('members.removeTitle')}
+        message={translate('members.removeMessage', { name: member.name })}
+        confirmLabel={translate('members.removeConfirm')}
         onConfirm={confirm}
         onClose={() => setConfirming(false)}
       />
@@ -85,7 +87,7 @@ function MemberRow({ member, teams, openTasks, isMe, canManage }: RowProps) {
               {isMe && (
                 <span className="faint" style={{ fontWeight: 400 }}>
                   {' '}
-                  (you)
+                  {translate('members.you')}
                 </span>
               )}
             </b>
@@ -113,10 +115,10 @@ export function MembersTable({ members, tasks, teams, meId }: { members: Member[
       <table className="perm-t members-t">
         <thead>
           <tr>
-            <th style={{ width: '38%' }}>Member</th>
-            <th style={{ width: 140 }}>Role</th>
-            <th>Teams</th>
-            <th style={{ width: 80 }}>Open tasks</th>
+            <th style={{ width: '38%' }}>{translate('members.columnMember')}</th>
+            <th style={{ width: 140 }}>{translate('members.columnRole')}</th>
+            <th>{translate('members.columnTeams')}</th>
+            <th style={{ width: 96 }}>{translate('members.columnOpen')}</th>
             <th style={{ width: 56 }} />
           </tr>
         </thead>

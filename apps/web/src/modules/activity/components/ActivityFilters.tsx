@@ -1,39 +1,36 @@
-import type { Member } from '@daybook/domain';
+import type { ActivityKind, Member } from '@daybook/domain';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
+import type { ActivityFilter } from '../services/queries';
 
-export type ActivityFilter = 'all' | 'status' | 'comments';
-
-const FILTERS: Array<[ActivityFilter, string]> = [
-  ['all', 'All'],
-  ['status', 'Status changes'],
-  ['comments', 'Comments'],
+const KINDS: Array<[ActivityKind, MessageKey]> = [
+  ['all', 'activity.filterAll'],
+  ['status', 'activity.filterStatus'],
+  ['comments', 'activity.filterComments'],
 ];
 
 interface Props {
   filter: ActivityFilter;
-  who: string;
   members: Member[];
-  onFilter: (filter: ActivityFilter) => void;
-  onWho: (who: string) => void;
+  onChange: (filter: ActivityFilter) => void;
 }
 
-export function ActivityFilters({ filter, who, members, onFilter, onWho }: Props) {
+export function ActivityFilters({ filter, members, onChange }: Props) {
   return (
-    <div className="row" style={{ gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
-      <div className="seg">
-        {FILTERS.map(([key, label]) => (
-          <button key={key} type="button" className={filter === key ? 'on' : ''} onClick={() => onFilter(key)}>
-            {label}
+    <div className="feed-filters">
+      <div className="seg" role="group" aria-label={translate('activity.filterKind')}>
+        {KINDS.map(([kind, label]) => (
+          <button key={kind} type="button" className={filter.kind === kind ? 'on' : ''} aria-pressed={filter.kind === kind} onClick={() => onChange({ ...filter, kind })}>
+            {translate(label)}
           </button>
         ))}
       </div>
       <select
-        className="select"
-        style={{ height: 26, width: 'auto', fontSize: 12 }}
-        aria-label="Filter by person"
-        value={who}
-        onChange={event => onWho(event.target.value)}
+        className="select feed-person"
+        aria-label={translate('activity.filterPerson')}
+        value={filter.actorId ?? ''}
+        onChange={event => onChange({ ...filter, actorId: event.target.value || null })}
       >
-        <option value="all">Everyone</option>
+        <option value="">{translate('activity.everyone')}</option>
         {members.map(member => (
           <option key={member.id} value={member.id}>
             {member.name}

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Member, NoteSummary, Task, Team } from '@daybook/domain';
 import { apiFetch, queryKeys } from '../../core/services/api-client';
 import { useTaskUi } from '../../tasks/states/task-ui-store';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
 export interface SearchItem {
   id: string;
@@ -24,23 +25,23 @@ interface SearchResult {
 const MIN_QUERY = 2;
 const DEBOUNCE_MS = 200;
 
-const PAGES: Array<[label: string, path: string, icon: string]> = [
-  ['Home', '/', 'house'],
-  ['Tasks', '/tasks', 'list-checks'],
-  ['Board', '/board', 'square-kanban'],
-  ['Table', '/table', 'table-2'],
-  ['Calendar', '/calendar', 'calendar'],
-  ['Notes', '/notes', 'notebook-pen'],
-  ['Members', '/members', 'users'],
-  ['Activity', '/activity', 'activity'],
-  ['Notifications', '/notifications', 'bell'],
-  ['Settings · Workspace', '/settings?section=workspace', 'building-2'],
-  ['Settings · Appearance', '/settings?section=appearance', 'palette'],
-  ['Settings · Members', '/settings?section=members', 'users'],
-  ['Settings · Teams', '/settings?section=teams', 'users-round'],
-  ['Settings · Permissions', '/settings?section=permissions', 'shield'],
-  ['Settings · Profile', '/settings?section=profile', 'user'],
-  ['Settings · Keyboard shortcuts', '/settings?section=shortcuts', 'keyboard'],
+const PAGES: Array<[labelKeys: MessageKey[], path: string, icon: string]> = [
+  [['nav.home'], '/', 'house'],
+  [['nav.tasks'], '/tasks', 'list-checks'],
+  [['nav.board'], '/board', 'square-kanban'],
+  [['nav.table'], '/table', 'table-2'],
+  [['nav.calendar'], '/calendar', 'calendar'],
+  [['nav.notes'], '/notes', 'notebook-pen'],
+  [['nav.members'], '/members', 'users'],
+  [['nav.activity'], '/activity', 'activity'],
+  [['nav.notifications'], '/notifications', 'bell'],
+  [['nav.settings', 'settingsNav.workspace'], '/settings?section=workspace', 'building-2'],
+  [['nav.settings', 'settingsNav.appearance'], '/settings?section=appearance', 'palette'],
+  [['nav.settings', 'settingsNav.members'], '/settings?section=members', 'users'],
+  [['nav.settings', 'settingsNav.teams'], '/settings?section=teams', 'users-round'],
+  [['nav.settings', 'settingsNav.permissions'], '/settings?section=permissions', 'shield'],
+  [['nav.settings', 'settingsNav.profile'], '/settings?section=profile', 'user'],
+  [['nav.settings', 'settingsNav.shortcuts'], '/settings?section=shortcuts', 'keyboard'],
 ];
 
 function useDebounced(value: string): string {
@@ -58,8 +59,14 @@ function useStaticItems(query: string): SearchItem[] {
   const navigate = useNavigate();
   const openComposer = useTaskUi(state => state.openComposer);
   const term = query.trim().toLowerCase();
-  const create: SearchItem = { id: 'create-task', group: 'Actions', label: 'Create task', icon: 'plus', run: () => openComposer() };
-  const pages = PAGES.map(([label, path, icon]): SearchItem => ({ id: path, group: 'Pages', label, icon, run: () => navigate(path) }));
+  const create: SearchItem = { id: 'create-task', group: translate('palette.actions'), label: translate('tasks.createTask'), icon: 'plus', run: () => openComposer() };
+  const pages = PAGES.map(([labelKeys, path, icon]): SearchItem => ({
+    id: path,
+    group: translate('palette.pages'),
+    label: labelKeys.map(key => translate(key)).join(' · '),
+    icon,
+    run: () => navigate(path),
+  }));
   return [create, ...pages].filter(item => !term || item.label.toLowerCase().includes(term));
 }
 
@@ -77,10 +84,10 @@ function useRemoteItems(query: string): SearchItem[] {
   if (!enabled || !data) return [];
 
   return [
-    ...data.tasks.map(task => ({ id: task.id, group: 'Tasks', label: task.title, sub: task.key, icon: 'circle-check', run: () => openTask(task.id) })),
+    ...data.tasks.map(task => ({ id: task.id, group: translate('nav.tasks'), label: task.title, sub: task.key, icon: 'circle-check', run: () => openTask(task.id) })),
     ...data.members.map(member => ({
       id: member.id,
-      group: 'Members',
+      group: translate('nav.members'),
       label: member.name,
       sub: member.email,
       icon: 'user',
@@ -88,12 +95,12 @@ function useRemoteItems(query: string): SearchItem[] {
     })),
     ...data.teams.map(team => ({
       id: team.id,
-      group: 'Teams',
+      group: translate('nav.teams'),
       label: team.name,
       icon: team.icon,
       run: () => navigate(`/settings?section=teams&team=${team.id}`),
     })),
-    ...data.notes.map(note => ({ id: note.id, group: 'Notes', label: note.title, icon: 'file-text', run: () => navigate(`/notes?note=${note.id}`) })),
+    ...data.notes.map(note => ({ id: note.id, group: translate('nav.notes'), label: note.title, icon: 'file-text', run: () => navigate(`/notes?note=${note.id}`) })),
   ];
 }
 

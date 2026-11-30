@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Folder } from '@daybook/domain';
 import { OptionMenu } from '../../core/components/OptionMenu';
 import { Icon } from '../../core/components/Icon';
+import { translate } from '@/modules/core/i18n/i18n';
 import { pathLabel } from '../lib/folder-tree';
 
 export const ROOT = '';
@@ -16,7 +17,7 @@ interface Props {
   children: ReactNode;
 }
 
-export function folderOptions(folders: Folder[], exclude?: Set<string>, rootLabel = 'No folder') {
+export function folderOptions(folders: Folder[], exclude?: Set<string>, rootLabel = translate('notesUi.noFolder')) {
   return [
     { value: ROOT, label: rootLabel, icon: <Icon name="inbox" size={14} /> },
     ...folders

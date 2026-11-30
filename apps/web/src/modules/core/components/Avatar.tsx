@@ -1,5 +1,6 @@
 import type { Member } from '@daybook/domain';
 import { Icon } from './Icon';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface AvatarProps {
   member: Member | null | undefined;
@@ -18,7 +19,7 @@ function initials(name: string): string {
 export function Avatar({ member, className = '', tip = true }: AvatarProps) {
   if (!member) {
     return (
-      <span className={`av empty ${className}`.trim()} data-tip={tip ? 'Unassigned' : undefined}>
+      <span className={`av empty ${className}`.trim()} data-tip={tip ? translate('tasks.unassigned') : undefined}>
         <Icon name="user" size={11} />
       </span>
     );

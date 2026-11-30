@@ -5,6 +5,7 @@ import { ApiError, setTokenSource } from '../modules/core/services/api-client';
 import { useSessionRecovery } from '../modules/auth/hooks/use-session-recovery';
 
 const MAX_RETRIES = 2;
+const LIVE_CACHE_MS = 30_000;
 
 function shouldRetry(failureCount: number, error: Error): boolean {
   if (error instanceof ApiError && error.status < 500) return false;
@@ -20,7 +21,7 @@ export function Providers({ children }: { children: ReactNode }) {
       new QueryClient({
         queryCache: new QueryCache({ onError: recover }),
         mutationCache: new MutationCache({ onError: recover }),
-        defaultOptions: { queries: { retry: shouldRetry } },
+        defaultOptions: { queries: { retry: shouldRetry, staleTime: LIVE_CACHE_MS } },
       }),
   );
 

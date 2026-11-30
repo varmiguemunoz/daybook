@@ -44,7 +44,7 @@ export const taskTools = [
   defineTool({
     name: 'get_task',
     title: 'Get task',
-    description: 'Read one task with every field, including its HTML description and subtasks.',
+    description: 'Read one task with every field, including its Markdown description and subtasks.',
     access: 'read',
     input: scoped({ task: taskRef }),
     run: async (call, args) => {
@@ -57,7 +57,7 @@ export const taskTools = [
   defineTool({
     name: 'create_task',
     title: 'Create task',
-    description: 'Create a task. assigneeId is a member id from list_members. description takes simple HTML (<p>, <ul>, <li>, <strong>). Dates are YYYY-MM-DD.',
+    description: 'Create a task. assigneeId is a member id from list_members. description is Markdown. Dates are YYYY-MM-DD.',
     access: 'write',
     input: scoped(createTaskInputSchema.shape),
     run: async (call, args) => {

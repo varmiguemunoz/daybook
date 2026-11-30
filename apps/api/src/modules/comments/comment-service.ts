@@ -1,13 +1,30 @@
 import { randomUUID } from 'node:crypto';
 import { can, commentSchema, type Comment, type CreateCommentInput, type Member } from '@daybook/domain';
 import type { Repositories } from '../../ports/repositories';
-import { forbidden, notFound } from '../../http/errors';
+import { badRequest, forbidden, notFound } from '../../http/errors';
 import { recordActivity } from '../activity/activity-service';
 import { notify } from '../notifications/notification-service';
 import { emit } from '../../shared/events/bus';
 
+function withDefaults(comment: Comment): Comment {
+  return { ...comment, parentId: comment.parentId ?? null, deletedAt: comment.deletedAt ?? null };
+}
+
+// A deleted comment that still has replies keeps its place in the thread, without its text.
+function redacted(comment: Comment): Comment {
+  return comment.deletedAt ? { ...comment, body: '', reactions: {} } : comment;
+}
+
 export async function listComments(repositories: Repositories, workspaceId: string, taskId: string): Promise<Comment[]> {
-  return repositories.comments.listByTask(workspaceId, taskId);
+  const comments = await repositories.comments.listByTask(workspaceId, taskId);
+  return comments.map(withDefaults).map(redacted);
+}
+
+async function assertReplyTarget(repositories: Repositories, workspaceId: string, taskId: string, parentId: string): Promise<void> {
+  const parent = await repositories.comments.findById(workspaceId, parentId);
+  if (!parent || parent.taskId !== taskId) throw notFound('Comment');
+  if (parent.parentId) throw badRequest('Replies can only answer a top-level comment');
+  if (parent.deletedAt) throw badRequest('That comment was deleted');
 }
 
 async function notifyAssignee(
@@ -45,9 +62,11 @@ export async function createComment(
 ): Promise<Comment> {
   const task = await repositories.tasks.findById(workspaceId, taskId);
   if (!task) throw notFound('Task');
+  if (input.parentId) await assertReplyTarget(repositories, workspaceId, taskId, input.parentId);
 
   const comment = commentSchema.parse({
     ...input,
+    parentId: input.parentId ?? null,
     id: `c_${randomUUID()}`,
     workspaceId,
     taskId,
@@ -80,16 +99,42 @@ async function getComment(repositories: Repositories, workspaceId: string, id: s
 export async function updateComment(repositories: Repositories, workspaceId: string, id: string, actor: Member, body: string): Promise<Comment> {
   const comment = await getComment(repositories, workspaceId, id);
   if (comment.authorId !== actor.id) throw forbidden('edit comments written by someone else');
+  if (comment.deletedAt) throw badRequest('That comment was deleted');
   const updated = await repositories.comments.update(workspaceId, id, { body, editedAt: Date.now() });
   if (!updated) throw notFound('Comment');
-  return updated;
+  const edited = withDefaults(updated);
+  emit(workspaceId, { type: 'comment.updated', payload: edited });
+  return edited;
+}
+
+async function hasReplies(repositories: Repositories, workspaceId: string, comment: Comment): Promise<boolean> {
+  if (comment.parentId) return false;
+  const thread = await repositories.comments.listByTask(workspaceId, comment.taskId);
+  return thread.some(entry => entry.parentId === comment.id);
+}
+
+// When the last reply under a deleted comment goes, the empty placeholder goes with it.
+async function removeEmptyTombstone(repositories: Repositories, workspaceId: string, reply: Comment): Promise<void> {
+  if (!reply.parentId) return;
+  const parent = await repositories.comments.findById(workspaceId, reply.parentId);
+  if (!parent?.deletedAt || (await hasReplies(repositories, workspaceId, parent))) return;
+  await repositories.comments.remove(workspaceId, parent.id);
+  emit(workspaceId, { type: 'comment.deleted', payload: { id: parent.id, taskId: parent.taskId } });
 }
 
 export async function deleteComment(repositories: Repositories, workspaceId: string, id: string, actor: Member): Promise<void> {
   const comment = await getComment(repositories, workspaceId, id);
   if (comment.authorId !== actor.id && !can(actor.role, 'workspace:manage')) throw forbidden('delete comments written by someone else');
+  if (await hasReplies(repositories, workspaceId, comment)) {
+    const tombstone = await repositories.comments.update(workspaceId, id, { deletedAt: Date.now() });
+    if (!tombstone) throw notFound('Comment');
+    emit(workspaceId, { type: 'comment.updated', payload: redacted(withDefaults(tombstone)) });
+    return;
+  }
   const removed = await repositories.comments.remove(workspaceId, id);
   if (!removed) throw notFound('Comment');
+  emit(workspaceId, { type: 'comment.deleted', payload: { id, taskId: comment.taskId } });
+  await removeEmptyTombstone(repositories, workspaceId, comment);
 }
 
 export async function toggleReaction(repositories: Repositories, workspaceId: string, commentId: string, memberId: string, emoji: string): Promise<Comment> {
@@ -101,5 +146,7 @@ export async function toggleReaction(repositories: Repositories, workspaceId: st
   else reactions.set(emoji, next);
   const updated = await repositories.comments.update(workspaceId, commentId, { reactions: Object.fromEntries(reactions) });
   if (!updated) throw notFound('Comment');
-  return updated;
+  const reacted = withDefaults(updated);
+  emit(workspaceId, { type: 'comment.updated', payload: reacted });
+  return reacted;
 }

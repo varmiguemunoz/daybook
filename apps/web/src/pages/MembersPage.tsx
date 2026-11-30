@@ -5,6 +5,7 @@ import { useMembers } from '../modules/members/services/queries';
 import { MembersHeader, type MembersTab } from '../modules/members/components/MembersHeader';
 import { MembersSection } from '../modules/members/components/MembersSection';
 import { PermissionsTable } from '../modules/members/components/PermissionsTable';
+import { translate } from '@/modules/core/i18n/i18n';
 import { TeamsManager } from '../modules/teams/components/TeamsManager';
 
 export function MembersPage() {
@@ -18,7 +19,7 @@ export function MembersPage() {
       <MembersHeader
         tab={tab}
         onTab={setTab}
-        workspace={organization?.name ?? 'this workspace'}
+        workspace={organization?.name ?? translate('members.thisWorkspace')}
         total={members.length}
         pending={organization?.pendingInvitationsCount ?? 0}
       />

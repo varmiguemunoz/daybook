@@ -1,37 +1,74 @@
 import { useState } from 'react';
-import type { Activity } from '@daybook/domain';
-import { Skeleton } from '../modules/core/components/Skeleton';
-import { useActivity } from '../modules/activity/services/queries';
-import { useMembers } from '../modules/members/services/queries';
-import { useTasks } from '../modules/tasks/services/queries';
-import { ActivityFilters, type ActivityFilter } from '../modules/activity/components/ActivityFilters';
-import { ActivityFeedBody } from '../modules/activity/components/ActivityFeedBody';
+import { announce } from '@/modules/core/components/Announcer';
+import { EmptyState } from '@/modules/core/components/EmptyState';
+import { PageHeader } from '@/modules/core/components/PageHeader';
+import { ErrorState, ViewSkeleton } from '@/modules/core/components/ViewState';
+import { translate } from '@/modules/core/i18n/i18n';
+import { ActivityFeedBody } from '@/modules/activity/components/ActivityFeedBody';
+import { ActivityFilters } from '@/modules/activity/components/ActivityFilters';
+import { LoadMore } from '@/modules/activity/components/LoadMore';
+import { useActivityFeed, type ActivityFilter } from '@/modules/activity/services/queries';
+import { useMembers } from '@/modules/members/services/queries';
+import { useTasks } from '@/modules/tasks/services/queries';
+import { useBootstrap } from '@/modules/workspace/services/queries';
 
-function matches(entry: Activity, filter: ActivityFilter): boolean {
-  if (filter === 'all') return true;
-  if (filter === 'comments') return entry.verb.includes('comment');
-  if (filter === 'status') return /moved|completed|reopened/.test(entry.verb);
-  return entry.verb.includes('project') || entry.projectId !== null;
+const ALL: ActivityFilter = { kind: 'all', actorId: null };
+
+function EmptyFeed({ filtered }: { filtered: boolean }) {
+  return filtered ? (
+    <EmptyState icon="filter-x" title={translate('activity.emptyFilteredTitle')} text={translate('activity.emptyFilteredText')} />
+  ) : (
+    <EmptyState icon="activity" title={translate('activity.emptyTitle')} text={translate('activity.emptyText')} />
+  );
+}
+
+function MoreSkeleton() {
+  return (
+    <div className="feed-skel" aria-hidden="true">
+      {[70, 55, 62].map(width => (
+        <div key={width} className="feed-skel-row">
+          <span className="skel skel-circle" />
+          <span className="skel skel-line" style={{ width: `${width}%` }} />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export function ActivityPage() {
-  const { data: activity = [], isLoading } = useActivity(100);
+  const [filter, setFilter] = useState<ActivityFilter>(ALL);
+  const feed = useActivityFeed(filter);
   const { data: members = [] } = useMembers();
   const { data: tasks = [] } = useTasks();
-  const [filter, setFilter] = useState<ActivityFilter>('all');
-  const [who, setWho] = useState('all');
-  const visible = activity.filter(entry => matches(entry, filter) && (who === 'all' || entry.actorId === who));
+  const { data: bootstrap } = useBootstrap();
+  const activity = feed.data?.pages.flatMap(page => page.items) ?? [];
+  const filtered = filter.kind !== 'all' || filter.actorId !== null;
+
+  function loadMore() {
+    if (!feed.hasNextPage || feed.isFetchingNextPage) return;
+    feed.fetchNextPage({ cancelRefetch: false }).then(result => {
+      const count = result.data?.pages.at(-1)?.items.length ?? 0;
+      if (count) announce(translate('activity.loaded', { count }));
+    });
+  }
 
   return (
-    <div className="page" style={{ maxWidth: 820 }}>
-      <div className="ph">
-        <div>
-          <h1>Activity</h1>
-          <p>Everything that&apos;s changed across the workspace.</p>
+    <div className="page feed-page">
+      <PageHeader title={translate('activity.title')} subtitle={translate('activity.subtitle')} />
+      <ActivityFilters filter={filter} members={members} onChange={setFilter} />
+      {feed.isPending && <ViewSkeleton variant="feed" />}
+      {feed.isError && <ErrorState />}
+      {feed.isSuccess && activity.length === 0 && <EmptyFeed filtered={filtered} />}
+      {activity.length > 0 && (
+        <div className={feed.isPlaceholderData ? 'feed-stale' : undefined} aria-busy={feed.isFetchingNextPage || feed.isPlaceholderData}>
+          <p className="feed-keys" aria-hidden="true">
+            {translate('activity.keysHint')}
+          </p>
+          <ActivityFeedBody activity={activity} members={members} tasks={tasks} meId={bootstrap?.me.id} />
+          {feed.isFetchingNextPage && <MoreSkeleton />}
+          <LoadMore hasMore={feed.hasNextPage} loading={feed.isFetchingNextPage} onLoad={loadMore} />
         </div>
-      </div>
-      <ActivityFilters filter={filter} who={who} members={members} onFilter={setFilter} onWho={setWho} />
-      {isLoading ? <Skeleton lines={8} /> : <ActivityFeedBody activity={visible} members={members} tasks={tasks} />}
+      )}
     </div>
   );
 }

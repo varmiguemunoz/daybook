@@ -4,6 +4,6 @@ import { Brand } from '../modules/core/components/Brand';
 
 describe('Brand', () => {
   it('renders the product name for assistive tech', () => {
-    expect(renderToStaticMarkup(<Brand />)).toContain('Daybook');
+    expect(renderToStaticMarkup(<Brand />)).toContain('Sprintos');
   });
 });

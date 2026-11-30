@@ -1,14 +1,27 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CreateTeamInput, Team, UpdateTeamInput } from '@daybook/domain';
 import { queryKeys, apiFetch } from '../../core/services/api-client';
+import { removeById, upsertById } from '@/modules/core/services/cache-updates';
 
 export function useTeams() {
   return useQuery({ queryKey: queryKeys.teams, queryFn: () => apiFetch<Team[]>('/api/teams') });
 }
 
+function isTeam(result: unknown): result is Team {
+  return Boolean(result && typeof result === 'object' && 'id' in result && 'name' in result);
+}
+
+/** Writes the team the server returns; a delete removes it by id. */
 function useTeamMutation<Variables>(mutationFn: (variables: Variables) => Promise<unknown>) {
   const client = useQueryClient();
-  return useMutation({ mutationFn, onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.teams }) });
+  return useMutation({
+    mutationFn,
+    onSuccess: (result, variables) => {
+      if (isTeam(result)) return client.setQueryData<Team[]>(queryKeys.teams, list => upsertById(list, result));
+      if (typeof variables === 'string') return client.setQueryData<Team[]>(queryKeys.teams, list => removeById(list, variables));
+      return client.invalidateQueries({ queryKey: queryKeys.teams });
+    },
+  });
 }
 
 export function useCreateTeam() {

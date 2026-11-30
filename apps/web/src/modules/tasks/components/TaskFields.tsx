@@ -3,7 +3,8 @@ import type { MenuOption } from '../../core/components/OptionMenu';
 import { DatePicker } from '../../core/components/DatePicker';
 import { UNASSIGNED } from '../../views/lib/view-model';
 import type { TaskDraft } from '../hooks/use-task-draft';
-import { PRIORITY_OPTIONS, STATUS_OPTIONS, assigneeOptions } from './task-options';
+import { assigneeOptions, priorityOptions, statusOptions } from './task-options';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   draft: TaskDraft;
@@ -42,32 +43,32 @@ export function TaskFields({ draft, members, onChange, autoFocus }: Props) {
     <>
       <div className="field">
         <label className="label" htmlFor="task-title">
-          Title
+          {translate('tasks.fieldTitle')}
         </label>
         <input
           id="task-title"
           className="input"
           value={draft.title}
           onChange={event => onChange('title', event.target.value)}
-          placeholder="What needs to be done?"
+          placeholder={translate('tasks.titlePlaceholder')}
           maxLength={200}
           autoFocus={autoFocus}
         />
       </div>
       <div className="row" style={{ gap: 10 }}>
-        <SelectField id="task-status" label="Status" value={draft.status} options={STATUS_OPTIONS} onChange={value => onChange('status', value)} />
-        <SelectField id="task-priority" label="Priority" value={draft.priority} options={PRIORITY_OPTIONS} onChange={value => onChange('priority', value)} />
+        <SelectField id="task-status" label={translate('group.status')} value={draft.status} options={statusOptions()} onChange={value => onChange('status', value)} />
+        <SelectField id="task-priority" label={translate('group.priority')} value={draft.priority} options={priorityOptions()} onChange={value => onChange('priority', value)} />
       </div>
       <div className="row" style={{ gap: 10, alignItems: 'flex-end' }}>
         <SelectField
           id="task-assignee"
-          label="Assignee"
+          label={translate('group.assignee')}
           value={draft.assigneeId ?? UNASSIGNED}
           options={assigneeOptions(members)}
           onChange={value => onChange('assigneeId', value === UNASSIGNED ? null : value)}
         />
         <div className="field" style={{ flex: 1 }}>
-          <span className="label">Due date</span>
+          <span className="label">{translate('tasks.dueDate')}</span>
           <DatePicker value={draft.dueDate} onChange={value => onChange('dueDate', value)} className="btn btn-secondary" />
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { IconPicker } from '../../core/components/IconPicker';
+import { translate } from '@/modules/core/i18n/i18n';
 
 export interface TeamDraft {
   name: string;
@@ -13,12 +14,12 @@ function TeamLook({ draft, onChange }: { draft: TeamDraft; onChange: (draft: Tea
   return (
     <div className="row" style={{ gap: 12, alignItems: 'flex-start' }}>
       <div className="field grow">
-        <span className="label">Icon</span>
+        <span className="label">{translate('teams.icon')}</span>
         <IconPicker value={draft.icon} onChange={icon => onChange({ ...draft, icon })} />
       </div>
       <div className="field">
         <label className="label" htmlFor="team-color">
-          Color
+          {translate('teams.color')}
         </label>
         <input
           id="team-color"
@@ -38,7 +39,7 @@ export function TeamFields({ draft, onChange }: { draft: TeamDraft; onChange: (d
     <>
       <div className="field">
         <label className="label" htmlFor="team-name">
-          Name
+          {translate('teams.name')}
         </label>
         <input
           id="team-name"
@@ -51,7 +52,7 @@ export function TeamFields({ draft, onChange }: { draft: TeamDraft; onChange: (d
       </div>
       <div className="field">
         <label className="label" htmlFor="team-description">
-          Description
+          {translate('teams.description')}
         </label>
         <textarea
           id="team-description"

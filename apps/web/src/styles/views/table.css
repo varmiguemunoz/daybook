@@ -2,9 +2,11 @@
    TABLE
    ============================================================ */
 .tbl-wrap {
+  background: var(--bg);
   overflow: auto;
   flex: 1;
   min-height: 0;
+  padding-bottom: 96px;
 }
 table.tbl {
   border-collapse: separate;
@@ -17,12 +19,15 @@ table.tbl {
   position: sticky;
   top: 0;
   z-index: 3;
-  background: var(--surface);
+  background: var(--bg);
   height: 34px;
   text-align: left;
-  font-weight: 500;
-  color: var(--text-2);
-  font-size: var(--fs-xs);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--text-3);
   border-bottom: 1px solid var(--border);
   border-right: 1px solid var(--divider);
   padding: 0 10px;

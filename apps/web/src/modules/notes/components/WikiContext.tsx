@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
+import { translate } from '@/modules/core/i18n/i18n';
 import { WIKI_PREFIX } from '../lib/remark-wikilinks';
 
 export interface WikiResolver {
@@ -29,7 +30,7 @@ export function MarkdownAnchor({ href, title, children }: AnchorProps) {
     <a
       href={href}
       className={`wikilink ${found ? '' : 'missing'}`.trim()}
-      title={found ? `Open “${name}”` : `No note named “${name}” yet. Click to create it.`}
+      title={translate(found ? 'notesUi.openNote' : 'notesUi.createFromLink', { name })}
       onClick={event => {
         event.preventDefault();
         wiki.open(name);

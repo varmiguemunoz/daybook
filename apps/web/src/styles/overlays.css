@@ -45,8 +45,8 @@ dialog.drawer-wrap::backdrop {
 .modal {
   width: 100%;
   max-width: 560px;
-  background: var(--surface);
-  border-radius: 12px;
+  background: var(--surface-2);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-pop);
   display: flex;
   flex-direction: column;
@@ -65,7 +65,7 @@ dialog.drawer-wrap::backdrop {
   padding: 14px 16px 0;
 }
 .modal-h h2 {
-  font-size: var(--fs-md);
+  font-size: var(--fs-lg);
   font-weight: 600;
   margin: 0;
 }
@@ -103,9 +103,9 @@ dialog.drawer-wrap::backdrop {
   right: 0;
   bottom: 0;
   width: min(620px, 100vw);
-  background: var(--surface);
+  background: var(--surface-2);
   border-left: 1px solid var(--border);
-  box-shadow: -18px 0 40px -24px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-panel);
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -163,7 +163,7 @@ dialog.drawer-wrap::backdrop {
   z-index: 80;
   min-width: 200px;
   max-width: 320px;
-  background: var(--surface);
+  background: var(--surface-2);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-pop);
   padding: 4px;
@@ -235,10 +235,11 @@ dialog.drawer-wrap::backdrop {
   margin: 4px -4px;
 }
 .mh {
+  font-family: var(--mono);
   font-size: var(--fs-2xs);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
+  letter-spacing: var(--label-track);
+  font-weight: 400;
   color: var(--text-3);
   padding: 8px 8px 4px;
 }
@@ -249,8 +250,8 @@ dialog.drawer-wrap::backdrop {
   left: 50%;
   transform: translateX(-50%);
   width: min(640px, calc(100vw - 32px));
-  background: var(--surface);
-  border-radius: 12px;
+  background: var(--surface-2);
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-pop);
   z-index: 90;
   display: flex;
@@ -280,10 +281,11 @@ dialog.drawer-wrap::backdrop {
   flex: 1;
 }
 .pal-sec {
+  font-family: var(--mono);
   font-size: var(--fs-2xs);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
+  letter-spacing: var(--label-track);
+  font-weight: 400;
   color: var(--text-3);
   padding: 10px 10px 4px;
 }
@@ -356,8 +358,8 @@ dialog.drawer-wrap::backdrop {
   min-height: 40px;
   padding: 8px 8px 8px 12px;
   border-radius: var(--r);
-  background: var(--text);
-  color: var(--text-inv);
+  background: var(--surface-2);
+  color: var(--text);
   font-size: var(--fs-sm);
   box-shadow: var(--shadow-pop);
   animation: toastIn 0.2s var(--ease) both;
@@ -373,14 +375,14 @@ dialog.drawer-wrap::backdrop {
   color: var(--red);
 }
 .toast .ta {
-  color: var(--text-inv);
+  color: var(--text-2);
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 5px;
   opacity: 0.9;
 }
 .toast .ta:hover {
-  background: color-mix(in srgb, var(--text-inv) 14%, transparent);
+  background: var(--surface-3);
 }
 @keyframes toastIn {
   from {

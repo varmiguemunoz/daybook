@@ -3,17 +3,18 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import type { Folder } from '@daybook/domain';
 import { Icon } from '../../core/components/Icon';
 import { OptionMenu } from '../../core/components/OptionMenu';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
 export type FolderAction = 'note' | 'folder' | 'rename' | 'move' | 'delete';
 
-const ACTIONS: Array<{ value: FolderAction; label: string; icon: string }> = [
-  { value: 'note', label: 'New note here', icon: 'file-plus' },
-  { value: 'folder', label: 'New subfolder', icon: 'folder-plus' },
-  { value: 'rename', label: 'Rename', icon: 'pencil' },
-  { value: 'move', label: 'Move to…', icon: 'folder-input' },
-  { value: 'delete', label: 'Delete folder', icon: 'trash-2' },
+const ACTIONS: Array<{ value: FolderAction; label: MessageKey; icon: string }> = [
+  { value: 'note', label: 'notesUi.actionNote', icon: 'file-plus' },
+  { value: 'folder', label: 'notesUi.actionFolder', icon: 'folder-plus' },
+  { value: 'rename', label: 'notesUi.actionRename', icon: 'pencil' },
+  { value: 'move', label: 'notesUi.actionMove', icon: 'folder-input' },
+  { value: 'delete', label: 'notesUi.actionDelete', icon: 'trash-2' },
 ];
-const OPTIONS = ACTIONS.map(action => ({ ...action, icon: <Icon name={action.icon} size={14} /> }));
+const folderMenuOptions = () => ACTIONS.map(action => ({ ...action, label: translate(action.label), icon: <Icon name={action.icon} size={14} /> }));
 
 interface Props {
   folder: Folder;
@@ -38,7 +39,7 @@ export function FolderRow({ folder, depth, open, selected, menuRef, onToggle, on
         <span className="trunc">{folder.name}</span>
       </button>
       <span ref={menuRef} className="tree-row-menu">
-        <OptionMenu label={`Actions for ${folder.name}`} options={OPTIONS} onSelect={onAction} className="ibtn ibtn-xs">
+        <OptionMenu label={`Actions for ${folder.name}`} options={folderMenuOptions()} onSelect={onAction} className="ibtn ibtn-xs">
           <Icon name="ellipsis" size={14} />
         </OptionMenu>
       </span>

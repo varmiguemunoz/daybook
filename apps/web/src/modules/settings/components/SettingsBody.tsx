@@ -9,6 +9,7 @@ import { WorkspaceSection } from './WorkspaceSection';
 import { ProfileSection } from './ProfileSection';
 import { ShortcutsSection } from './ShortcutsSection';
 import { AssistantsSection } from './AssistantsSection';
+import { translate } from '@/modules/core/i18n/i18n';
 
 function Section({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
   return (
@@ -29,17 +30,17 @@ export function SettingsBody({ section }: { section: string }) {
   const sections: Record<string, ReactNode> = {
     appearance: <AppearanceSection />,
     members: (
-      <Section title="Members" lead="People with access to this workspace.">
+      <Section title={translate('settingsNav.members')} lead={translate('settings.membersLead')}>
         <MembersSection />
       </Section>
     ),
     teams: (
-      <Section title="Teams" lead="Groups of people who work together. A person can be in several teams.">
+      <Section title={translate('settingsNav.teams')} lead={translate('settings.teamsLead')}>
         <TeamsManager />
       </Section>
     ),
     permissions: (
-      <Section title="Permissions" lead="What each role can do in this workspace.">
+      <Section title={translate('settingsNav.permissions')} lead={translate('settings.permissionsLead')}>
         <PermissionsTable />
       </Section>
     ),

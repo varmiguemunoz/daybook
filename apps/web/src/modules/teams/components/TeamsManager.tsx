@@ -10,6 +10,7 @@ import { useCreateTeam, useTeams } from '../services/queries';
 import { EMPTY_TEAM, TeamFields } from './TeamFields';
 import { TeamDrawer } from './TeamDrawer';
 import { TeamsGrid } from './TeamsGrid';
+import { translate } from '@/modules/core/i18n/i18n';
 
 function CreateTeamForm({ onDone }: { onDone: () => void }) {
   const [draft, setDraft] = useState(EMPTY_TEAM);
@@ -22,10 +23,10 @@ function CreateTeamForm({ onDone }: { onDone: () => void }) {
       { ...draft, name: draft.name.trim(), memberIds: [] },
       {
         onSuccess: () => {
-          showToast('Team created', 'success');
+          showToast(translate('teams.created'), 'success');
           onDone();
         },
-        onError: () => showToast('Could not create the team', 'error'),
+        onError: () => showToast(translate('teams.createFailed'), 'error'),
       },
     );
   }
@@ -35,10 +36,10 @@ function CreateTeamForm({ onDone }: { onDone: () => void }) {
       <TeamFields draft={draft} onChange={setDraft} />
       <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
         <button className="btn btn-secondary" type="button" onClick={onDone}>
-          Cancel
+          {translate('teams.cancel')}
         </button>
         <button className="btn btn-primary" type="submit" disabled={create.isPending || !draft.name.trim()}>
-          {create.isPending ? 'Creating…' : 'Create team'}
+          {create.isPending ? translate('teams.creating') : translate('teams.create')}
         </button>
       </div>
     </form>
@@ -67,14 +68,14 @@ export function TeamsManager() {
           <span className="sp" />
           <button className="btn btn-primary btn-sm" type="button" onClick={() => setCreating(true)}>
             <Icon name="plus" size={14} />
-            New team
+            {translate('teams.new')}
           </button>
         </div>
       )}
       {isLoading && <Skeleton lines={4} />}
-      {!isLoading && !teams.length && <EmptyState icon="users-round" title="No teams yet" text="Create a team to group the people who work together." />}
+      {!isLoading && !teams.length && <EmptyState icon="users-round" title={translate('teams.emptyTitle')} text={translate('teams.emptyText')} />}
       {teams.length > 0 && <TeamsGrid teams={teams} members={members} onOpen={selectTeam} />}
-      <Modal open={creating} onClose={() => setCreating(false)} title="New team">
+      <Modal open={creating} onClose={() => setCreating(false)} title={translate('teams.new')}>
         {creating && <CreateTeamForm onDone={() => setCreating(false)} />}
       </Modal>
       <TeamDrawer teamId={params.get('team')} members={members} canManage={canManage} onClose={() => selectTeam(null)} />

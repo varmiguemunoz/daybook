@@ -9,6 +9,7 @@ import { useCreateFolder, useDeleteFolder, useUpdateFolder } from '../services/q
 import { FolderNameInput } from './FolderNameInput';
 import { folderOptions, ROOT } from './FolderPicker';
 import { FolderRow, type FolderAction } from './FolderRow';
+import { translate } from '@/modules/core/i18n/i18n';
 import { FolderTree, type TreeContext } from './FolderTree';
 
 interface Props {
@@ -21,12 +22,12 @@ type Mode = 'idle' | 'adding' | 'renaming' | 'deleting';
 
 const MODES: Partial<Record<FolderAction, Mode>> = { folder: 'adding', rename: 'renaming', delete: 'deleting' };
 
-const onError = (error: Error) => showToast(error instanceof ApiError && error.status < 500 ? error.message : 'Could not update the folder', 'error');
+const onError = (error: Error) => showToast(error instanceof ApiError && error.status < 500 ? error.message : translate('notesUi.folderUpdateFailed'), 'error');
 
 function MoveMenu({ node, ctx, anchor, onClose }: Props & { anchor: HTMLElement | null; onClose: () => void }) {
   const update = useUpdateFolder();
   const { folder } = node;
-  const options = folderOptions(ctx.folders, descendantIds(ctx.folders, folder.id), 'Top level');
+  const options = folderOptions(ctx.folders, descendantIds(ctx.folders, folder.id), translate('notesUi.topLevel'));
 
   function choose(value: string) {
     onClose();
@@ -35,7 +36,7 @@ function MoveMenu({ node, ctx, anchor, onClose }: Props & { anchor: HTMLElement 
 
   return (
     <Popover open={Boolean(anchor)} anchor={anchor} onClose={onClose} className="pop enter">
-      <OptionList label={`Move ${folder.name} to`} value={folder.parentId ?? ROOT} options={options} onChoose={choose} onDismiss={onClose} />
+      <OptionList label={translate('notesUi.moveFolder', { name: folder.name })} value={folder.parentId ?? ROOT} options={options} onChoose={choose} onDismiss={onClose} />
     </Popover>
   );
 }
@@ -46,9 +47,9 @@ function DeleteFolder({ node, ctx, onClose }: Props & { onClose: () => void }) {
   return (
     <ConfirmDialog
       open
-      title={`Delete “${node.folder.name}”?`}
-      message={`Its notes and subfolders move to ${parent ? `“${parent.name}”` : 'the top level'}. Nothing inside is deleted.`}
-      confirmLabel="Delete folder"
+      title={translate('notesUi.deleteFolderTitle', { name: node.folder.name })}
+      message={translate('notesUi.deleteFolderText', { target: parent ? `“${parent.name}”` : translate('notesUi.theTopLevel') })}
+      confirmLabel={translate('notesUi.actionDelete')}
       onConfirm={() => remove.mutate(node.folder.id, { onError })}
       onClose={onClose}
     />
@@ -61,7 +62,7 @@ function RenameFolder({ node, depth, onDone }: Omit<Props, 'ctx'> & { onDone: ()
     <FolderNameInput
       initial={node.folder.name}
       depth={depth}
-      label="Folder name"
+      label={translate('notesUi.folderName')}
       onSubmit={name => update.mutate({ id: node.folder.id, patch: { name } }, { onError, onSettled: onDone })}
       onCancel={onDone}
     />
@@ -73,7 +74,7 @@ function AddSubfolder({ node, depth, onDone }: Omit<Props, 'ctx'> & { onDone: ()
   return (
     <FolderNameInput
       depth={depth + 1}
-      label="New folder name"
+      label={translate('notesUi.newFolderName')}
       onSubmit={name => create.mutate({ name, parentId: node.folder.id }, { onError, onSettled: onDone })}
       onCancel={onDone}
     />

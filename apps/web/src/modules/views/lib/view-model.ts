@@ -1,6 +1,9 @@
 import type { Member, Priority, Task, TaskStatus } from '@daybook/domain';
-import { PRIORITIES, PRIORITY_LABELS, PRIORITY_WEIGHT, TASK_STATUS_LABELS, TASK_STATUSES } from '@daybook/domain';
+import { PRIORITIES, PRIORITY_WEIGHT, TASK_STATUSES } from '@daybook/domain';
 import { diffDays, parseDate, today } from '../../core/utils/dates';
+import { matchesFocus, type TaskFocus } from '@/modules/tasks/lib/task-focus';
+import { priorityName, statusName } from '@/modules/core/i18n/vocab-names';
+import { translate, type MessageKey } from '@/modules/core/i18n/i18n';
 
 export type GroupBy = 'status' | 'priority' | 'assignee' | 'none';
 export type SortBy = 'manual' | 'title' | 'due' | 'priority' | 'status';
@@ -15,12 +18,13 @@ export interface TaskFilter {
   status: TaskStatus[];
   priority: Priority[];
   assignee: string[];
+  focus: TaskFocus | null;
 }
 
 export type TaskDefaults = Partial<Pick<Task, 'status' | 'priority' | 'assigneeId' | 'dueDate'>>;
 
 export const UNASSIGNED = 'none';
-export const EMPTY_FILTER: TaskFilter = { status: [], priority: [], assignee: [] };
+export const EMPTY_FILTER: TaskFilter = { status: [], priority: [], assignee: [], focus: null };
 
 const SORTERS: Record<SortBy, (task: Task) => string | number> = {
   manual: task => task.order,
@@ -49,6 +53,7 @@ export function searchTasks(tasks: Task[], query: string): Task[] {
 function matchesFilter(task: Task, filter: TaskFilter): boolean {
   if (filter.status.length && !filter.status.includes(task.status)) return false;
   if (filter.priority.length && !filter.priority.includes(task.priority)) return false;
+  if (filter.focus && !matchesFocus(task, filter.focus, today())) return false;
   return !filter.assignee.length || filter.assignee.includes(task.assigneeId ?? UNASSIGNED);
 }
 
@@ -57,7 +62,7 @@ export function filterTasks(tasks: Task[], query: string, filter: TaskFilter): T
 }
 
 export function activeFilterCount(filter: TaskFilter): number {
-  return filter.status.length + filter.priority.length + filter.assignee.length;
+  return filter.status.length + filter.priority.length + filter.assignee.length + (filter.focus ? 1 : 0);
 }
 
 export function groupDefaults(group: GroupBy, key: string): TaskDefaults {
@@ -86,7 +91,7 @@ function memberGroups(members: Member[], tasks: Task[]): TaskGroup[] {
     tasks: tasks.filter(task => task.assigneeId === member.id),
   }));
   const unassigned = tasks.filter(task => task.assigneeId === null);
-  if (unassigned.length) groups.push({ key: UNASSIGNED, name: 'Unassigned', tasks: unassigned });
+  if (unassigned.length) groups.push({ key: UNASSIGNED, name: translate('tasks.unassigned'), tasks: unassigned });
   return groups;
 }
 
@@ -100,21 +105,21 @@ function dueBucket(task: Task): string {
   return 'later';
 }
 
-const DUE_BUCKETS: Array<[string, string]> = [
-  ['overdue', 'Overdue'],
-  ['today', 'Today'],
-  ['week', 'Next 7 days'],
-  ['later', 'Later'],
-  ['nodate', 'No due date'],
+const DUE_BUCKETS: Array<[string, MessageKey]> = [
+  ['overdue', 'group.overdue'],
+  ['today', 'group.today'],
+  ['week', 'group.week'],
+  ['later', 'group.later'],
+  ['nodate', 'group.noDate'],
 ];
 
 export function groupTasks(tasks: Task[], group: GroupBy, members: Member[]): TaskGroup[] {
-  if (group === 'none') return [{ key: 'all', name: 'All tasks', tasks }];
+  if (group === 'none') return [{ key: 'all', name: translate('group.allTasks'), tasks }];
 
   if (group === 'status') {
     return TASK_STATUSES.map(status => ({
       key: status,
-      name: TASK_STATUS_LABELS[status],
+      name: statusName(status),
       tasks: tasks.filter(task => task.status === status),
     }));
   }
@@ -122,16 +127,16 @@ export function groupTasks(tasks: Task[], group: GroupBy, members: Member[]): Ta
   if (group === 'priority') {
     return PRIORITIES.map(priority => ({
       key: priority,
-      name: PRIORITY_LABELS[priority],
+      name: priorityName(priority),
       tasks: tasks.filter(task => task.priority === priority),
     }));
   }
 
   if (group === 'assignee') return memberGroups(members, tasks).filter(entry => entry.tasks.length > 0);
 
-  return DUE_BUCKETS.map(([key, name]) => ({
+  return DUE_BUCKETS.map(([key, nameKey]) => ({
     key,
-    name,
+    name: translate(nameKey),
     tasks: tasks.filter(task => dueBucket(task) === key),
   })).filter(entry => entry.tasks.length > 0);
 }

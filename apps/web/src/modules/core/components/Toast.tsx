@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from './Icon';
+import { useT } from '@/modules/core/i18n/i18n';
 
 type Tone = 'success' | 'error' | 'info';
 
@@ -27,6 +28,7 @@ export function showToast(message: string, tone: Tone = 'info'): void {
 
 function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: (id: number) => void }) {
   const [icon, iconClass] = TONE_ICON[item.tone];
+  const t = useT();
 
   useEffect(() => {
     if (item.tone === 'error') return;
@@ -38,7 +40,7 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: (id: number) =
     <div className="toast">
       <Icon name={icon} size={16} className={iconClass} />
       <span className="grow">{item.message}</span>
-      <button className="ta" type="button" aria-label="Dismiss notification" onClick={() => onDismiss(item.id)}>
+      <button className="ta" type="button" aria-label={t('toast.dismiss')} onClick={() => onDismiss(item.id)}>
         <Icon name="x" size={14} />
       </button>
     </div>
@@ -58,6 +60,7 @@ function useTopLayer(ref: RefObject<HTMLDivElement | null>, count: number) {
 export function ToastHost() {
   const [items, setItems] = useState<ToastItem[]>([]);
   const ref = useRef<HTMLDivElement>(null);
+  const t = useT();
   const [dismiss] = useState(() => (id: number) => setItems(current => current.filter(item => item.id !== id)));
   useTopLayer(ref, items.length);
 
@@ -70,7 +73,7 @@ export function ToastHost() {
   }, []);
 
   return createPortal(
-    <div ref={ref} popover="manual" className="toasts" role="region" aria-label="Notifications">
+    <div ref={ref} popover="manual" className="toasts" role="region" aria-label={t('toast.region')}>
       <div className="toast-list" aria-live="polite">
         {items.map(item => (
           <Toast key={item.id} item={item} onDismiss={dismiss} />

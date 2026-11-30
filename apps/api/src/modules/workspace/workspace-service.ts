@@ -9,6 +9,6 @@ export interface Bootstrap {
 }
 
 export async function loadBootstrap(repositories: Repositories, workspace: Workspace, me: Member): Promise<Bootstrap> {
-  const [members, activity] = await Promise.all([repositories.members.listByWorkspace(workspace.id), repositories.activity.recent(workspace.id, 20)]);
+  const [members, activity] = await Promise.all([repositories.members.listByWorkspace(workspace.id), repositories.activity.list(workspace.id, { limit: 20 })]);
   return { workspace, me, members, activity };
 }

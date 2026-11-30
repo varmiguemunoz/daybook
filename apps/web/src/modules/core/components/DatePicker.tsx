@@ -3,6 +3,7 @@ import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { Popover } from './Popover';
 import { Icon } from './Icon';
+import { translate } from '@/modules/core/i18n/i18n';
 
 interface Props {
   value: string;
@@ -27,7 +28,7 @@ function fromIso(value: string): Date | undefined {
   return new Date(year, month - 1, day);
 }
 
-export function DatePicker({ value, onChange, label = 'Due date', className = 'btn btn-secondary btn-sm', children }: Props) {
+export function DatePicker({ value, onChange, label = translate('tasks.dueDate'), className = 'btn btn-secondary btn-sm', children }: Props) {
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
 
@@ -49,7 +50,7 @@ export function DatePicker({ value, onChange, label = 'Due date', className = 'b
         {children ?? (
           <>
             <Icon name="calendar" size={13} />
-            {value || 'Set date'}
+            {value || translate('tasks.setDate')}
           </>
         )}
       </button>
@@ -63,6 +64,19 @@ export function DatePicker({ value, onChange, label = 'Due date', className = 'b
               setOpen(false);
             }}
           />
+          {value && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm dp-clear"
+              onClick={() => {
+                onChange('');
+                setOpen(false);
+              }}
+            >
+              <Icon name="x" size={13} />
+              {translate('drawer.clearDate')}
+            </button>
+          )}
         </div>
       </Popover>
     </>
