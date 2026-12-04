@@ -1,43 +1,54 @@
 {
   "$schema": "../../../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Daybook",
-  "version": "0.1.0",
-  "identifier": "com.alimunozadvisory.daybook",
+  "productName": "Sprintos",
+  "version": "1.0.0",
+  "identifier": "run.sprintos.desktop",
   "build": {
-    "frontendDist": "../dist",
+    "frontendDist": "https://app.sprintos.run",
     "devUrl": "http://localhost:5175",
-    "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build"
+    "beforeDevCommand": "npm run dev"
   },
   "app": {
     "windows": [
       {
-        "title": "Daybook",
-        "width": 800,
-        "height": 600,
+        "label": "main",
+        "title": "Sprintos",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
         "resizable": true,
-        "fullscreen": false
+        "dragDropEnabled": false,
+        "create": false
       }
-    ],
-    "security": {
-      "csp": {
-        "default-src": "'self'",
-        "script-src": "'self' https://*.clerk.accounts.dev https://challenges.cloudflare.com",
-        "connect-src": "'self' ipc: http://ipc.localhost http://localhost:3001 https://*.clerk.accounts.dev",
-        "img-src": "'self' data: https://img.clerk.com",
-        "style-src": "'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src": "'self' https://fonts.gstatic.com",
-        "frame-src": "https://challenges.cloudflare.com",
-        "worker-src": "'self' blob:"
-      }
-    }
+    ]
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["app", "dmg", "nsis", "appimage", "deb", "rpm"],
+    "createUpdaterArtifacts": true,
+    "publisher": "Miguel Angel Jaramillo Muñoz",
+    "copyright": "Copyright © 2026 Miguel Angel Jaramillo Muñoz. MIT License.",
+    "category": "Productivity",
+    "shortDescription": "Tasks and Markdown notes for small teams",
+    "longDescription": "Sprintos keeps a small team's tasks and Markdown notes in one calm workspace, with your AI assistant inside through MCP.",
+    "homepage": "https://www.sprintos.run",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
     "android": {
       "debugApplicationIdSuffix": ".debug"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNGRDAzRTgyNDY4RDYzOUMKUldTY1k0MUdnajdRUDlRUnhNOFU4ZWdNM2Y1RVl1UTQ0ejd6bWhhUjdadCt6cFRJWFI4TmpOaDUK",
+      "endpoints": ["https://github.com/varmiguemunoz/daybook/releases/latest/download/latest.json"],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }
