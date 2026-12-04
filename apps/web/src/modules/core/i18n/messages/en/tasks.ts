@@ -94,6 +94,7 @@ export const enTasks = {
     profile: 'Profile',
     shortcuts: 'Keyboard shortcuts',
     assistants: 'AI assistants',
+    desktop: 'Desktop app',
   },
   comments: {
     sendFailed: 'Could not send the comment',

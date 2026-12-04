@@ -10,6 +10,7 @@ import { WorkspaceSection } from './WorkspaceSection';
 import { ProfileSection } from './ProfileSection';
 import { ShortcutsSection } from './ShortcutsSection';
 import { AssistantsSection } from './AssistantsSection';
+import { DesktopSection } from './DesktopSection';
 import { translate } from '@/modules/core/i18n/i18n';
 
 function Section({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
@@ -30,6 +31,7 @@ function ProfileLoader() {
 export function SettingsBody({ section }: { section: string }) {
   const sections: Record<string, ReactNode> = {
     appearance: <AppearanceSection />,
+    desktop: <DesktopSection />,
     members: (
       <Section title={translate('settingsNav.members')} lead={translate('settings.membersLead')}>
         <MembersSection />

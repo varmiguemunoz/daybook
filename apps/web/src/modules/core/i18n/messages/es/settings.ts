@@ -86,6 +86,23 @@ export const esSettings = {
     canDoTitle: 'Qué pueden hacer',
     canDoBody:
       'Todo lo que puedes hacer en la app con tu rol: tareas, comentarios, notas, carpetas, equipos y notificaciones, e invitar o quitar personas si eres admin. Los cambios aparecen en vivo para tu equipo y se marcan **vía asistente de IA** en Actividad. Para desconectarlo, quita Sprintos de los conectores del asistente.',
+    desktopTitle: 'App de escritorio',
+    desktopLead: 'Instala Sprintos en tu computadora. Abre este mismo espacio de trabajo y se mantiene al día sola.',
+    desktopVersion: 'Versión',
+    desktopDate: 'Publicada',
+    desktopLatest: 'Última',
+    desktopLinux: 'Linux',
+    desktopMacSilicon: 'Mac M1',
+    desktopMacIntel: 'Mac Intel',
+    desktopWindows: 'Windows',
+    desktopDownload: 'Descargar',
+    desktopDownloadFor: 'Descargar {version} para {platform}',
+    desktopUnavailable: 'No disponible',
+    desktopEmpty: 'Todavía no hay versiones de escritorio publicadas.',
+    desktopFailed: 'No se pudieron cargar las versiones. Inténtalo en un momento.',
+    desktopNote:
+      'La app aún no está firmada, así que tu sistema puede mostrar un aviso la primera vez. En Mac, abre **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente** (en versiones anteriores, haz clic derecho sobre la app y elige **Abrir**). En Windows, pulsa **Más información** y luego **Ejecutar de todas formas**. La descarga de Mac sirve para Apple silicon e Intel.',
+    desktopAllFiles: 'Ver todos los archivos en GitHub (también .deb y .rpm)',
   },
   zones: {
     search: 'Busca una ciudad o zona',
