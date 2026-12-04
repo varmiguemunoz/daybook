@@ -12,6 +12,7 @@ const GROUPS: Array<[MessageKey, Entry[]]> = [
     [
       { key: 'workspace', icon: 'building-2' },
       { key: 'appearance', icon: 'palette' },
+      { key: 'desktop', icon: 'download' },
     ],
   ],
   [

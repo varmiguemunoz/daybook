@@ -477,3 +477,38 @@
   color: var(--red);
   border-bottom-color: color-mix(in srgb, var(--red) 35%, var(--border));
 }
+
+/* Settings → Desktop app */
+.dl-panel {
+  overflow-x: auto;
+}
+.dl-t {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.dl-t th,
+.dl-t td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  white-space: nowrap;
+}
+.dl-t tbody tr:last-child td {
+  border-bottom: 0;
+}
+.dl-t th {
+  font-weight: 500;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.dl-latest {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+}

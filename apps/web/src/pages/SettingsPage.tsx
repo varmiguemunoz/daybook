@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { SettingsNav } from '../modules/settings/components/SettingsNav';
 import { SettingsBody } from '../modules/settings/components/SettingsBody';
 
-const WIDE_SECTIONS = new Set(['members', 'teams', 'permissions']);
+const WIDE_SECTIONS = new Set(['members', 'teams', 'permissions', 'desktop']);
 
 export function SettingsPage() {
   const [params, setParams] = useSearchParams();

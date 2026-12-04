@@ -94,6 +94,7 @@ export const esTasks = {
     profile: 'Perfil',
     shortcuts: 'Atajos de teclado',
     assistants: 'Asistentes de IA',
+    desktop: 'App de escritorio',
   },
   comments: {
     sendFailed: 'No se pudo enviar el comentario',

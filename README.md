@@ -71,7 +71,7 @@ Tasks and notes for a small team, in one calm workspace. Open source under the M
 | Layer      | Technology                                                                                                                    |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Web client | React 19, Vite 8, React Router 7 (data router), TanStack Query 5, Zustand, dnd-kit, react-markdown + remark-gfm, Lucide icons |
-| Desktop    | Tauri 2 (Rust) wrapping the web build                                                                                         |
+| Desktop    | Tauri 2 (Rust) window around the hosted web app                                                                               |
 | API        | Node 22, Hono 4, `@hono/node-server`, Zod 4, Nodemailer                                                                       |
 | Auth       | Clerk (`@clerk/react`, `@clerk/backend`), organizations and webhooks                                                          |
 | Data       | MongoDB 7 through Mongoose 9, or an in-memory store for quick local runs                                                      |
@@ -244,10 +244,14 @@ Open http://localhost:5175, sign up, create an organization and start working.
 
 **Desktop app**
 
+The desktop app is a native window around the hosted web app at https://app.sprintos.run, so every web deploy reaches it without a new desktop release. Installed apps update themselves when a desktop release is published (see [Deployment](#deployment)).
+
 ```bash
-npm run tauri:dev -w @daybook/web      # runs the web dev server inside a native window
-npm run tauri:build -w @daybook/web    # builds installers into apps/web/src-tauri/target
+npm run tauri:dev -w @daybook/web      # opens your local web dev server in a native window
+npm run tauri:build -w @daybook/web    # builds installers into apps/web/src-tauri/target/release/bundle
 ```
+
+`tauri:build` signs the updater bundles, so it needs `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` in your shell.
 
 The API must allow the Tauri origins (`tauri://localhost`, `http://tauri.localhost`), which `ALLOWED_ORIGINS` includes by default.
 
@@ -390,7 +394,25 @@ MongoDB holds all the data. Turn on your provider's backups (Railway volume back
 4. Put the production keys in the API variables and in the web build arguments.
 5. Add the MCP server and turn on dynamic client registration, as described in [AI assistants (MCP)](#ai-assistants-mcp).
 
-**Desktop app**: build the installers with `VITE_API_URL=https://api.sprintos.run` so they talk to the hosted API.
+**Desktop releases**
+
+`.github/workflows/desktop-release.yml` builds the installers for macOS (universal), Windows and Linux and attaches them to a draft GitHub release. Only changes inside `apps/web/src-tauri` need a desktop release; web changes reach the desktop app as soon as the web app is deployed.
+
+1. Raise `version` in `apps/web/src-tauri/tauri.conf.json` and in `apps/web/src-tauri/Cargo.toml`.
+2. Commit, then push a tag that matches it: `git tag desktop-v1.0.1 && git push origin desktop-v1.0.1`.
+3. When the three builds finish, review the draft release and publish it. Installed apps read `latest.json` from the latest release, so keep desktop releases as the repository's latest release.
+
+| Secret                               | Required | Description                                                    |
+| ------------------------------------ | -------- | -------------------------------------------------------------- |
+| `TAURI_SIGNING_PRIVATE_KEY`          | Yes      | Updater private key from `npx tauri signer generate`           |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Yes      | Password of that key                                           |
+| `APPLE_CERTIFICATE`                  | No       | "Developer ID Application" certificate (`.p12`) encoded base64 |
+| `APPLE_CERTIFICATE_PASSWORD`         | No       | Password of the `.p12`                                         |
+| `APPLE_ID`                           | No       | Apple ID email used to notarize                                |
+| `APPLE_PASSWORD`                     | No       | App-specific password of that Apple ID                         |
+| `APPLE_TEAM_ID`                      | No       | Apple Developer Team ID                                        |
+
+Without the Apple secrets the macOS app gets an ad-hoc signature and is not notarized, so macOS asks people to allow it in System Settings → Privacy & Security. Windows installers are not signed, so SmartScreen shows a warning on first run.
 
 ### AI assistants (MCP)
 
@@ -585,7 +607,7 @@ Daybook reúne tareas y notas de un equipo pequeño en un solo espacio de trabaj
 | Capa         | Tecnología                                                                                                                     |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | Cliente web  | React 19, Vite 8, React Router 7 (data router), TanStack Query 5, Zustand, dnd-kit, react-markdown + remark-gfm, iconos Lucide |
-| Escritorio   | Tauri 2 (Rust) envolviendo el build web                                                                                        |
+| Escritorio   | Tauri 2 (Rust), una ventana nativa con la app web alojada                                                                      |
 | API          | Node 22, Hono 4, `@hono/node-server`, Zod 4, Nodemailer                                                                        |
 | Auth         | Clerk (`@clerk/react`, `@clerk/backend`), organizaciones y webhooks                                                            |
 | Datos        | MongoDB 7 con Mongoose 9, o un almacén en memoria para pruebas rápidas                                                         |
@@ -748,10 +770,14 @@ Abre http://localhost:5175, regístrate, crea una organización y empieza a trab
 
 **App de escritorio**
 
+La app de escritorio es una ventana nativa con la app web alojada en https://app.sprintos.run, así que cada despliegue de la web llega a ella sin publicar una versión nueva de escritorio. Las apps instaladas se actualizan solas cuando se publica una versión de escritorio (mira [Despliegue](#despliegue)).
+
 ```bash
-npm run tauri:dev -w @daybook/web      # el servidor web de desarrollo dentro de una ventana nativa
-npm run tauri:build -w @daybook/web    # instaladores en apps/web/src-tauri/target
+npm run tauri:dev -w @daybook/web      # abre tu servidor web local en una ventana nativa
+npm run tauri:build -w @daybook/web    # instaladores en apps/web/src-tauri/target/release/bundle
 ```
+
+`tauri:build` firma los paquetes del actualizador, así que necesita `TAURI_SIGNING_PRIVATE_KEY` y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` en tu terminal.
 
 La API debe permitir los orígenes de Tauri (`tauri://localhost`, `http://tauri.localhost`), que `ALLOWED_ORIGINS` ya incluye en el ejemplo.
 
@@ -889,7 +915,25 @@ MongoDB guarda todos los datos. Activa las copias de tu proveedor (backups de vo
 4. Pon las claves de producción en las variables de la API y en los argumentos de build de la web.
 5. Añade el servidor MCP y activa el registro dinámico de clientes, como se explica en [Asistentes de IA (MCP)](#asistentes-de-ia-mcp).
 
-**App de escritorio**: construye los instaladores con `VITE_API_URL=https://api.sprintos.run` para que hablen con la API alojada.
+**Versiones de escritorio**
+
+`.github/workflows/desktop-release.yml` construye los instaladores para macOS (universal), Windows y Linux y los adjunta a un release de GitHub en borrador. Solo los cambios dentro de `apps/web/src-tauri` necesitan una versión de escritorio; los cambios de la web llegan a la app de escritorio en cuanto se despliega la web.
+
+1. Sube `version` en `apps/web/src-tauri/tauri.conf.json` y en `apps/web/src-tauri/Cargo.toml`.
+2. Haz commit y sube una etiqueta que coincida: `git tag desktop-v1.0.1 && git push origin desktop-v1.0.1`.
+3. Cuando terminen los tres builds, revisa el release en borrador y publícalo. Las apps instaladas leen `latest.json` del último release, así que mantén las versiones de escritorio como el último release del repositorio.
+
+| Secreto                              | Obligatorio | Descripción                                                          |
+| ------------------------------------ | ----------- | -------------------------------------------------------------------- |
+| `TAURI_SIGNING_PRIVATE_KEY`          | Sí          | Clave privada del actualizador, de `npx tauri signer generate`       |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Sí          | Contraseña de esa clave                                              |
+| `APPLE_CERTIFICATE`                  | No          | Certificado "Developer ID Application" (`.p12`) codificado en base64 |
+| `APPLE_CERTIFICATE_PASSWORD`         | No          | Contraseña del `.p12`                                                |
+| `APPLE_ID`                           | No          | Email del Apple ID con el que se notariza                            |
+| `APPLE_PASSWORD`                     | No          | Contraseña específica de app de ese Apple ID                         |
+| `APPLE_TEAM_ID`                      | No          | Team ID de Apple Developer                                           |
+
+Sin los secretos de Apple, la app de macOS lleva una firma ad hoc y no se notariza, así que macOS pide permitirla en Ajustes del Sistema → Privacidad y seguridad. Los instaladores de Windows no se firman, así que SmartScreen muestra un aviso la primera vez.
 
 ### Asistentes de IA (MCP)
 

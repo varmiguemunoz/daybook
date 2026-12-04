@@ -89,4 +89,5 @@ export const queryKeys = {
   folders: ['folders'] as const,
   notes: ['notes'] as const,
   note: (id: string) => ['note', id] as const,
+  desktopReleases: ['desktop-releases'] as const,
 };

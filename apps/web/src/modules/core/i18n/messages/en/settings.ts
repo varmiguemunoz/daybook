@@ -86,6 +86,23 @@ export const enSettings = {
     canDoTitle: 'What they can do',
     canDoBody:
       'Everything you can do in the app with your role: tasks, comments, notes, folders, teams and notifications, and inviting or removing people if you are an admin. Changes appear live for your team and show **via AI assistant** in Activity. To disconnect, remove Sprintos from the assistant connectors.',
+    desktopTitle: 'Desktop app',
+    desktopLead: 'Install Sprintos on your computer. It opens this same workspace and keeps itself up to date.',
+    desktopVersion: 'Version',
+    desktopDate: 'Published',
+    desktopLatest: 'Latest',
+    desktopLinux: 'Linux',
+    desktopMacSilicon: 'Mac M1',
+    desktopMacIntel: 'Mac Intel',
+    desktopWindows: 'Windows',
+    desktopDownload: 'Download',
+    desktopDownloadFor: 'Download {version} for {platform}',
+    desktopUnavailable: 'Not available',
+    desktopEmpty: 'No desktop versions are published yet.',
+    desktopFailed: 'Could not load the versions. Try again in a moment.',
+    desktopNote:
+      'The app is not signed yet, so your system may warn you the first time. On Mac, open **System Settings → Privacy & Security** and choose **Open Anyway** (on older versions, right-click the app and choose **Open**). On Windows, select **More info** and then **Run anyway**. The Mac download works on Apple silicon and Intel.',
+    desktopAllFiles: 'See every file on GitHub (.deb and .rpm too)',
   },
   zones: {
     search: 'Search a city or zone',
